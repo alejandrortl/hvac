@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12161C">
+<title>Instalador</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de obra: directa, sin adornos, legible al sol.
+   IDEA: el puente de manómetros: azul = baja, rojo = alta, amarillo = acción.
+   PICTURE: el resultado grande arriba de cada calculadora; el diagnóstico con causas ordenadas.
+   COLOUR and TYPE: fondo #F4F5F7, tinta #12161C, azul #1F6FD1, rojo #D23A2A, amarillo #F2B705; Barlow / Barlow Condensed.
+   LAYOUT: una columna de móvil, barra inferior de 5 secciones; en ordenador, contenido centrado a 720 px. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#0F1318);--card:light-dark(#FFFFFF,#1A2029);--ink:light-dark(#12161C,#E8ECF1);--mute:light-dark(#5B6573,#9AA5B3);--line:light-dark(#DFE3E8,#2A323D);--soft:light-dark(#EEF0F3,#222A34);--blue:light-dark(#1F6FD1,#5AA2FF);--blueS:light-dark(#E8F1FC,#16273D);--red:light-dark(#D23A2A,#FF6B5B);--redS:light-dark(#FDECEA,#3A1C19);--yel:#F2B705;--yelS:light-dark(#FFF4CC,#33290C);--ok:light-dark(#1D7A3E,#57C47F);--okS:light-dark(#E4F4EA,#163222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}
+a{color:var(--blue)}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.tile b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:21px;color:var(--blue)}
+.hero{display:flex;align-items:center;gap:14px;background:#12161C;color:#fff;border-radius:18px;padding:18px;text-decoration:none;margin:14px 0}
+.hero .ic{width:52px;height:52px;border-radius:14px;background:var(--yel);display:flex;align-items:center;justify-content:center;flex:none}
+.hero b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:24px;display:block}
+.list a{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none;font-weight:500}
+.list a:last-child{border:0}
+.sec-t{font-size:15px;font-weight:600;color:var(--mute);margin:18px 0 8px}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:17px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.in-u{display:flex;align-items:center;gap:8px}.in-u span{flex:none;font-size:15px;color:var(--mute);min-width:44px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.res{background:#12161C;color:#fff;border-radius:16px;padding:14px 16px;margin:12px 0}
+.res .k{font-size:13.5px;color:#C9D0DA}.res .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:40px;font-weight:700;line-height:1.05}
+.res .s{font-size:14.5px;color:#E3E7EC}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.kpi{border-radius:14px;padding:12px;background:var(--card);border:1px solid var(--line)}
+.kpi .k{font-size:13px;color:var(--mute)}.kpi .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1.05}
+.kpi.bad{border:2px solid var(--red)}.kpi.good .s{color:var(--ok)}.kpi.bad .s{color:var(--red)}.kpi.warn{border:2px solid var(--yel)}
+.kpi .s{font-size:13px}
+.pb{background:var(--blueS);border:2px solid var(--blue);border-radius:16px;padding:12px}
+.pa{background:var(--redS);border:2px solid var(--red);border-radius:16px;padding:12px}
+.pb label,.pa label{font-size:13.5px;font-weight:600}
+.pb input,.pa input{background:transparent;border:0;padding:0;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:34px;font-weight:700;min-height:44px}
+.cause{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--soft)}.cause:first-of-type{border:0}
+.cause .n{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:22px;font-weight:700;width:24px;flex:none}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--blueS);color:var(--blue);margin-right:4px}
+.note{font-size:13.5px;color:var(--mute)}
+.btn{min-height:52px;border-radius:14px;border:0;background:var(--yel);color:#12161C;font:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer;width:100%}
+.btn.sec{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--soft)}th{color:var(--mute);font-weight:600;font-size:13.5px}td.r,th.r{text-align:right}
+nav.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:68px;font-size:12px;color:var(--mute);text-decoration:none}
+nav.bar a[aria-current=page]{color:var(--ink);font-weight:600}
+nav.bar svg{width:24px;height:24px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hide{display:none!important}
+.alert{border-radius:12px;padding:10px 12px;font-size:14.5px;margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="bar" aria-label="Secciones">
+<a href="#inicio" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/></svg>Inicio</a>
+<a href="#instalaciones" data-r="instalaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Instalaciones</a>
+<a href="#diagnostico" data-r="diagnostico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Diagnóstico</a>
+<a href="#protocolos" data-r="protocolos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Protocolos</a>
+<a href="#consulta" data-r="consulta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Consulta</a>
+</nav>
+<script>
+{
+/* ================= DATOS ================= */
+// Presión de saturación ABSOLUTA (bar) cada 5 °C. Valores aproximados para campo.
+const PT = {
+  R32:   {t0:-40,step:5,p:[1.77,2.21,2.73,3.34,4.05,4.88,5.83,6.90,8.13,9.51,11.07,12.81,14.75,16.90,19.28,21.90,24.78,27.93,31.37,35.13,39.21]},
+  R410A: {t0:-40,step:5,p:[1.75,2.18,2.70,3.30,4.00,4.81,5.73,6.79,7.98,9.33,10.84,12.53,14.42,16.50,18.81,21.34,24.12,27.16,30.47,34.08,38.00]},
+  R134a: {t0:-40,step:5,p:[0.51,0.66,0.84,1.06,1.33,1.64,2.01,2.43,2.93,3.50,4.15,4.88,5.72,6.65,7.70,8.87,10.16,11.60,13.18,14.92,16.82]},
+  R290:  {t0:-40,step:5,p:[1.11,1.37,1.68,2.03,2.44,2.91,3.45,4.06,4.74,5.51,6.36,7.31,8.36,9.52,10.79,12.18,13.69,15.34,17.13,19.06,21.15]},
+  R1234yf:{t0:-30,step:10,p:[0.99,1.51,2.22,3.16,4.39,5.92,7.83,10.17,13.00,16.40]},
+  R744:  {t0:-40,step:5,p:[10.05,12.02,14.28,16.83,19.70,22.91,26.49,30.46,34.85,39.69,45.02,50.87,57.29,64.34,72.14]}
+};
+const GASES = [
+  // nombre, PCA (Reg. 517/2014, el del curso), clase, fluorado, LFL kg/m3 (si inflamable)
+  ['R32',675,'A2L',true,0.307],['R410A',2088,'A1',true,0],['R134a',1430,'A1',true,0],['R404A',3922,'A1',true,0],
+  ['R407C',1774,'A1',true,0],['R448A',1387,'A1',true,0],['R449A',1397,'A1',true,0],['R452A',2140,'A1',true,0],
+  ['R513A',631,'A1',true,0],['R450A',605,'A1',true,0],['R1234yf',4,'A2L',true,0.289],['R1234ze',1,'A2L',true,0.303],
+  ['R290',3,'A3',false,0.038],['R600a',3,'A3',false,0.043],['R744',1,'A1',false,0],['R717',0,'B2L',false,0.116]
+];
+const G = Object.fromEntries(GASES.map(g=>[g[0],{pca:g[1],cls:g[2],fl:g[3],lfl:g[4]}]));
+const PIPES = [['1/4"',6.35],['3/8"',9.52],['1/2"',12.7],['5/8"',15.88],['3/4"',19.05],['7/8"',22.23],['1 1/8"',28.58],['1 3/8"',34.93],['1 5/8"',41.28],['2 1/8"',53.98]];
+
+/* ================= AJUSTES Y UNIDADES ================= */
+const DEF = {pres:'bar',ref:'rel',temp:'C',masa:'kg',pot:'kW',tubo:'in',aire:'m3h',vac:'micron'};
+const store = {get(k,d){try{const v=localStorage.getItem('inst.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('inst.'+k,JSON.stringify(v))}catch(e){}}};
+let U = Object.assign({},DEF,store.get('units',{}));
+const ATM = 1.01325;
+const PU = {bar:[1,'bar'],psi:[14.5038,'psi'],kPa:[100,'kPa'],MPa:[0.1,'MPa']};
+const presLbl = ()=>PU[U.pres][1]+(U.ref==='rel'?'':' abs');
+const pIn = v=>{ let b=v/PU[U.pres][0]; return U.ref==='rel'?b+ATM:b; };            // a bar abs
+const pOut = babs=>{ let b=U.ref==='rel'?babs-ATM:babs; return b*PU[U.pres][0]; };  // desde bar abs
+const tLbl = ()=>U.temp==='C'?'°C':'°F';
+const tIn = v=>U.temp==='C'?v:(v-32)*5/9;
+const tOut = c=>U.temp==='C'?c:c*9/5+32;
+const dtOut = k=>U.temp==='C'?k:k*9/5; const dtLbl=()=>U.temp==='C'?'K':'°F';
+const MU = {kg:[1,'kg'],g:[1000,'g'],lb:[2.20462,'lb']};
+const mIn = v=>v/MU[U.masa][0]; const mOut = kg=>kg*MU[U.masa][0]; const mLbl=()=>MU[U.masa][1];
+const fmt = (x,d=1)=>isFinite(x)?x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const num = s=>{ if(s===''||s==null) return NaN; return parseFloat(String(s).replace(',','.')); };
+
+/* ================= TABLAS P-T ================= */
+function psat(gas,tC){ const d=PT[gas]; if(!d) return NaN; const i=(tC-d.t0)/d.step; if(i<0||i>d.p.length-1) return NaN; const a=Math.floor(i),b=Math.min(a+1,d.p.length-1),f=i-a; return Math.exp(Math.log(d.p[a])*(1-f)+Math.log(d.p[b])*f); }
+function tsat(gas,pabs){ const d=PT[gas]; if(!d||!(pabs>0)) return NaN; const lp=Math.log(pabs); for(let i=0;i<d.p.length-1;i++){ const a=Math.log(d.p[i]),b=Math.log(d.p[i+1]); if(lp>=a&&lp<=b) return d.t0+d.step*(i+(lp-a)/(b-a)); } return NaN; }
+
+/* ================= UTILIDADES DE VISTA ================= */
+let app = document.getElementById('app');
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const back = (to='#inicio')=>`<a class="icon-btn" href="${to}" aria-label="Volver"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>`;
+const seg = (id,opts,val)=>`<div class="seg" data-seg="${id}" role="group">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${l}</button>`).join('')}</div>`;
+const gasSelect = (id,val,filter)=>`<select id="${id}">${GASES.filter(g=>!filter||filter(g)).map(g=>`<option ${g[0]===val?'selected':''}>${g[0]}</option>`).join('')}</select>`;
+function bindSeg(root,cb){ root.querySelectorAll('[data-seg]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(s.dataset.seg,b.dataset.v);})); }
+const segVal = (root,id)=>root.querySelector(`[data-seg="${id}"] [aria-pressed=true]`)?.dataset.v;
+// recuerda lo escrito en cada calculadora
+function persist(root,key){ const saved=store.get('form.'+key,{}); root.querySelectorAll('input[id],select[id]').forEach(el=>{ if(saved[el.id]!=null) el.value=saved[el.id]; el.addEventListener('input',()=>{ saved[el.id]=el.value; store.set('form.'+key,saved); }); }); }
+
+/* ================= PANTALLAS ================= */
+const CALCS = [
+  ['calc-tco2','t CO₂ eq','y control de fugas'],['calc-carga','Carga total','fábrica + g/m'],
+  ['calc-local','Carga máx. local','R32 · R290 por m²'],['calc-coquilla','Coquilla','espesor RITE'],
+  ['calc-pt','Tabla P-T','presión ↔ temperatura'],['calc-pruebas','Pruebas','presiones desde PS'],
+  ['calc-unidades','Conversor','de unidades']
+];
+const V = {};
+V.inicio = ()=>{
+  const d=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  app.innerHTML = `
+  <div class="top" style="justify-content:space-between"><div><div class="muted small" style="text-transform:capitalize">${d}</div><h1>Herramientas</h1></div>
+  <a class="icon-btn" href="#ajustes" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a></div>
+  <a class="hero" href="#diagnostico"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="flex:1"><b>Diagnóstico</b><span style="font-size:14.5px;color:#C9D0DA">Presiones y temperaturas → qué le pasa al equipo</span></span></a>
+  <div class="sec-t">Calculadoras</div>
+  <div class="grid2">${CALCS.map(c=>`<a class="tile" href="#${c[0]}"><b>${c[1]}</b><span class="small">${c[2]}</span></a>`).join('')}</div>
+  <div class="sec-t">Unidades en uso</div>
+  <div class="card small">Presión en <b>${presLbl()}</b> (${U.ref==='rel'?'relativa, la del manómetro':'absoluta'}) · temperatura en <b>${tLbl()}</b> · carga en <b>${mLbl()}</b>. <a href="#ajustes">Cambiar</a></div>
+  <p class="note" id="offline">Comprobando el modo sin conexión…</p>`;
+  updOffline();
+};
+function updOffline(){ const el=document.getElementById('offline'); if(!el) return; if(!('serviceWorker' in navigator)){el.textContent='Este navegador no permite el modo sin conexión.';return;} navigator.serviceWorker.getRegistration().then(r=>{ el.textContent = r&&r.active ? '✓ Guardada en el móvil: funciona sin cobertura.' : 'Para usarla sin cobertura, ábrela desde su dirección web y añádela a la pantalla de inicio.'; }).catch(()=>{el.textContent='Vista previa: el modo sin conexión funciona al abrirla desde su dirección web.';}); }
+
+V.ajustes = ()=>{
+  const rows = [
+    ['pres','Presión',[['bar','bar'],['psi','psi'],['kPa','kPa'],['MPa','MPa']]],
+    ['ref','Presión que marcan tus manómetros',[['rel','Relativa (la normal)'],['abs','Absoluta']]],
+    ['temp','Temperatura',[['C','°C'],['F','°F']]],
+    ['masa','Carga de refrigerante',[['kg','kg'],['g','g'],['lb','lb']]],
+    ['pot','Potencia',[['kW','kW'],['kcal','frig/h · kcal/h'],['btu','BTU/h']]],
+    ['tubo','Diámetro de tubería',[['in','pulgadas'],['mm','mm']]],
+    ['aire','Caudal de aire',[['m3h','m³/h'],['ls','l/s']]],
+    ['vac','Vacío',[['micron','micras'],['mbar','mbar'],['Pa','Pa']]]
+  ];
+  const emp = store.get('empresa',{});
+  const ef = [['razon','Empresa (razón social)'],['nif','NIF / CIF'],['regRite','Nº empresa instaladora RITE'],['regFrig','Nº empresa frigorista (RSIF)'],['certEmp','Certificado de empresa (gases fluorados)'],['inst','Instalador: nombre y apellidos'],['dni','DNI del instalador'],['carne','Carné RITE'],['certPers','Certificado personal de gases fluorados']];
+  app.innerHTML = `<div class="top">${back()}<h1>Ajustes</h1></div>
+  <h2>Unidades de trabajo</h2><p class="note">Las usan las calculadoras y el diagnóstico. Los documentos oficiales saldrán siempre en unidades del SI.</p>
+  <div class="card">${rows.map(([k,l,o])=>`<div style="padding:8px 0;border-bottom:1px solid var(--soft)"><div style="font-weight:600;margin-bottom:6px">${l}</div>${seg(k,o,U[k])}</div>`).join('')}</div>
+  <h2 style="margin-top:18px">Empresa e instalador</h2><p class="note">Se guardan en este móvil y se usarán en los documentos (fase 3).</p>
+  <div class="card">${ef.map(([k,l])=>`<label class="f" for="e_${k}">${l}</label><input id="e_${k}" value="${esc(emp[k]||'')}" autocomplete="off">`).join('')}</div>
+  <p class="note">Todo se guarda en este dispositivo. En la fase 2 se sincronizará con tu cuenta.</p>`;
+  bindSeg(app,(k,v)=>{U[k]=v;store.set('units',U);});
+  ef.forEach(([k])=>app.querySelector('#e_'+k).addEventListener('input',e=>{emp[k]=e.target.value;store.set('empresa',emp);}));
+};
+
+/* ----- Calculadora: t CO2 eq ----- */
+V['calc-tco2'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>t CO₂ eq y control de fugas</h1></div>
+  <div class="card"><label class="f" for="g">Refrigerante</label>${gasSelect('g','R32')}
+  <label class="f" for="m">Carga total</label><div class="in-u"><input id="m" inputmode="decimal" placeholder="0,0"><span>${mLbl()}</span></div>
+  <label class="f">¿Hermético y etiquetado?</label>${seg('her',[['no','No'],['si','Sí']],'no')}
+  <label class="f">¿Detección fija de fugas?</label>${seg('det',[['no','No'],['si','Sí']],'no')}</div>
+  <div class="res" id="out"></div>
+  <p class="note">Umbrales del curso (Reg. 517/2014, art. 4): 5, 50 y 500 t CO₂ eq. t CO₂ eq = kg × PCA ÷ 1.000.</p>`;
+  persist(app,'tco2');
+  const run=()=>{ const g=G[app.querySelector('#g').value],kg=mIn(num(app.querySelector('#m').value)),her=segVal(app,'her')==='si',det=segVal(app,'det')==='si',o=app.querySelector('#out');
+    if(!(kg>0)){o.innerHTML='<div class="k">Resultado</div><div class="s">Escribe la carga.</div>';return;}
+    const t=kg*g.pca/1000; let f;
+    if(!g.fl) f='No es gas fluorado: no le aplica el control de fugas del reglamento de gases fluorados.';
+    else if(t<(her?10:5)) f=`Exento de control periódico (menos de ${her?10:5} t).`;
+    else if(t<50) f=`Control de fugas cada <b>${det?24:12} meses</b>.`;
+    else if(t<500) f=`Control de fugas cada <b>${det?12:6} meses</b>.`;
+    else f=`Control de fugas cada <b>${det?6:3} meses</b>.${det?'':' <b>Detección fija obligatoria.</b>'}`;
+    o.innerHTML=`<div class="k">PCA ${g.pca.toLocaleString('es-ES')} · ${g.cls}</div><div class="v">${fmt(t,2)} t CO₂ eq</div><div class="s">${f}</div><div class="s" style="margin-top:6px">Umbral de 5 t con este gas: ${g.pca>1?fmt(mOut(5000/g.pca),2)+' '+mLbl():'—'}</div>`; };
+  app.addEventListener('input',run); bindSeg(app,run); run();
+};
+
+/* ----- Calculadora: carga total ----- */
+V['calc-carga'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Carga total del circuito</h1></div>
+  <div class="card"><label class="f" for="g">Refrigerante</label>${gasSelect('g','R32')}
+  <label class="f" for="cf">Carga de fábrica (placa)</label><div class="in-u"><input id="cf" inputmode="decimal"><span>${mLbl()}</span></div>
+  <label class="f" for="pre">Longitud precargada (manual)</label><div class="in-u"><input id="pre" inputmode="decimal" value="5"><span>m</span></div>
+  <label class="f" for="L">Longitud real de la línea (ida)</label><div class="in-u"><input id="L" inputmode="decimal"><span>m</span></div>
+  <label class="f" for="gm">Carga adicional por metro (manual)</label><div class="in-u"><input id="gm" inputmode="decimal" placeholder="p. ej. 20"><span>g/m</span></div></div>
+  <div class="res" id="out"></div>
+  <p class="note">Carga adicional = (longitud real − longitud precargada) × g/m. Si la línea es más corta que la precarga, no se añade nada (algunos fabricantes piden retirar: mira su manual). La carga se hace siempre pesada en báscula.</p>`;
+  persist(app,'carga');
+  const run=()=>{ const g=G[app.querySelector('#g').value],cf=mIn(num(app.querySelector('#cf').value)),pre=num(app.querySelector('#pre').value),L=num(app.querySelector('#L').value),gm=num(app.querySelector('#gm').value),o=app.querySelector('#out');
+    if(!(cf>0)||!(L>=0)||!(gm>=0)||!(pre>=0)){o.innerHTML='<div class="k">Resultado</div><div class="s">Rellena carga de fábrica, longitudes y g/m.</div>';return;}
+    const add=Math.max(0,L-pre)*gm/1000, tot=cf+add, t=tot*g.pca/1000;
+    o.innerHTML=`<div class="k">Carga adicional</div><div class="v">${fmt(mOut(add),U.masa==='g'?0:2)} ${mLbl()}</div><div class="s">Carga total: <b>${fmt(mOut(tot),U.masa==='g'?0:2)} ${mLbl()}</b> · ${fmt(t,2)} t CO₂ eq${g.fl&&t>=5?' · necesita control de fugas':''}</div><div class="s">Etiqueta: 1 = ${fmt(mOut(cf),2)} · 2 = ${fmt(mOut(add),2)} · 1+2 = ${fmt(mOut(tot),2)} ${mLbl()}</div>`; };
+  app.addEventListener('input',run); run();
+};
+
+/* ----- Calculadora: carga máxima por local (inflamables) ----- */
+V['calc-local'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Carga máxima en el local</h1></div>
+  <div class="card"><label class="f" for="g">Refrigerante inflamable</label>${gasSelect('g','R32',g=>g[4]>0&&g[0]!=='R717')}
+  <label class="f" for="A">Superficie del local</label><div class="in-u"><input id="A" inputmode="decimal"><span>m²</span></div>
+  <label class="f">Altura de instalación de la unidad interior</label>${seg('h0',[['0.6','Suelo'],['1.0','Ventana'],['1.8','Pared'],['2.2','Techo']],'1.8')}
+  <label class="f" for="m">Carga total prevista (opcional)</label><div class="in-u"><input id="m" inputmode="decimal"><span>${mLbl()}</span></div></div>
+  <div class="res" id="out"></div>
+  <p class="note">Fórmula de UNE-EN 378 / IEC 60335-2-40: m<sub>máx</sub> = 2,5 × LFL<sup>5/4</sup> × h₀ × √A (LFL del R32 = 0,307 kg/m³). Con 3,97 kg de R32 en pared salen ≈15 m², como en la pregunta del curso. Es orientativa: manda la tabla de superficie mínima del manual del equipo.</p>`;
+  persist(app,'local');
+  const run=()=>{ const gn=app.querySelector('#g').value,g=G[gn],A=num(app.querySelector('#A').value),h0=num(segVal(app,'h0')),m=mIn(num(app.querySelector('#m').value)),o=app.querySelector('#out');
+    const K=2.5*Math.pow(g.lfl,1.25)*h0; let html='';
+    if(A>0){ const mm=K*Math.sqrt(A); html+=`<div class="k">${gn} · LFL ${fmt(g.lfl,3)} kg/m³</div><div class="v">${fmt(mOut(mm),2)} ${mLbl()}</div><div class="s">Carga máxima para ${fmt(A,1)} m² con la unidad a ${fmt(h0,1)} m.</div>`; if(m>0) html+=`<div class="alert ${m<=mm?'o':'e'}" style="color:#12161C">${m<=mm?'✓ La carga prevista cabe.':'✗ La carga prevista supera el máximo: hace falta un local mayor, subir la unidad o medidas adicionales del fabricante.'}</div>`; }
+    if(m>0){ const Amin=Math.pow(m/K,2); html+=`<div class="s" style="margin-top:6px">Superficie mínima para ${fmt(mOut(m),2)} ${mLbl()}: <b>${fmt(Amin,1)} m²</b></div>`; }
+    o.innerHTML=html||'<div class="k">Resultado</div><div class="s">Escribe la superficie o la carga.</div>'; };
+  app.addEventListener('input',run); bindSeg(app,run); run();
+};
+
+/* ----- Calculadora: coquilla ----- */
+const FRIG = [[13,10,15],[26,15,20],[35,20,25],[90,30,40],[1e9,40,50]]; // RITE tabla 1.2.4.2.5 (interior, exterior)
+const FRIO_INT = {'-10a0':[30,40,40,50,50],'1a10':[25,30,30,40,40],'11a40':[20,20,30,30,30]};      // RITE 1.2.4.2.3 (λ 0,040)
+const CAL_INT = {'41a60':[25,30,30,30,35],'61a100':[25,30,30,40,40],'101a180':[30,40,40,50,50]};   // RITE 1.2.4.2.1
+const DCUT = [35,60,90,140,1e9];
+V['calc-coquilla'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Espesor de coquilla (RITE)</h1></div>
+  <div class="card"><label class="f">Qué lleva la tubería</label>${seg('tipo',[['frig','Refrigerante (split, VRF)'],['frio','Agua fría / glicol'],['cal','Agua caliente']],'frig')}
+  <label class="f" for="d">Diámetro exterior del tubo</label><select id="d">${PIPES.map(p=>`<option value="${p[1]}">${U.tubo==='in'?p[0]+' · '+fmt(p[1],2)+' mm':fmt(p[1],2)+' mm ('+p[0]+')'}</option>`).join('')}<option value="otro">Otro…</option></select>
+  <div id="otroBox" class="hide"><div class="in-u" style="margin-top:6px"><input id="dmm" inputmode="decimal" placeholder="diámetro"><span>mm</span></div></div>
+  <label class="f">Recorrido</label>${seg('rec',[['int','Interior del edificio'],['ext','Exterior']],'int')}
+  <div id="tempBox" class="hide"><label class="f" for="tf">Temperatura del fluido</label><select id="tf"></select></div>
+  <label class="f" for="lam">Conductividad del aislante a 10 °C (ficha técnica)</label><div class="in-u"><input id="lam" inputmode="decimal" value="0,040"><span>W/m·K</span></div></div>
+  <div class="res" id="out"></div>
+  <p class="note">Tablas del RITE para un aislante de referencia λ = 0,040 W/m·K (IT 1.2.4.2.1). Con otro λ se corrige con la fórmula del RITE. Por fuera, además, protección contra la radiación solar y la intemperie, y en frío barrera de vapor.</p>`;
+  const tf=app.querySelector('#tf');
+  const setTemps=()=>{ const t=segVal(app,'tipo'); app.querySelector('#tempBox').classList.toggle('hide',t==='frig'); tf.innerHTML = t==='frio'?'<option value="-10a0">−10 a 0 °C</option><option value="1a10" selected>1 a 10 °C</option><option value="11a40">más de 10 °C</option>':'<option value="41a60" selected>40 a 60 °C</option><option value="61a100">60 a 100 °C</option><option value="101a180">100 a 180 °C</option>'; };
+  const run=()=>{ const t=segVal(app,'tipo'),ext=segVal(app,'rec')==='ext',sel=app.querySelector('#d').value; app.querySelector('#otroBox').classList.toggle('hide',sel!=='otro');
+    const D=sel==='otro'?num(app.querySelector('#dmm').value):num(sel), lam=num(app.querySelector('#lam').value), o=app.querySelector('#out');
+    if(!(D>0)){o.innerHTML='<div class="s">Elige el diámetro.</div>';return;}
+    let eref, nota='';
+    if(t==='frig'){ const r=FRIG.find(r=>D<=r[0]); eref=ext?r[2]:r[1]; nota='Tabla 1.2.4.2.5 (circuitos frigoríficos de climatización).'; }
+    else { const idx=DCUT.findIndex(c=>D<=c); const tab=t==='frio'?FRIO_INT:CAL_INT; eref=tab[tf.value][idx]; if(ext){ eref+= t==='frio'?20:10; nota=`Tabla de interior + ${t==='frio'?20:10} mm por ir por fuera (compruébalo en la tabla de exterior del RITE).`; } else nota=t==='frio'?'Tabla 1.2.4.2.3 (fluidos fríos, interior).':'Tabla 1.2.4.2.1 (fluidos calientes, interior).'; }
+    let e=eref; if(lam>0&&Math.abs(lam-0.04)>1e-4){ e=D/2*(Math.exp((lam/0.04)*Math.log((D+2*eref)/D))-1); }
+    o.innerHTML=`<div class="k">Espesor mínimo</div><div class="v">${fmt(e,0)} mm</div><div class="s">${lam>0&&Math.abs(lam-0.04)>1e-4?`Equivale a ${eref} mm de un aislante de 0,040. `:''}${nota}</div><div class="s">Coquilla comercial: elige el espesor igual o superior (9, 13, 19, 25, 32 mm…).</div>`; };
+  setTemps(); app.addEventListener('input',run); app.addEventListener('change',run); bindSeg(app,(k)=>{ if(k==='tipo') setTemps(); run(); }); run();
+};
+
+/* ----- Calculadora: tabla P-T ----- */
+V['calc-pt'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Tabla presión-temperatura</h1></div>
+  <div class="card"><label class="f" for="g">Refrigerante</label><select id="g">${Object.keys(PT).map(k=>`<option>${k}</option>`).join('')}</select>
+  <div class="grid2" style="margin-top:8px"><div><label class="f" for="p">Presión (${presLbl()})</label><input id="p" inputmode="decimal"></div><div><label class="f" for="t">Temperatura (${tLbl()})</label><input id="t" inputmode="decimal"></div></div></div>
+  <div class="res" id="out"><div class="s">Escribe una presión o una temperatura.</div></div>
+  <div class="card" id="tab"></div>
+  <p class="note">Valores de saturación aproximados (±0,1 bar), para campo. Mezclas con deslizamiento (R407C, R404A, R448A…): se añadirán con sus columnas de rocío y burbuja.</p>`;
+  const g=app.querySelector('#g'),p=app.querySelector('#p'),t=app.querySelector('#t'),o=app.querySelector('#out');
+  const tab=()=>{ const d=PT[g.value]; app.querySelector('#tab').innerHTML=`<table><thead><tr><th>${tLbl()}</th><th class="r">${presLbl()}</th></tr></thead><tbody>${d.p.map((pp,i)=>`<tr><td>${fmt(tOut(d.t0+i*d.step),0)}</td><td class="r">${fmt(pOut(pp),2)}</td></tr>`).join('')}</tbody></table>`; };
+  p.addEventListener('input',()=>{ t.value=''; const T=tsat(g.value,pIn(num(p.value))); o.innerHTML=isFinite(T)?`<div class="k">Temperatura de saturación</div><div class="v">${fmt(tOut(T),1)} ${tLbl()}</div>`:'<div class="s">Fuera de la tabla.</div>'; });
+  t.addEventListener('input',()=>{ p.value=''; const P=psat(g.value,tIn(num(t.value))); o.innerHTML=isFinite(P)?`<div class="k">Presión de saturación</div><div class="v">${fmt(pOut(P),2)} ${presLbl()}</div>`:'<div class="s">Fuera de la tabla.</div>'; });
+  g.addEventListener('change',()=>{tab();p.value='';t.value='';}); tab();
+};
+
+/* ----- Calculadora: presiones de prueba ----- */
+V['calc-pruebas'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Presiones de prueba</h1></div>
+  <div class="card"><label class="f" for="ps">PS (presión máxima admisible, de la placa)</label><div class="in-u"><input id="ps" inputmode="decimal"><span>${PU[U.pres][1]}</span></div></div>
+  <div class="card"><table><tbody id="tb"></tbody></table></div>
+  <p class="note">RSIF IF-06 e IF-09. Pruebas con nitrógeno seco: previa a 1,5 bar, subida al 50 % y en escalones del 10 %, 30 minutos. Manda siempre la PS de la placa.</p>`;
+  const run=()=>{ const ps=num(app.querySelector('#ps').value); const rows=[['Resistencia de tubería (neumática)',1.1],['Resistencia de componentes (hidráulica)',1.43],['Estanqueidad, mínimo',0.9],['Estanqueidad, máximo',1.0],['Limitador con alivio, máximo',0.9],['Limitador sin alivio, máximo',1.0],['Válvula de seguridad, descarga máxima',1.1]];
+    app.querySelector('#tb').innerHTML=rows.map(([l,k])=>`<tr><td>${l} <span class="muted small">(${String(k).replace('.',',')} × PS)</span></td><td class="r"><b>${ps>0?fmt(ps*k,1):'—'}</b></td></tr>`).join(''); };
+  app.addEventListener('input',run); run();
+};
+
+/* ----- Conversor ----- */
+V['calc-unidades'] = ()=>{
+  const C = {
+    'Presión':[['bar',1],['psi',14.5038],['kPa',100],['MPa',0.1],['kg/cm²',1.01972]],
+    'Potencia':[['kW',1],['frig/h · kcal/h',859.845],['BTU/h',3412.14],['TR (ton. refrig.)',0.284345]],
+    'Caudal de aire':[['m³/h',1],['l/s',1/3.6],['CFM',0.588578]],
+    'Vacío':[['Pa',1],['mbar',0.01],['micras (µm Hg)',7.50062],['Torr / mm Hg',0.00750062]],
+    'Masa':[['kg',1],['g',1000],['lb',2.20462],['oz',35.274]],
+    'Longitud':[['m',1],['ft',3.28084],['in',39.3701],['mm',1000]]
+  };
+  app.innerHTML = `<div class="top">${back()}<h1>Conversor</h1></div>
+  <div class="card"><label class="f" for="mag">Magnitud</label><select id="mag">${Object.keys(C).map(k=>`<option>${k}</option>`).join('')}<option>Temperatura</option></select>
+  <label class="f" for="v">Valor</label><div class="in-u"><input id="v" inputmode="decimal"><select id="u" style="width:auto"></select></div></div>
+  <div class="card"><table><tbody id="tb"></tbody></table></div>`;
+  const mag=app.querySelector('#mag'),u=app.querySelector('#u');
+  const fill=()=>{ u.innerHTML=(mag.value==='Temperatura'?[['°C'],['°F'],['K']]:C[mag.value]).map((x,i)=>`<option value="${i}">${x[0]}</option>`).join(''); run(); };
+  const run=()=>{ const v=num(app.querySelector('#v').value),tb=app.querySelector('#tb'); if(!isFinite(v)){tb.innerHTML='<tr><td class="muted">Escribe un valor.</td></tr>';return;}
+    if(mag.value==='Temperatura'){ const i=+u.value; const c=i===0?v:i===1?(v-32)*5/9:v-273.15; tb.innerHTML=[['°C',c],['°F',c*9/5+32],['K',c+273.15]].map(([l,x])=>`<tr><td>${l}</td><td class="r"><b>${fmt(x,2)}</b></td></tr>`).join(''); return; }
+    const L=C[mag.value],base=v/L[+u.value][1]; tb.innerHTML=L.map(([l,k])=>`<tr><td>${l}</td><td class="r"><b>${fmt(base*k,k*base<10?3:1)}</b></td></tr>`).join(''); };
+  mag.addEventListener('change',fill); u.addEventListener('change',run); app.querySelector('#v').addEventListener('input',run); fill();
+};
+
+/* ================= DIAGNÓSTICO ================= */
+V.diagnostico = ()=>{
+  const syms=[['poco','Enfría / calienta poco'],['hielo','Hielo o escarcha'],['ruido','Ruido'],['goteo','Goteo'],['ciclos','Para y arranca'],['noarr','No arranca el compresor']];
+  app.innerHTML = `<div class="top">${back()}<h1>Diagnóstico</h1></div>
+  <div class="card"><label class="f">Refrigerante</label>${seg('gas',Object.keys(PT).filter(k=>k!=='R744').map(k=>[k,k]),'R32')}
+  <label class="f">Modo</label>${seg('modo',[['frio','Frío'],['calor','Calor']],'frio')}</div>
+  <div class="grid2" style="margin-bottom:12px">
+   <div class="pb"><label for="pb">Presión de baja</label><div class="in-u"><input id="pb" inputmode="decimal" placeholder="0,0"><span>${presLbl()}</span></div><div class="small" id="tb">Saturación: —</div></div>
+   <div class="pa"><label for="pa">Presión de alta</label><div class="in-u"><input id="pa" inputmode="decimal" placeholder="0,0"><span>${presLbl()}</span></div><div class="small" id="ta">Saturación: —</div></div>
+  </div>
+  <div class="card">
+   <label class="f" for="tasp">Tubo de aspiración (cerca del compresor)</label><div class="in-u"><input id="tasp" inputmode="decimal"><span>${tLbl()}</span></div>
+   <label class="f" for="tliq">Línea de líquido (salida del condensador)</label><div class="in-u"><input id="tliq" inputmode="decimal"><span>${tLbl()}</span></div>
+   <label class="f" for="text">Aire exterior</label><div class="in-u"><input id="text" inputmode="decimal"><span>${tLbl()}</span></div>
+   <label class="f" for="tret">Aire de retorno de la unidad interior</label><div class="in-u"><input id="tret" inputmode="decimal"><span>${tLbl()}</span></div>
+   <label class="f" for="timp">Aire de impulsión de la unidad interior</label><div class="in-u"><input id="timp" inputmode="decimal"><span>${tLbl()}</span></div>
+   <label class="f">Válvula de expansión</label>${seg('exp',[['val','Válvula (termostática o electrónica)'],['cap','Capilar']],'val')}
+   <label class="f">Síntomas</label><div class="seg" id="syms">${syms.map(([k,l])=>`<button type="button" class="chip" data-s="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
+  </div>
+  <div id="kpis" class="kpis"></div>
+  <div class="card" id="causas" style="border:2px solid var(--yel)"></div>
+  <div class="grid2"><button class="btn sec" id="limpiar">Nueva lectura</button><button class="btn" id="guardar">Guardar lectura</button></div>
+  <p class="note" style="margin-top:10px">Orientativo. Recalentamiento 5–10 K: criterio del curso. El resto son criterios habituales de taller. Mandan siempre los valores del fabricante. En modo calor, la «alta» es la unidad interior (condensador) y la «baja» la exterior.</p>`;
+  persist(app,'diag');
+  const S=new Set(); app.querySelector('#syms').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.s;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',S.has(k));run();});
+  bindSeg(app,run); app.addEventListener('input',run);
+  app.querySelector('#limpiar').addEventListener('click',()=>{app.querySelectorAll('input').forEach(i=>i.value='');store.set('form.diag',{});S.clear();app.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));run();});
+  app.querySelector('#guardar').addEventListener('click',()=>{const h=store.get('lecturas',[]);const r={fecha:new Date().toISOString(),gas:segVal(app,'gas'),modo:segVal(app,'modo')};app.querySelectorAll('input[id]').forEach(i=>r[i.id]=i.value);h.unshift(r);store.set('lecturas',h.slice(0,100));const b=app.querySelector('#guardar');b.textContent='Guardada ✓';setTimeout(()=>b.textContent='Guardar lectura',1500);});
+  function run(){
+    const gas=segVal(app,'gas'),modo=segVal(app,'modo'),cap=segVal(app,'exp')==='cap';
+    const v=id=>num(app.querySelector('#'+id).value);
+    const Pb=pIn(v('pb')),Pa=pIn(v('pa')); const Te=tsat(gas,Pb),Tc=tsat(gas,Pa);
+    const tsp=tIn(v('tasp')),tl=tIn(v('tliq')),tx=tIn(v('text')),tr=tIn(v('tret')),ti=tIn(v('timp'));
+    app.querySelector('#tb').textContent='Saturación: '+(isFinite(Te)?fmt(tOut(Te),1)+' '+tLbl():'—');
+    app.querySelector('#ta').textContent='Saturación: '+(isFinite(Tc)?fmt(tOut(Tc),1)+' '+tLbl():'—');
+    const SH=tsp-Te, SC=Tc-tl, dAir=modo==='frio'?tr-ti:ti-tr, app_c=modo==='frio'?Tc-tx:NaN, ratio=Pa/Pb;
+    const st=(x,lo,hi)=>!isFinite(x)?'':x<lo?'low':x>hi?'high':'ok';
+    const sSH=st(SH,5,10), sSC=st(SC,3,8), sAir=modo==='frio'?st(dAir,8,12):st(dAir,15,30), sAp=st(app_c,8,20);
+    const k=(t,x,s,rng)=>`<div class="kpi ${s==='ok'?'good':s?'bad':''}"><div class="k">${t}</div><div class="v">${isFinite(x)?fmt(dtOut(x),1)+' '+dtLbl():'—'}</div><div class="s">${s==='ok'?'Normal':s==='low'?'Bajo':s==='high'?'Alto':''} · ${rng}</div></div>`;
+    app.querySelector('#kpis').innerHTML = k('Recalentamiento',SH,sSH,'5–10 K')+k('Subenfriamiento',SC,sSC,'3–8 K')+k(modo==='frio'?'Salto del aire (retorno − impulsión)':'Salto del aire (impulsión − retorno)',dAir,sAir,modo==='frio'?'8–12 K':'15–30 K')+(modo==='frio'?k('Condensación − aire exterior',app_c,sAp,'8–20 K'):`<div class="kpi"><div class="k">Relación de compresión</div><div class="v">${isFinite(ratio)?fmt(ratio,1):'—'}</div><div class="s">alta ÷ baja (absolutas)</div></div>`);
+    // ---- reglas ----
+    const C=[]; const add=(p,t,why,todo,link)=>C.push({p,t,why,todo,link});
+    const has=x=>isFinite(x);
+    if(has(SH)&&has(SC)){
+      if(sSH==='high'&&sSC==='low') add(9,'Falta de refrigerante: posible fuga','Recalentamiento alto y subenfriamiento bajo.','Localiza la fuga con un método directo, repárala, haz vacío y carga por peso. Anótalo en la ficha de control de fugas y vuelve a comprobar en 1 mes.');
+      if(sSH==='low'&&sSC==='high') add(9,'Exceso de carga de refrigerante','Recalentamiento bajo y subenfriamiento alto.','Recupera el exceso con la recuperadora (nunca a la atmósfera) hasta la carga de la placa más la adicional por metros.');
+      if(sSH==='high'&&sSC==='high') add(8,'Restricción en la línea de líquido','Recalentamiento alto con subenfriamiento alto: el líquido no pasa.','Mira la diferencia de temperatura antes y después del filtro deshidratador (más de 2–3 K = obstruido), estrangulamientos del tubo y la válvula de expansión.');
+      if(sSH==='low'&&sSC!=='high') add(7,'Poco intercambio en la unidad interior o válvula de expansión que abre demasiado','Recalentamiento bajo: riesgo de que llegue líquido al compresor.','Revisa filtros, batería y ventilador interior, y que no haya hielo. Comprueba el bulbo o el sensor de la válvula de expansión.');
+      if(sSH==='high'&&sSC==='ok') add(6,'Válvula de expansión que abre poco o algo de falta de carga','Recalentamiento alto con subenfriamiento normal.','Comprueba la válvula de expansión (bulbo, sensor, bobina) y repasa la carga.');
+    }
+    if(modo==='frio'&&sAp==='high'&&sSC!=='high') add(7,'Condensador sucio o con poco aire','La condensación está muy por encima del aire exterior.','Limpia la batería exterior, comprueba el ventilador y que no haya obstáculos ni recirculación del aire caliente.');
+    if(modo==='frio'&&sAp==='high'&&sSC==='high'&&sSH!=='low') add(5,'Aire u otros gases no condensables en el circuito','Alta presión elevada con subenfriamiento alto, sin que sobre carga.','Recupera el refrigerante, haz un buen vacío (comprueba que se mantiene) y vuelve a cargar por peso.');
+    if(modo==='frio'&&sAir==='high'&&sSH==='low') add(6,'Poco caudal de aire en la unidad interior','El aire sale muy frío pero hay poco caudal.','Limpia filtros, comprueba la velocidad del ventilador y las rejillas.');
+    if(modo==='frio'&&has(Te)&&Te<0) add(5,'Evaporación por debajo de 0 °C: riesgo de hielo','La temperatura de evaporación está bajo cero.','Revisa el caudal de aire interior y la carga de refrigerante.');
+    if(has(ratio)&&ratio<2&&(S.has('poco')||sAir==='low')) add(6,'Compresor que no comprime bien','Presiones de alta y baja muy próximas y poco rendimiento.','Comprueba el consumo eléctrico frente a la placa, las válvulas de 4 vías (si es bomba de calor) y el compresor.');
+    if(S.has('noarr')) add(8,'El compresor no arranca','Síntoma marcado.','Revisa alimentación, protecciones, condensador de arranque (si lo lleva), térmico y los códigos de error de la placa.');
+    if(S.has('ciclos')&&sSH==='high') add(5,'Paradas por baja presión','Para y arranca con recalentamiento alto.','Encaja con falta de gas o restricción: sigue esos pasos.');
+    if(S.has('goteo')) add(4,'Goteo de condensados','Síntoma marcado.','Comprueba la pendiente del desagüe, el sifón, la bandeja y que no esté atascado.');
+    if(cap&&(sSH||sSC)) add(3,'Equipo con capilar','Con capilar el recalentamiento varía con las condiciones.','La carga se comprueba pesando la carga del fabricante, no por recalentamiento.');
+    C.sort((a,b)=>b.p-a.p);
+    const box=app.querySelector('#causas');
+    if(!has(SH)&&!has(SC)){ box.innerHTML='<h2>Causas probables</h2><p class="note">Mete al menos las dos presiones y las temperaturas de aspiración y línea de líquido.</p>'; return; }
+    if(!C.length){ box.innerHTML='<h2>Causas probables</h2><div class="alert o">✓ Los valores están dentro de lo normal.</div><p class="note">Si el cliente se queja, revisa caudales de aire, filtros, la carga térmica del local y la configuración del control.</p>'; return; }
+    box.innerHTML='<h2>Causas probables</h2>'+C.slice(0,4).map((c,i)=>`<div class="cause"><span class="n" style="color:${i?'var(--mute)':'var(--red)'}">${i+1}</span><div><div style="font-weight:600;font-size:16.5px">${c.t}</div><div class="small muted">${c.why}</div><div class="small" style="margin-top:4px"><b>Qué hacer:</b> ${c.todo}</div></div></div>`).join('');
+  }
+  run();
+};
+
+/* ================= SECCIONES DE LAS SIGUIENTES FASES ================= */
+const soon=(t,txt)=>()=>{ app.innerHTML=`<div class="top">${back()}<h1>${t}</h1></div><div class="card"><p style="margin-top:0">${txt}</p><p class="note">Mientras, tienes las calculadoras y el diagnóstico en <a href="#inicio">Inicio</a>.</p></div>`; };
+V.instalaciones = soon('Instalaciones','El registro de clientes, instalaciones, equipos e intervenciones llega en la fase 2.');
+V.protocolos = soon('Protocolos','Los protocolos paso a paso (instalación, fugas, mantenimiento IT 3, recuperación, inflamables…) son el siguiente paso de esta fase.');
+V.consulta = soon('Consulta','Las tablas técnicas (ventilación RITE, velocidades, condensados, electricidad…) son el siguiente paso de esta fase.');
+
+/* ================= ROUTER ================= */
+// Cada pantalla recibe un <main> nuevo, así se limpian los escuchadores de la anterior.
+function route(){
+  const r=(location.hash.slice(1)||'inicio');
+  const fresh=document.createElement('main'); fresh.id='app'; app.replaceWith(fresh); app=fresh;
+  (V[r]||V.inicio)(); scrollTo(0,0);
+  const top=r.startsWith('calc')||r==='ajustes'?'inicio':r;
+  document.querySelectorAll('nav.bar a').forEach(a=>a.dataset.r===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',route);
+route();
+if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').then(updOffline).catch(()=>{}); }
+}
+</script>
+</body>
+</html>
