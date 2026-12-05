@@ -398,10 +398,21 @@ V.diagnostico = ()=>{
    <label class="f">Válvula de expansión</label>${seg('exp',[['val','Válvula (termostática o electrónica)'],['cap','Capilar']],'val')}
    <label class="f">Síntomas</label><div class="seg" id="syms">${syms.map(([k,l])=>`<button type="button" class="chip" data-s="${k}" aria-pressed="false">${l}</button>`).join('')}</div>
   </div>
+  <div class="card">
+   <h3>Consumo eléctrico</h3>
+   <p class="note" style="margin:4px 0 0">Mira en la placa de la unidad exterior (o en el manual) la intensidad o la potencia absorbida nominal en el modo que estés midiendo. Mide con pinza amperimétrica en la alimentación de la exterior, con el equipo a máxima demanda.</p>
+   <label class="f">Alimentación</label>${seg('fase',[['mono','Monofásica 230 V'],['tri','Trifásica 400 V']],'mono')}
+   <div class="grid2"><div><label class="f" for="vmed">Tensión medida</label><div class="in-u"><input id="vmed" inputmode="decimal" placeholder="230"><span>V</span></div></div>
+   <div><label class="f" for="imed">Intensidad medida</label><div class="in-u"><input id="imed" inputmode="decimal"><span>A</span></div></div></div>
+   <div class="grid2"><div><label class="f" for="inom">Intensidad de placa</label><div class="in-u"><input id="inom" inputmode="decimal"><span>A</span></div></div>
+   <div><label class="f" for="pnom">o potencia absorbida de placa</label><div class="in-u"><input id="pnom" inputmode="decimal"><span>kW</span></div></div></div>
+   <label class="f" for="pfrig">Potencia nominal del equipo en este modo (opcional)</label><div class="in-u"><input id="pfrig" inputmode="decimal"><span>kW</span></div>
+   <label class="f" for="caud">Caudal de aire de la interior (opcional, del manual)</label><div class="in-u"><input id="caud" inputmode="decimal"><span>m³/h</span></div>
+  </div>
   <div id="kpis" class="kpis"></div>
   <div class="card" id="causas" style="border:2px solid var(--yel)"></div>
   <div class="grid2"><button class="btn sec" id="limpiar">Nueva lectura</button><button class="btn" id="guardar">Guardar lectura</button></div>
-  <p class="note" style="margin-top:10px">Orientativo. Recalentamiento 5–10 K: criterio del curso. El resto son criterios habituales de taller. Mandan siempre los valores del fabricante. En modo calor, la «alta» es la unidad interior (condensador) y la «baja» la exterior.</p>`;
+  <p class="note" style="margin-top:10px">Orientativo. Recalentamiento 5–10 K: criterio del curso. El resto son criterios habituales de taller. En equipos inverter el consumo depende de la demanda: mide a máxima demanda o en modo prueba. Mandan siempre los valores del fabricante. En modo calor, la «alta» es la unidad interior (condensador) y la «baja» la exterior.</p>`;
   persist(app,'diag');
   const S=new Set(); app.querySelector('#syms').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.s;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',S.has(k));run();});
   bindSeg(app,run); app.addEventListener('input',run);
@@ -415,10 +426,19 @@ V.diagnostico = ()=>{
     app.querySelector('#tb').textContent='Saturación: '+(isFinite(Te)?fmt(tOut(Te),1)+' '+tLbl():'—');
     app.querySelector('#ta').textContent='Saturación: '+(isFinite(Tc)?fmt(tOut(Tc),1)+' '+tLbl():'—');
     const SH=tsp-Te, SC=Tc-tl, dAir=modo==='frio'?tr-ti:ti-tr, app_c=modo==='frio'?Tc-tx:NaN, ratio=Pa/Pb;
+    const tri=segVal(app,'fase')==='tri', Vn=tri?400:230;
+    const Vm=v('vmed'), Im=v('imed'); let In=v('inom'); const Pn=v('pnom');
+    if(!(In>0)&&Pn>0) In = tri? Pn*1000/(Math.sqrt(3)*Vn*0.95) : Pn*1000/(Vn*0.95);
+    const iPct = Im>0&&In>0 ? Im/In*100 : NaN;
+    const Pabs = Im>0 ? (tri? Math.sqrt(3)*(Vm>0?Vm:Vn)*Im*0.95 : (Vm>0?Vm:Vn)*Im*0.95)/1000 : NaN;
+    const caud=v('caud'); const Psens = caud>0&&isFinite(dAir) ? 0.34*caud*Math.abs(dAir)/1000 : NaN; // kW sensible aprox.
+    const eer = Psens>0&&Pabs>0 ? Psens/Pabs : NaN;
+    const Pfr=v('pfrig'); const capPct = Psens>0&&Pfr>0 ? Psens/Pfr*100 : NaN;
+    const vBad = Vm>0 && Math.abs(Vm-Vn)/Vn>0.1;
     const st=(x,lo,hi)=>!isFinite(x)?'':x<lo?'low':x>hi?'high':'ok';
     const sSH=st(SH,5,10), sSC=st(SC,3,8), sAir=modo==='frio'?st(dAir,8,12):st(dAir,15,30), sAp=st(app_c,8,20);
     const k=(t,x,s,rng)=>`<div class="kpi ${s==='ok'?'good':s?'bad':''}"><div class="k">${t}</div><div class="v">${isFinite(x)?fmt(dtOut(x),1)+' '+dtLbl():'—'}</div><div class="s">${s==='ok'?'Normal':s==='low'?'Bajo':s==='high'?'Alto':''} · ${rng}</div></div>`;
-    app.querySelector('#kpis').innerHTML = k('Recalentamiento',SH,sSH,'5–10 K')+k('Subenfriamiento',SC,sSC,'3–8 K')+k(modo==='frio'?'Salto del aire (retorno − impulsión)':'Salto del aire (impulsión − retorno)',dAir,sAir,modo==='frio'?'8–12 K':'15–30 K')+(modo==='frio'?k('Condensación − aire exterior',app_c,sAp,'8–20 K'):`<div class="kpi"><div class="k">Relación de compresión</div><div class="v">${isFinite(ratio)?fmt(ratio,1):'—'}</div><div class="s">alta ÷ baja (absolutas)</div></div>`);
+    app.querySelector('#kpis').innerHTML = k('Recalentamiento',SH,sSH,'5–10 K')+k('Subenfriamiento',SC,sSC,'3–8 K')+k(modo==='frio'?'Salto del aire (retorno − impulsión)':'Salto del aire (impulsión − retorno)',dAir,sAir,modo==='frio'?'8–12 K':'15–30 K')+(isFinite(iPct)?`<div class="kpi ${iPct>110||iPct<50?'bad':iPct<70?'warn':'good'}"><div class="k">Consumo frente a placa</div><div class="v">${fmt(iPct,0)} %</div><div class="s">${fmt(Im,1)} A de ${fmt(In,1)} A${isFinite(Pabs)?' · ≈'+fmt(Pabs,2)+' kW':''}</div></div>`:'')+(isFinite(Psens)?`<div class="kpi"><div class="k">Potencia sensible aprox.</div><div class="v">${fmt(Psens,1)} kW</div><div class="s">${isFinite(capPct)?fmt(capPct,0)+' % de la nominal · ':''}${isFinite(eer)?'rendimiento ≈ '+fmt(eer,1)+' (solo sensible)':'0,34 × caudal × salto'}</div></div>`:'')+(modo==='frio'?k('Condensación − aire exterior',app_c,sAp,'8–20 K'):`<div class="kpi"><div class="k">Relación de compresión</div><div class="v">${isFinite(ratio)?fmt(ratio,1):'—'}</div><div class="s">alta ÷ baja (absolutas)</div></div>`);
     // ---- reglas ----
     const C=[]; const add=(p,t,why,todo,link)=>C.push({p,t,why,todo,link});
     const has=x=>isFinite(x);
@@ -437,10 +457,22 @@ V.diagnostico = ()=>{
     if(S.has('noarr')) add(8,'El compresor no arranca','Síntoma marcado.','Revisa alimentación, protecciones, condensador de arranque (si lo lleva), térmico y los códigos de error de la placa.');
     if(S.has('ciclos')&&sSH==='high') add(5,'Paradas por baja presión','Para y arranca con recalentamiento alto.','Encaja con falta de gas o restricción: sigue esos pasos.');
     if(S.has('goteo')) add(4,'Goteo de condensados','Síntoma marcado.','Comprueba la pendiente del desagüe, el sifón, la bandeja y que no esté atascado.');
+    // ---- reglas eléctricas ----
+    if(vBad) add(7,'Tensión fuera de rango','La tensión medida se aleja más de un 10 % de '+Vn+' V.','Revisa la acometida, la sección del cable y las conexiones antes de seguir diagnosticando.');
+    if(iPct>110){
+      if(sSH==='low'&&sSC==='high'){ const f=C.find(c=>c.t.startsWith('Exceso de carga')); if(f){f.p+=2;f.why+=' Además consume el '+fmt(iPct,0)+' % de la placa.';} }
+      else if(sAp==='high') add(8,'Consumo alto por condensación alta','Consume más que la placa y condensa muy caliente.','Limpia la batería exterior, revisa el ventilador y que no recircule aire caliente; descarta aire en el circuito.');
+      else add(7,'Compresor o alimentación con consumo excesivo','Consume más del 110 % de la placa sin causa en las presiones.','Comprueba tensión, condensador de marcha (si lo lleva), bobinados y aislamiento a masa, y apriete de bornas.');
+    }
+    if(iPct<70&&sSH==='high'&&sSC==='low'){ const f=C.find(c=>c.t.startsWith('Falta de refrigerante')); if(f){f.p+=2;f.why+=' El consumo también es bajo ('+fmt(iPct,0)+' % de la placa).';} }
+    if(iPct<50&&isFinite(ratio)&&ratio<2.5) add(8,'El compresor apenas trabaja','Consumo muy bajo y alta y baja muy próximas.','Comprueba si es inverter limitando por error o protección, la válvula de 4 vías y el compresor.');
+    if(isFinite(iPct)&&iPct<70&&!C.length) add(2,'Consumo bajo con presiones normales','Puede ser normal en un inverter con poca demanda.','Pon el equipo en modo prueba o a máxima demanda y vuelve a medir.');
+    if(isFinite(eer)&&eer<2&&modo==='frio') add(4,'Rendimiento bajo','La potencia sensible entre la eléctrica sale baja (aprox. '+fmt(eer,1)+').','Es una estimación sin calor latente; revisa caudal de aire, filtros y baterías, y compara con la potencia de placa.');
+    if(capPct<50&&modo==='frio') add(3,'Da bastante menos potencia que la nominal','La potencia sensible estimada es '+fmt(capPct,0)+' % de la nominal (sin contar el calor latente, que suele ser un 20–30 %).','Revisa caudal de aire (filtros, velocidad del ventilador) y la carga de refrigerante.');
     if(cap&&(sSH||sSC)) add(3,'Equipo con capilar','Con capilar el recalentamiento varía con las condiciones.','La carga se comprueba pesando la carga del fabricante, no por recalentamiento.');
     C.sort((a,b)=>b.p-a.p);
     const box=app.querySelector('#causas');
-    if(!has(SH)&&!has(SC)){ box.innerHTML='<h2>Causas probables</h2><p class="note">Mete al menos las dos presiones y las temperaturas de aspiración y línea de líquido.</p>'; return; }
+    if(!has(SH)&&!has(SC)){ box.innerHTML='<h2>Causas probables</h2><p class="note">Mete al menos las dos presiones y las temperaturas de aspiración y línea de líquido. El consumo eléctrico ayuda a confirmar la causa.</p>'; return; }
     if(!C.length){ box.innerHTML='<h2>Causas probables</h2><div class="alert o">✓ Los valores están dentro de lo normal.</div><p class="note">Si el cliente se queja, revisa caudales de aire, filtros, la carga térmica del local y la configuración del control.</p>'; return; }
     box.innerHTML='<h2>Causas probables</h2>'+C.slice(0,4).map((c,i)=>`<div class="cause"><span class="n" style="color:${i?'var(--mute)':'var(--red)'}">${i+1}</span><div><div style="font-weight:600;font-size:16.5px">${c.t}</div><div class="small muted">${c.why}</div><div class="small" style="margin-top:4px"><b>Qué hacer:</b> ${c.todo}</div></div></div>`).join('');
   }

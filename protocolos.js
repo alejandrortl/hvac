@@ -40,21 +40,28 @@ window.PROTOCOLOS = [
  ['Con CO₂ (R744)','Vacío de 675 Pa o menos, mantenido al menos 6 horas sin subir.'],
  ['Rompe el vacío abriendo el equipo o cargando refrigerante','Nunca dejes entrar aire.']
 ]},
-{id:'carga',cat:'Instalación',t:'Carga de refrigerante y etiquetado',cuando:'Carga inicial, carga adicional o recarga tras una reparación.',fuente:'Curso U 2.2, U 4, U 7, U 9.2 · Reg. (UE) 2024/573',calc:['calc-carga','calc-tco2','calc-pt'],pasos:[
+{id:'carga',cat:'Instalación',t:'Carga de refrigerante y etiquetado',cuando:'Carga inicial, carga adicional o recarga tras una reparación.',fuente:'Curso U 2.2, U 4, U 7, U 9.2 · Reg. (UE) 2024/573',calc:['calc-carga','calc-tco2','calc-pt','diagnostico'],pasos:[
  ['Prepara analizador, mangueras, báscula y tabla presión-temperatura',''],
  ['Comprueba que ese gas está permitido para ese equipo','Ej.: no usar HFC vírgenes de PCA ≥ 2.500 en mantenimiento de equipos de 40 t CO₂ eq o más.'],
  ['Carga en fase líquida si es una mezcla','Serie R-400 (R410A, R407C, R404A…): siempre en líquido, por la línea de líquido o despacio por aspiración con dosificador.'],
  ['Pesa la carga en báscula','Peso inicial − peso final = kg cargados. Es el dato para la etiqueta y el registro.'],
  ['Ajusta la carga óptima','Con válvula de expansión y sin recipiente: recalentamiento 5–10 K. Con capilar: carga exacta del fabricante pesada. Con recipiente: lo que indique el fabricante.','No cargues de menos para «ahorrar» gas: el equipo consume más.'],
+ ['Comprueba la carga en marcha aunque la hayas pesado','Equipo a máxima demanda 15 minutos. Pasa los datos al diagnóstico.'],
+ ['Presiones frente a la tabla presión-temperatura','Evaporación en frío habitual 0–10 °C; condensación unos 8–20 K por encima del aire exterior.'],
+ ['Recalentamiento y subenfriamiento','Recalentamiento 5–10 K (con válvula de expansión); subenfriamiento 3–8 K. Con capilar manda el peso.'],
+ ['Consumo eléctrico frente a la placa','Pinza en la alimentación de la exterior. Por encima del 110 %: algo va mal (exceso de carga, condensación alta). Muy por debajo con recalentamiento alto: falta gas.'],
+ ['Salto del aire en la interior','En frío, 8–12 K entre retorno e impulsión.'],
+ ['Si algo no cuadra, no «ajustes a ojo»: busca la causa','Una carga pesada correcta con valores raros suele ser filtro sucio, poco aire, restricción o fallo de la válvula de expansión.'],
  ['Etiqueta','«Contiene gases fluorados de efecto invernadero», gas, PCA, kg y t CO₂ eq; si la carga no es toda de fábrica: 1 = fábrica, 2 = añadida, 1+2 = total. Legible, indeleble y junto a la toma de carga.'],
  ['Anota la carga','Registro del equipo y registro de la empresa (operación «carga del sistema»).']
 ]},
 {id:'marcha',cat:'Instalación',t:'Puesta en marcha y mediciones',cuando:'Al terminar la instalación o tras una reparación.',fuente:'Curso U 5, U 9.2 · criterios de taller · manual del fabricante',calc:['diagnostico'],pasos:[
- ['Comprueba tensión y consumos frente a la placa',''],
+ ['Comprueba la tensión','230 V ±10 % en monofásico, 400 V ±10 % en trifásico.'],
  ['Pon el equipo en frío a máxima demanda y espera unos 15 minutos','Puerta y ventanas cerradas; filtros limpios.'],
  ['Mide presiones de alta y baja','Con el analizador conectado con mínimas emisiones.'],
  ['Mide temperatura de aspiración y de línea de líquido','Sonda de pinza bien apretada y aislada.'],
  ['Mide el aire de retorno e impulsión de la interior y el aire exterior',''],
+ ['Mide la intensidad con pinza y anota la de la placa','Busca en la placa de la exterior la intensidad o la potencia absorbida en ese modo. En inverter, mide a máxima demanda o en modo prueba.'],
  ['Pasa los datos al diagnóstico','Recalentamiento 5–10 K, subenfriamiento 3–8 K, salto del aire 8–12 K en frío.'],
  ['Prueba el modo calor y el desescarche si es bomba de calor',''],
  ['Comprueba que desagua bien y que no hay ruidos ni vibraciones',''],
@@ -126,13 +133,14 @@ window.PROTOCOLOS = [
 ]},
 /* ---------------- MANTENIMIENTO ---------------- */
 {id:'mant',cat:'Mantenimiento',t:'Mantenimiento preventivo de aire acondicionado',cuando:'Según la periodicidad del RITE o del manual del equipo.',fuente:'RITE IT 3.3 (tabla 3.1) · Curso U 6',pasos:[
- ['Comprueba la periodicidad que toca','Viviendas: hasta 12 kW cada 4 años; de 12 a 70 kW cada 2 años. Otros usos: hasta 12 kW cada 2 años; de 12 a 70 kW cada año. Más de 70 kW: mensual.'],
+ ['Comprueba la periodicidad que toca','Aire acondicionado y bomba de calor de ACS en viviendas: hasta 12 kW cada 4 años; de 12 a 70 kW cada 2 años. Otros usos: hasta 12 kW cada 2 años; de 12 a 70 kW cada año. Más de 70 kW: mensual. Con supervisión remota continua (hasta 70 kW) se puede alargar a 2 años.'],
  ['Limpia o cambia los filtros de aire',''],
  ['Limpia la batería y la bandeja de la unidad interior','Y desinfecta si hace falta.'],
  ['Limpia la batería de la unidad exterior',''],
  ['Comprueba el desagüe de condensados',''],
  ['Revisa ventiladores, soportes y vibraciones',''],
- ['Revisa conexiones eléctricas y consumos',''],
+ ['Revisa conexiones eléctricas y aprietes',''],
+ ['Mide tensión e intensidad y compáralas con la placa','Anótalas en la intervención para ver cómo evolucionan de un año a otro.'],
  ['Comprueba estanqueidad y niveles de refrigerante','Cada temporada (hasta 70 kW) o cada mes (más de 70 kW). Si llega a 5 t CO₂ eq: control de fugas reglamentario.'],
  ['Mide el funcionamiento','Pasa los datos por el diagnóstico.'],
  ['Revisa el aislamiento de las tuberías','Sin humedad ni roturas; protección exterior en buen estado.'],
@@ -228,5 +236,30 @@ window.PROTOCOLOS = [
  ['No mezcles tiro natural y forzado en la misma chimenea','Ni conectes campanas extractoras a la chimenea de un aparato de gas.'],
  ['Conducto según el fabricante','Diámetro, longitud máxima y número de codos; tiro natural siempre en pendiente ascendente.'],
  ['Con potencia total de más de 70 kW: sala de máquinas (UNE 60601)','']
+]},
+{id:'electrico',cat:'Fugas y reparación',t:'Comprobación eléctrica del compresor y ventiladores',cuando:'Consumo anormal, disparos de protecciones o el compresor no arranca.',fuente:'Práctica de taller · manual del fabricante',calc:['diagnostico'],pasos:[
+ ['Corta la alimentación y comprueba ausencia de tensión','En inverter espera a que se descarguen los condensadores del bus (mira el LED o mide).','Los inverter guardan tensión peligrosa un rato después de cortar.'],
+ ['Mide la tensión con el equipo en marcha','230 V o 400 V ±10 %. En trifásico, las tres fases equilibradas.'],
+ ['Mide la intensidad y compárala con la placa','Por encima del 110 % o protecciones que saltan: sigue con los pasos siguientes.'],
+ ['Mide los bobinados del compresor','Monofásico: C-R + C-S = R-S (aprox.). Trifásico: las tres resistencias iguales. Valores del manual.'],
+ ['Mide el aislamiento a masa con megóhmetro','Lecturas muy bajas (menos de unos 2 MΩ en frío) indican compresor dañado o humedad en el aceite.'],
+ ['Comprueba el condensador de marcha (si lo lleva)','Capacidad dentro de ±10 % de lo marcado; sin hinchar ni fugas.'],
+ ['Revisa protecciones y bornas','Térmico, contactor, apriete de bornas, cables recalentados.'],
+ ['En inverter, lee los códigos de error','Y sigue el árbol de averías del fabricante (sensores, placa, compresor).'],
+ ['Anota las medidas en la intervención','']
+]},
+{id:'caldera',cat:'Calefacción, ACS y gas',t:'Mantenimiento de caldera o calentador de gas',cuando:'Según la periodicidad del RITE (caldera mural en vivienda: cada 2 años).',fuente:'RITE IT 3.3 (tabla 3.2) e IT 3.4 · UNE 60670-6 · manual del fabricante',calc:['calc-ventgas'],pasos:[
+ ['Comprueba la periodicidad','Calentador hasta 24,4 kW: 5 años en vivienda (2 en otros usos). De 24,4 a 70 kW y calderas murales: 2 años en vivienda (anual en otros usos).'],
+ ['Revisa la ventilación del local si el aparato es atmosférico','Según la UNE 60670-6.'],
+ ['Comprueba y limpia el circuito de humos, el conducto y la chimenea',''],
+ ['Limpia el quemador si hace falta',''],
+ ['Revisa el vaso de expansión','Presión de precarga con el circuito sin presión.'],
+ ['Comprueba presión y nivel de agua, y purga',''],
+ ['Comprueba el tarado de las seguridades','Válvula de seguridad, termostato de seguridad, presostatos.'],
+ ['Limpia filtros de agua',''],
+ ['Revisa la preparación de ACS','Limpieza y purga de depósitos si los hay.'],
+ ['Haz el análisis de combustión','Temperatura de humos, CO y CO₂ (y tiro en atmosféricas). De 20 a 70 kW, al menos cada 2 años. Compara con los límites del fabricante.'],
+ ['Revisa el aislamiento y el control',''],
+ ['Emite el certificado de mantenimiento','En la Comunitat Valenciana, con el modelo oficial.']
 ]}
 ];

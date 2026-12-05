@@ -34,13 +34,29 @@ window.CONSULTA = [
 <tr><td>500 o más</td><td>3 meses</td><td>6 meses (obligatoria)</td></tr>
 </tbody></table>
 <p class="note">Herméticos y etiquetados: exentos por debajo de 10 t. Tras reparar una fuga, nuevo control en 1 mes. Umbral de 5 t: R32 7,41 kg · R410A 2,39 kg · R134a 3,50 kg · R404A 1,27 kg.</p>`},
-{id:'docs',t:'Documentación RITE por potencia',sub:'Qué hace falta para legalizar',fuente:'RITE art. 15 y 26 · IT 3.3',html:`
+{id:'docs',t:'Documentación RITE por potencia',sub:'Qué hace falta para legalizar o reformar',fuente:'RITE art. 2 y 15 (versión consolidada)',html:`
 <table><thead><tr><th>Potencia térmica (calor o frío)</th><th>Documento</th><th>Lo firma</th></tr></thead><tbody>
 <tr><td>Menos de 5 kW</td><td>Ninguno</td><td>—</td></tr>
 <tr><td>De 5 a 70 kW</td><td>Memoria técnica</td><td>Instalador habilitado o técnico</td></tr>
 <tr><td>Más de 70 kW</td><td>Proyecto</td><td>Técnico titulado</td></tr>
 </tbody></table>
-<p class="note">La potencia que cuenta es la suma de los generadores de la instalación. Para registrarla en la Comunitat Valenciana: memoria o proyecto, certificado de la instalación y registro en la sede de la Generalitat (se prepararán desde la app en la fase 3).</p>`},
+<ul><li>La potencia es la suma de los generadores de calor, o la de los de frío, necesarios para el servicio (sin la solar térmica).</li>
+<li>No necesitan documentación: calentadores instantáneos, acumuladores y termos eléctricos de ACS que, juntos, no pasen de 70 kW, y los equipos solares de un solo elemento prefabricado.</li>
+<li>Solar sin apoyo: 0,7 kW por m² de apertura de captadores.</li>
+<li><b>Es reforma</b> (y necesita memoria o proyecto de la parte reformada): añadir o modificar subsistemas, cambiar un generador por otro distinto, ampliar generadores, cambiar de energía o añadir renovables, cambiar el uso. <b>También sustituir un generador por otro similar.</b></li></ul>
+<p class="note">Registro en la Comunitat Valenciana: memoria o proyecto, certificado de instalación y alta en la sede de la Generalitat (fase 3 de la app).</p>`},
+{id:'elec',t:'Electricidad del equipo',sub:'Consumo, potencia y comprobaciones',fuente:'Fórmulas eléctricas básicas · práctica de taller',html:`
+<table><thead><tr><th></th><th>Monofásico</th><th>Trifásico</th></tr></thead><tbody>
+<tr><td>Potencia absorbida</td><td>P = V × I × cos φ</td><td>P = √3 × V × I × cos φ</td></tr>
+<tr><td>Intensidad</td><td>I = P ÷ (V × cos φ)</td><td>I = P ÷ (1,73 × V × cos φ)</td></tr>
+<tr><td>Ejemplo 1 kW (cos φ 0,95)</td><td>≈ 4,6 A a 230 V</td><td>≈ 1,5 A a 400 V</td></tr>
+</tbody></table>
+<ul><li>Tensión admisible: ±10 % (207–253 V; 360–440 V).</li>
+<li>Consumo frente a placa: por encima del 110 % hay un problema; los inverter consumen según la demanda, así que mide a máxima demanda.</li>
+<li>Rendimiento: EER = potencia frigorífica ÷ potencia eléctrica (COP en calor). Por debajo de 1, el equipo funciona mal.</li>
+<li>Potencia sensible del aire ≈ 0,34 × caudal (m³/h) × salto de temperatura (K) en W.</li>
+<li>Bobinados monofásicos: C-R + C-S ≈ R-S. Trifásicos: las tres iguales. Aislamiento a masa: muy por encima de 2 MΩ.</li>
+<li>Condensador de marcha: dentro de ±10 % de los µF marcados.</li></ul>`},
 {id:'mant',t:'Mantenimiento: periodicidad y operaciones',sub:'RITE IT 3.3, tablas 3.1 y 3.2',fuente:'RITE IT 3.3 (versión consolidada)',html:`
 <table><thead><tr><th>Equipo</th><th>Viviendas</th><th>Otros usos</th></tr></thead><tbody>
 <tr><td>Calentador de ACS a gas hasta 24,4 kW</td><td>5 años</td><td>2 años</td></tr>
