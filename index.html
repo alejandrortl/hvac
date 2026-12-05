@@ -145,7 +145,10 @@ const CALCS = [
   ['calc-local','Carga máx. local','R32 · R290 por m²'],['calc-coquilla','Coquilla','espesor RITE'],
   ['calc-pt','Tabla P-T','presión ↔ temperatura'],['calc-pruebas','Pruebas','presiones desde PS'],
   ['calc-unidades','Conversor','de unidades'],
-  ['calc-ventgas','Ventilación gas','local con caldera o cocina'],['calc-sala','Sala de máquinas','gas, más de 70 kW']
+  ['calc-cargas','Cargas calefacción','pérdidas por local'],['calc-frio','Carga de frío','equipos domésticos'],
+  ['calc-bomba','Bomba','caudal y altura'],['calc-vaso','Vaso de expansión','calefacción y aerotermia'],
+  ['calc-ventgas','Ventilación gas','local con caldera o cocina'],['calc-sala','Sala de máquinas','gas, más de 70 kW'],
+  ['calc-salafrig','Sala frigorífica','ventilación RSIF']
 ];
 const V = {};
 V.inicio = ()=>{
@@ -540,9 +543,11 @@ function route(){
   document.querySelectorAll('nav.bar a').forEach(a=>a.dataset.r===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 addEventListener('hashchange',route);
-route();
+window.__APP={V,app:()=>app,h:{U:()=>U,fmt,num,esc,back,seg,bindSeg,segVal,persist,store}};
+document.addEventListener('DOMContentLoaded',route);
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').then(updOffline).catch(()=>{}); }
 }
 </script>
+<script src="calc2.js"></script>
 </body>
 </html>

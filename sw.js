@@ -1,5 +1,5 @@
-const V='instalador-v4';
-const CORE=['./','index.html','manifest.webmanifest','icon.svg','protocolos.js','consulta.js'];
+const V='instalador-v6';
+const CORE=['./','index.html','manifest.webmanifest','icon.svg','protocolos.js','consulta.js','calc2.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

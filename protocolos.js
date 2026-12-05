@@ -212,13 +212,14 @@ window.PROTOCOLOS = [
  ['Anota la compra en el registro de la empresa','Fecha, gas, kg, distribuidor y factura.']
 ]},
 /* ---------------- AGUA Y GAS ---------------- */
-{id:'calefagua',cat:'Calefacción, ACS y gas',t:'Pruebas y puesta en servicio de calefacción por agua',cuando:'Calefacción por radiadores o suelo radiante, aerotermia, circuitos de frío por agua.',fuente:'RITE IT 2.2.2 · UNE-EN 14336',pasos:[
+{id:'calefagua',cat:'Calefacción, ACS y gas',t:'Pruebas y puesta en servicio de calefacción por agua',cuando:'Calefacción por radiadores o suelo radiante, aerotermia, circuitos de frío por agua.',fuente:'RITE IT 2.2.2 · UNE-EN 14336 · manual CONAIF',calc:['calc-cargas','calc-bomba','calc-vaso'],pasos:[
  ['Revisa la instalación terminada','Que coincide con planos y manuales, accesible para mantenimiento, con purgadores en los puntos altos.'],
  ['Limpia la red','Llenando y vaciando; con dispersante si el fabricante lo indica (nunca detergentes en ACS). Circuitos cerrados: pH de 7,5 o más.'],
  ['Excluye lo que no aguante la presión de prueba','Caldera, vaso, válvulas de seguridad… cerrando válvulas o con tapones.'],
  ['Prueba preliminar a la presión de llenado','Revisa todas las uniones.'],
  ['Prueba de resistencia','Cerrados: 1,5 × presión máxima de trabajo (mín. 6 bar). ACS: 2 × (mín. 6 bar). Solar: 1,5 × (mín. 3 bar).','Hazla antes de tapar, aislar o cubrir el suelo radiante.'],
  ['Si fuga: cambia la pieza y repite desde la prueba preliminar',''],
+ ['Comprueba la precarga del vaso de expansión antes de llenar','Con el circuito sin presión; igual a la altura de la instalación en bar + 0,2 (calculadora de vaso).'],
  ['Llena despacio de abajo arriba y purga','Sin superar la presión de trabajo; desconecta el llenado según EN 1717 (antirretorno).'],
  ['Protege contra heladas si no se usa enseguida',''],
  ['Pon en marcha','Generador y bombas funcionando y todo el sistema recibiendo calor.'],

@@ -277,3 +277,101 @@ window.CONSULTA.push(
 </tbody></table>
 <p class="note">Entrada inferior con borde superior a 50 cm del suelo o menos (gas denso: borde inferior a 15 cm o menos). Salida superior a 30 cm del techo o menos. Orificios rectangulares: +5 % y lado mayor no más de 1,5 veces el menor. Detectores: uno por cada 25 m² (mínimo dos), que actúen antes del 30 % del LIE, con electroválvula normalmente cerrada fuera de la sala y rearme manual. Gas más denso que el aire: extracción de 10 × A m³/h (mín. 100). Pruebas del sistema cada 6 meses.</p>`}
 );
+
+/* ---------- Caldera: partes (dibujo propio) ---------- */
+(()=>{
+const R='#D23A2A',B='#1F6FD1',Y='#C99A00',G='currentColor';
+const n=(x,y,k)=>`<g><circle cx="${x}" cy="${y}" r="9" fill="#12161C"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${k}</text></g>`;
+const svg=`<svg viewBox="0 0 360 520" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="Esquema de una caldera mural de condensación con sus partes numeradas">
+<rect x="60" y="40" width="240" height="400" rx="14" fill="var(--soft)" stroke="${G}" stroke-width="2"/>
+<rect x="158" y="2" width="44" height="40" fill="var(--card)" stroke="${G}" stroke-width="2"/><rect x="170" y="2" width="20" height="40" fill="var(--soft)" stroke="${G}" stroke-width="1.5"/>
+<circle cx="180" cy="72" r="18" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M180 72l10-12M180 72l12 8M180 72l-4 15M180 72l-14-5M180 72l-2-16" stroke="${G}" stroke-width="2"/>
+<rect x="128" y="100" width="104" height="125" rx="12" fill="var(--card)" stroke="${G}" stroke-width="2"/>
+${[0,1,2,3,4,5].map(i=>`<ellipse cx="180" cy="${116+i*18}" rx="44" ry="6" fill="none" stroke="${R}" stroke-width="2"/>`).join('')}
+<rect x="164" y="122" width="32" height="70" rx="6" fill="var(--soft)" stroke="${G}" stroke-width="2"/><path d="M172 175q4-10 8 0q4-10 8 0" stroke="#F2B705" stroke-width="3" fill="none"/>
+<path d="M200 150h14M200 160h14" stroke="${G}" stroke-width="2"/>
+<path d="M200 225v28h18v-18" fill="none" stroke="${G}" stroke-width="3"/><path d="M209 253v30" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="70" y="80" width="40" height="150" rx="18" fill="var(--card)" stroke="${G}" stroke-width="2"/><line x1="70" y1="150" x2="110" y2="150" stroke="${G}" stroke-width="1.5"/>
+<rect x="244" y="52" width="48" height="56" rx="4" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M250 64h36M250 74h28M250 84h32M250 94h20" stroke="${G}" stroke-width="1.5"/>
+<path d="M90 470V255h50v-30" fill="none" stroke="${B}" stroke-width="4"/><path d="M90 236v19" stroke="${G}" stroke-width="2"/>
+<path d="M232 130h58v250H165" fill="none" stroke="${R}" stroke-width="4"/>
+<path d="M150 395v5h-25v70" fill="none" stroke="${R}" stroke-width="4"/>
+<path d="M150 365v-30h75" fill="none" stroke="${R}" stroke-width="3"/><path d="M225 352H104v-14" fill="none" stroke="${B}" stroke-width="3"/>
+<path d="M140 372l20 16v-16l-20 16z" fill="var(--card)" stroke="${G}" stroke-width="2"/>
+<rect x="225" y="300" width="50" height="66" rx="3" fill="var(--card)" stroke="${G}" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<line x1="${232+i*9}" y1="304" x2="${232+i*9}" y2="362" stroke="${G}" stroke-width="1.2"/>`).join('')}
+<path d="M265 470V366" stroke="${B}" stroke-width="4"/><path d="M240 470V366" stroke="${R}" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="90" cy="320" r="16" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M84 311l14 9-14 9z" fill="${G}"/>
+<circle cx="90" cy="297" r="5" fill="var(--card)" stroke="${G}" stroke-width="2"/>
+<circle cx="120" cy="268" r="6" fill="var(--card)" stroke="${G}" stroke-width="2"/>
+<path d="M70 368l12 8-12 8z" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M90 376h-8" stroke="${G}" stroke-width="2"/>
+<circle cx="290" cy="175" r="4" fill="${G}"/><circle cx="90" cy="280" r="4" fill="${G}"/>
+<path d="M172 470V418" stroke="${Y}" stroke-width="4" stroke-dasharray="8 4"/><rect x="160" y="400" width="26" height="20" rx="3" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M172 400V92" stroke="${Y}" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M210 425l10 7v-14l-10 7zM230 425l-10 7v-14l10 7z" fill="var(--card)" stroke="${G}" stroke-width="1.5" transform="translate(30,0)"/>
+<text x="90" y="490" text-anchor="middle" font-size="11" fill="${B}">Retorno</text><text x="125" y="505" text-anchor="middle" font-size="11" fill="${R}">Ida</text>
+<text x="172" y="490" text-anchor="middle" font-size="11" fill="${Y}">Gas</text><text x="240" y="505" text-anchor="middle" font-size="11" fill="${R}">ACS</text><text x="270" y="490" text-anchor="middle" font-size="11" fill="${B}">Fría</text>
+${n(214,22,1)}${n(156,72,2)}${n(246,212,3)}${n(146,140,4)}${n(225,170,5)}${n(232,262,6)}${n(52,110,7)}${n(310,72,8)}${n(64,320,9)}${n(64,292,10)}${n(132,286,11)}${n(56,378,12)}${n(306,175,13)}${n(200,410,14)}${n(282,412,15)}${n(296,332,16)}${n(150,355,17)}${n(314,462,18)}
+</svg>`;
+const L=[['Conducto concéntrico','Saca humos por el centro y toma aire por fuera (caldera estanca, tipo C).'],
+['Ventilador','Mueve el aire de combustión; en las de premezcla, mezcla aire y gas.'],
+['Intercambiador de condensación','Cuerpo de caldera: pasa el calor de los humos al agua y los enfría hasta condensar el vapor.'],
+['Quemador de premezcla','Quema la mezcla de aire y gas; modula la potencia.'],
+['Electrodos de encendido e ionización','Hacen la chispa y detectan que hay llama; sin llama, la caldera se bloquea.'],
+['Sifón de condensados','Recoge el agua ácida de la condensación y la manda al desagüe sin dejar salir humos.'],
+['Vaso de expansión','Absorbe la dilatación del agua de calefacción. Lleva precarga de aire o nitrógeno.'],
+['Placa electrónica','Controla encendido, modulación, bomba, válvula de 3 vías y seguridades; muestra los códigos de error.'],
+['Bomba circuladora','Mueve el agua por la caldera y los radiadores o el suelo radiante.'],
+['Purgador automático','Saca el aire del circuito (suele ir sobre la bomba).'],
+['Sensor de presión / manómetro','Vigila la presión del circuito (normal 1–1,5 bar en frío).'],
+['Válvula de seguridad','Abre si la presión llega al tarado (normalmente 3 bar).'],
+['Sondas de temperatura (NTC)','Miden ida y retorno para regular y proteger.'],
+['Válvula de gas','Abre y regula el gas según manda la placa.'],
+['Llave de llenado','Mete agua de la red al circuito de calefacción.'],
+['Intercambiador de placas de ACS','Calienta el agua sanitaria con el agua de la caldera, sin mezclarlas.'],
+['Válvula de 3 vías','Manda el agua caliente a calefacción o al intercambiador de ACS.'],
+['Conexiones','Retorno e ida de calefacción, gas, salida de ACS y entrada de agua fría (el orden cambia según el fabricante).']];
+window.CONSULTA.push({id:'caldera',t:'Partes de la caldera',sub:'Caldera mural mixta de condensación',fuente:'Esquema genérico dibujado para la app. Cada fabricante coloca los componentes a su manera: mira el despiece del manual.',
+ html:`${svg}<ol style="padding-left:22px;margin:12px 0 0">${L.map(([t,d])=>`<li style="margin:6px 0"><b>${t}.</b> <span class="muted">${d}</span></li>`).join('')}</ol>
+ <h3 style="margin-top:14px">Tipos de caldera</h3><ul><li><b>Atmosférica (B11):</b> toma aire del local, tiro natural; ya no se fabrica para calefacción.</li><li><b>Estanca de tiro forzado (C):</b> aire y humos por conducto propio.</li><li><b>Baja temperatura:</b> admite retornos de 35–40 °C sin dañarse.</li><li><b>Condensación:</b> aprovecha el calor latente del vapor de los humos; rinde más cuanto más frío vuelve el agua (ideal por debajo de 55 °C de retorno, mejor con suelo radiante). Necesita desagüe de condensados.</li></ul>`});
+})();
+
+/* ---------- Cálculo de cargas: tablas ---------- */
+window.CONSULTA.push(
+{id:'cargas',t:'Datos para el cálculo de cargas',sub:'Temperaturas, transmitancias y ratios',fuente:'Manual CONAIF de instalador (19.ª ed.), RITE IT 1.2.4.1.1 y CTE. Las U son típicas: mejor calcularlas con la composición real o tomarlas del proyecto.',html:`
+<h3>Temperaturas de cálculo</h3><ul><li>Interior: 21 °C en calefacción y 25 °C en refrigeración (RITE). En viviendas se usan 20–24 °C en estancias; baños 22–24 °C.</li>
+<li>Exterior: percentil 99 % en invierno y 1 % en verano (Guía técnica de condiciones climáticas exteriores, IDAE). Hospitales y museos: 99,6 % y 0,4 %.</li></ul>
+<table><thead><tr><th>Local sin calefacción</th><th class="r">te 0 °C</th><th class="r">te −4 °C</th></tr></thead><tbody>
+<tr><td>Rodeado de otros sin calefacción</td><td class="r">10</td><td class="r">8</td></tr><tr><td>Sótano</td><td class="r">11</td><td class="r">10</td></tr><tr><td>Terreno bajo la planta baja</td><td class="r">5</td><td class="r">2</td></tr></tbody></table>
+<h3 style="margin-top:14px">Transmitancias típicas (W/m²K)</h3><table><tbody>
+<tr><td>Muro de ladrillo sin aislar</td><td class="r">1,4</td></tr><tr><td>Muro con aislamiento (1980–2006)</td><td class="r">0,8</td></tr><tr><td>Muro según CTE actual</td><td class="r">0,3–0,5</td></tr>
+<tr><td>Ventana vidrio sencillo, marco metálico</td><td class="r">5,7</td></tr><tr><td>Doble vidrio, aluminio sin rotura de puente</td><td class="r">4,0</td></tr><tr><td>Doble vidrio, aluminio con rotura</td><td class="r">3,2</td></tr><tr><td>Doble vidrio, PVC</td><td class="r">2,7</td></tr><tr><td>Bajo emisivo, PVC</td><td class="r">1,8</td></tr>
+<tr><td>Tabique a local sin calefactar</td><td class="r">2,0</td></tr><tr><td>Medianería</td><td class="r">1,3</td></tr><tr><td>Forjado sin aislar</td><td class="r">1,2–1,7</td></tr></tbody></table>
+<h3 style="margin-top:14px">Coeficientes</h3><ul><li>Orientación: norte +10 %; este, oeste y nortes +5 %; con componente sur, 0.</li><li>Intermitencia: parada nocturna +10 %; reducción nocturna +5 %.</li>
+<li>Aire: Q (W) = 0,34 × caudal (m³/h) × ΔT. Sin ventilación controlada: 1 renovación/h (una fachada) o 1,5 (dos o más).</li>
+<li>Recuperador de calor: obligatorio por encima de 0,28 m³/s; descuenta lo que recupera.</li>
+<li>Generador = suma de locales (con simultaneidad) + pérdidas de la red, ÷ rendimiento.</li></ul>`},
+{id:'hidraulica',t:'Hidráulica de calefacción',sub:'Tuberías, pérdidas, accesorios y llenado',fuente:'Manual CONAIF de instalador (19.ª ed.) · RITE IT 1.3.4.2',html:`
+<ul><li>Caudal (l/h) = potencia (kcal/h) ÷ salto térmico. En kW: × 860.</li><li>Salto térmico: calderas 10–20 K; bombas de calor y emisores por debajo de 60 °C, 5–6 K.</li>
+<li>Pérdida de carga habitual: 10–30 mm c.a. por metro. Velocidad por debajo de 2 m/s; dentro de viviendas, 1 m/s.</li>
+<li>La bomba vence la pérdida del circuito más desfavorable más generador, emisor y válvulas.</li></ul>
+<h3 style="margin-top:14px">Longitud equivalente de accesorios (m)</h3><table><thead><tr><th>Ø</th><th class="r">Codo 90°</th><th class="r">T</th><th class="r">Retención</th><th class="r">Llave radiador</th></tr></thead><tbody>
+<tr><td>3/8"</td><td class="r">0,4</td><td class="r">1,5</td><td class="r">1,4</td><td class="r">3</td></tr><tr><td>1/2"</td><td class="r">0,5</td><td class="r">1,7</td><td class="r">1,7</td><td class="r">4</td></tr><tr><td>3/4"</td><td class="r">0,6</td><td class="r">1,8</td><td class="r">2,3</td><td class="r">5</td></tr><tr><td>1"</td><td class="r">0,8</td><td class="r">1,9</td><td class="r">2,85</td><td class="r">7</td></tr><tr><td>1 1/4"</td><td class="r">1,0</td><td class="r">2,4</td><td class="r">3,7</td><td class="r">9</td></tr><tr><td>1 1/2"</td><td class="r">1,3</td><td class="r">3,0</td><td class="r">4,7</td><td class="r">11</td></tr><tr><td>2"</td><td class="r">1,7</td><td class="r">4,0</td><td class="r">5,75</td><td class="r">15</td></tr></tbody></table>
+<h3 style="margin-top:14px">Agua por metro de tubo de acero (l/m)</h3><table><tbody><tr><td>3/8"</td><td class="r">0,13</td><td>1 1/4"</td><td class="r">1,40</td></tr><tr><td>1/2"</td><td class="r">0,22</td><td>1 1/2"</td><td class="r">2,30</td></tr><tr><td>3/4"</td><td class="r">0,38</td><td>2"</td><td class="r">3,80</td></tr><tr><td>1"</td><td class="r">0,61</td><td>2 1/2"</td><td class="r">5,25</td></tr></tbody></table>
+<h3 style="margin-top:14px">Requisitos del RITE</h3><ul><li>Llenado con desconector antirretorno, precedido de llave, filtro y contador; llenado manual y presostato de alarma (salvo calderas mixtas individuales hasta 70 kW).</li>
+<li>Conexión de llenado: DN 15 calor / DN 20 frío hasta 70 kW; DN 20 hasta 150 kW.</li><li>Vaciado parcial de DN 20 como mínimo; vaciado total por el punto más bajo.</li>
+<li>Filtro de 1 mm en cada circuito; 0,25 mm delante de válvulas automáticas de más de DN 15 y contadores.</li><li>Equipos con motor de más de 3 kW: conexión con elementos flexibles.</li>
+<li>Calderas sin protección anticondensación: bomba de recirculación de P/50 m³/h (P en kW) cuando el retorno baje de 50 °C.</li><li>Vasos de expansión siempre cerrados, conectados antes de la bomba, con tubo de al menos 20 mm.</li></ul>`},
+{id:'salas',t:'Salas de máquinas (RITE)',sub:'Calderas, aerotermia y frío de más de 70 kW',fuente:'RITE IT 1.3.4.1.2 · CTE DB SI · RSIF IF-07 · manual CONAIF tema 12. Para gas, además, ficha «Salas de máquinas de gas» (UNE 60601).',html:`
+<h3>Cuándo hay sala de máquinas</h3><ul><li>Local con generadores de calor o frío de más de 70 kW en total.</li><li><b>No</b> es sala: generadores de calor de 70 kW o menos, ni <b>equipos autónomos preparados para exterior de cualquier potencia</b> (enfriadoras y bombas de calor aerotérmicas monobloc en cubierta), ni locales con generadores de aire caliente o tubos radiantes.</li>
+<li>Equipos autónomos en exterior: zona no transitada; si hay tránsito, franja libre de 1 m vallada. Con gas denso, sin desagües ni rejillas a nivel de suelo en 1 m alrededor. Comprobar que el forjado aguanta el peso.</li></ul>
+<h3 style="margin-top:14px">Requisitos comunes</h3><ul><li>Acceso nunca por trampilla en suelo o techo; puerta con llave desde fuera y apertura fácil desde dentro; cartel «Sala de máquinas. Prohibida la entrada a toda persona ajena al servicio».</li>
+<li>Ninguna toma de ventilación a otros locales cerrados; sin filtraciones; desagüe eficaz.</li><li>Interruptor general junto a la puerta, sin cortar la ventilación; iluminación de 200 lux.</li>
+<li>Uso exclusivo; motores protegidos; pasos libres para sacar equipos; conexión a chimenea accesible.</li><li>Dentro: instrucciones de parada, teléfono del mantenedor y de bomberos, extintores y esquema de principio.</li>
+<li>Altura mínima 2,5 m y 0,5 m libres sobre la caldera. Caldera con quemador forzado: 0,5 m a un lateral, 0,7 m detrás, delante la profundidad de la caldera (mín. 1 m) con 2 m de altura libre.</li>
+<li>Riesgo alto (cuadro e interruptores fuera de la sala): edificios de pública concurrencia, agua a más de 110 °C o calderas de más de 600 kW.</li></ul>
+<table><thead><tr><th>Riesgo especial (DB SI)</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr></thead><tbody>
+<tr><td>Salas de calderas</td><td>70–200 kW</td><td>200–600 kW</td><td>más de 600 kW</td></tr><tr><td>Frío con halogenados</td><td>hasta 400 kW</td><td>más de 400 kW</td><td>—</td></tr>
+<tr><td>Paredes y techos</td><td>EI 90</td><td>EI 120</td><td>EI 180</td></tr><tr><td>Vestíbulo de independencia</td><td>No</td><td>Sí</td><td>Sí</td></tr></tbody></table>
+<h3 style="margin-top:14px">Sala de maquinaria frigorífica (RSIF IF-07)</h3><ul><li>No hace falta en compactos hasta 10 kg (L1), 2,5 kg (L2) o 1 kg (L3), ni en sistemas montados in situ hasta 2,5 / 1,5 / 1 kg.</li>
+<li>Uso exclusivo; sin llamas; dos extintores ABC; interruptor de emergencia dentro y fuera; puertas hacia fuera con antipánico; pasos estancos.</li>
+<li>Ventilación forzada si hay detector: 14 × m^(2/3) l/s, entre 6 y 15 renovaciones/h (calculadora «Sala frigorífica»).</li><li>Altura libre de 2,3 m bajo los componentes en zonas de paso.</li></ul>`}
+);
