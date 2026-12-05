@@ -202,5 +202,31 @@ window.PROTOCOLOS = [
  ['Comprueba la etiqueta del envase',''],
  ['No aceptes envases no recargables',''],
  ['Anota la compra en el registro de la empresa','Fecha, gas, kg, distribuidor y factura.']
+]},
+/* ---------------- AGUA Y GAS ---------------- */
+{id:'calefagua',cat:'Calefacción, ACS y gas',t:'Pruebas y puesta en servicio de calefacción por agua',cuando:'Calefacción por radiadores o suelo radiante, aerotermia, circuitos de frío por agua.',fuente:'RITE IT 2.2.2 · UNE-EN 14336',pasos:[
+ ['Revisa la instalación terminada','Que coincide con planos y manuales, accesible para mantenimiento, con purgadores en los puntos altos.'],
+ ['Limpia la red','Llenando y vaciando; con dispersante si el fabricante lo indica (nunca detergentes en ACS). Circuitos cerrados: pH de 7,5 o más.'],
+ ['Excluye lo que no aguante la presión de prueba','Caldera, vaso, válvulas de seguridad… cerrando válvulas o con tapones.'],
+ ['Prueba preliminar a la presión de llenado','Revisa todas las uniones.'],
+ ['Prueba de resistencia','Cerrados: 1,5 × presión máxima de trabajo (mín. 6 bar). ACS: 2 × (mín. 6 bar). Solar: 1,5 × (mín. 3 bar).','Hazla antes de tapar, aislar o cubrir el suelo radiante.'],
+ ['Si fuga: cambia la pieza y repite desde la prueba preliminar',''],
+ ['Llena despacio de abajo arriba y purga','Sin superar la presión de trabajo; desconecta el llenado según EN 1717 (antirretorno).'],
+ ['Protege contra heladas si no se usa enseguida',''],
+ ['Pon en marcha','Generador y bombas funcionando y todo el sistema recibiendo calor.'],
+ ['Equilibra caudales','Con las válvulas de equilibrado, según el diseño.'],
+ ['Ajusta los controles','Termostatos, curvas de calefacción, horarios.'],
+ ['Entrega la documentación','Instrucciones de uso y mantenimiento, esquemas, registros de pruebas.']
+]},
+{id:'localgas',cat:'Calefacción, ACS y gas',t:'Comprobar el local de una caldera o calentador de gas',cuando:'Antes de instalar o sustituir un aparato de gas hasta 70 kW.',fuente:'UNE 60670-6 · UNE-EN 1749',calc:['calc-ventgas'],pasos:[
+ ['Identifica el tipo de aparato en la placa','A (sin conducto), B (conducto, aire del local) o C (estanco).'],
+ ['Comprueba que puede ir en ese local','Dormitorios y baños: solo estancos. Nunca por debajo del primer sótano; con butano o propano, tampoco en el primer sótano.'],
+ ['Si es tipo B de tiro natural sin antirrevoco','Solo en exterior o en local exclusivo ventilado al exterior.'],
+ ['Calcula la ventilación y, con aparatos A, el volumen mínimo',''],
+ ['Elige la evacuación','Obra nueva: a cubierta. Edificio existente: a la chimenea si sirve, o a fachada si lo permite el fabricante.'],
+ ['Comprueba las distancias de la salida a fachada','40 cm a ventanas y rejillas, 2,20 m del suelo, 60 cm entre salidas, 30 cm bajo balcones, 1 m o 30 cm a pared lateral, 3 m o 2 m a pared de enfrente.'],
+ ['No mezcles tiro natural y forzado en la misma chimenea','Ni conectes campanas extractoras a la chimenea de un aparato de gas.'],
+ ['Conducto según el fabricante','Diámetro, longitud máxima y número de codos; tiro natural siempre en pendiente ascendente.'],
+ ['Con potencia total de más de 70 kW: sala de máquinas (UNE 60601)','']
 ]}
 ];

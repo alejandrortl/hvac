@@ -69,6 +69,7 @@ nav.bar svg{width:24px;height:24px}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .hide{display:none!important}
 .ficha ul{padding-left:20px;margin:0}.ficha li{margin:6px 0}.ficha h3{margin-bottom:6px}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sym{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13.5px;padding:8px 4px;border:1px solid var(--soft);border-radius:10px}
 .alert{border-radius:12px;padding:10px 12px;font-size:14.5px;margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
 </style>
 </head>
@@ -143,7 +144,8 @@ const CALCS = [
   ['calc-tco2','t CO₂ eq','y control de fugas'],['calc-carga','Carga total','fábrica + g/m'],
   ['calc-local','Carga máx. local','R32 · R290 por m²'],['calc-coquilla','Coquilla','espesor RITE'],
   ['calc-pt','Tabla P-T','presión ↔ temperatura'],['calc-pruebas','Pruebas','presiones desde PS'],
-  ['calc-unidades','Conversor','de unidades']
+  ['calc-unidades','Conversor','de unidades'],
+  ['calc-ventgas','Ventilación gas','local con caldera o cocina'],['calc-sala','Sala de máquinas','gas, más de 70 kW']
 ];
 const V = {};
 V.inicio = ()=>{
@@ -316,6 +318,65 @@ V['calc-unidades'] = ()=>{
     if(mag.value==='Temperatura'){ const i=+u.value; const c=i===0?v:i===1?(v-32)*5/9:v-273.15; tb.innerHTML=[['°C',c],['°F',c*9/5+32],['K',c+273.15]].map(([l,x])=>`<tr><td>${l}</td><td class="r"><b>${fmt(x,2)}</b></td></tr>`).join(''); return; }
     const L=C[mag.value],base=v/L[+u.value][1]; tb.innerHTML=L.map(([l,k])=>`<tr><td>${l}</td><td class="r"><b>${fmt(base*k,k*base<10?3:1)}</b></td></tr>`).join(''); };
   mag.addEventListener('change',fill); u.addEventListener('change',run); app.querySelector('#v').addEventListener('input',run); fill();
+};
+
+
+/* ----- Calculadora: ventilación de local con aparatos de gas (UNE 60670-6) ----- */
+V['calc-ventgas'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Ventilación de local con gas</h1></div>
+  <div class="card"><label class="f" for="pa">Potencia de aparatos tipo A (cocina, horno…)</label><div class="in-u"><input id="pa" inputmode="decimal" placeholder="0"><span>kW</span></div>
+  <label class="f" for="pb">Potencia de aparatos tipo B (caldera o calentador atmosférico o de tiro forzado)</label><div class="in-u"><input id="pb" inputmode="decimal" placeholder="0"><span>kW</span></div>
+  <label class="f" for="vol">Volumen del local</label><div class="in-u"><input id="vol" inputmode="decimal"><span>m³</span></div>
+  <label class="f">Ventilación</label>${seg('tv',[['dir','Directa al exterior'],['ind','A través de otro local']],'dir')}
+  <label class="f">¿Por conducto de más de 3 m?</label>${seg('cond',[['no','No'],['si','Sí']],'no')}
+  <label class="f">Gas</label>${seg('gas',[['ligero','Natural (más ligero que el aire)'],['denso','Butano / propano']],'ligero')}</div>
+  <div class="res" id="out"></div>
+  <p class="note">UNE 60670-6 (consumos caloríficos nominales de la placa). Los aparatos estancos (tipo C) no cuentan. Comprueba los valores en la edición vigente (2014).</p>`;
+  persist(app,'ventgas');
+  const run=()=>{ const A=num(app.querySelector('#pa').value)||0,B=num(app.querySelector('#pb').value)||0,vol=num(app.querySelector('#vol').value),ind=segVal(app,'tv')==='ind',cond=segVal(app,'cond')==='si',denso=segVal(app,'gas')==='denso',o=app.querySelector('#out');
+    const P=A+B; if(!(P>0)){o.innerHTML='<div class="s">Escribe la potencia de los aparatos de circuito abierto (A o B).</div>';return;}
+    let S = P<=25 ? (ind?125:100) : P*(ind?5:4); if(cond) S*=1.5;
+    let pos='';
+    if(A>0&&B>0) pos=`Dos aberturas de ${fmt(S/2,0)} cm² cada una: una abajo (borde superior a 50 cm del suelo o menos${denso?'; con butano o propano, borde inferior a 15 cm o menos':''}) y otra arriba (borde inferior a 1,80 m o más, o a 40 cm del techo), o campana o extractor.`;
+    else if(A>0) pos=denso?'Abajo: borde inferior a 15 cm del suelo o menos (rectangular: lado mayor no más del doble del menor).':'Arriba: borde inferior a 1,80 m o más, o a 40 cm del techo o menos.';
+    else pos='Ventilación directa, en cualquier posición (gas ligero). Con butano o propano, abajo.';
+    let vmin=''; if(A>0){ const Vm=A<=16?8:A-8; vmin=`<div class="s">Volumen mínimo por los aparatos tipo A: <b>${fmt(Vm,0)} m³</b>${vol>0?(vol>=Vm?' ✓':' ✗ el local es pequeño'):''}</div>`; }
+    o.innerHTML=`<div class="k">Superficie libre mínima de ventilación</div><div class="v">${fmt(S,0)} cm²</div><div class="s">${pos}</div>${vmin}<div class="s" style="margin-top:6px">Si hay quemadores sin detección de llama: ventilación rápida (puerta o ventana de 0,4 m² al exterior).</div>`; };
+  app.addEventListener('input',run); bindSeg(app,run); run();
+};
+
+/* ----- Calculadora: sala de máquinas de gas (UNE 60601) ----- */
+V['calc-sala'] = ()=>{
+  app.innerHTML = `<div class="top">${back()}<h1>Sala de máquinas de gas</h1></div>
+  <div class="card"><label class="f" for="qn">Consumo calorífico total de los generadores</label><div class="in-u"><input id="qn" inputmode="decimal"><span>kW</span></div>
+  <label class="f" for="ar">Superficie en planta de la sala</label><div class="in-u"><input id="ar" inputmode="decimal"><span>m²</span></div>
+  <label class="f" for="h">Altura libre de la sala</label><div class="in-u"><input id="h" inputmode="decimal" value="2,5"><span>m</span></div>
+  <label class="f" for="hum">Sección total de las chimeneas (opcional)</label><div class="in-u"><input id="hum" inputmode="decimal"><span>cm²</span></div>
+  <label class="f">Aire de combustión</label>${seg('aire',[['sala','De la sala'],['cond','Conducido al quemador desde fuera']],'sala')}
+  <label class="f">Gas</label>${seg('gas',[['ligero','Natural'],['denso','Propano']],'ligero')}</div>
+  <div class="card" id="out"></div>
+  <p class="note">UNE 60601:2013. Secciones para orificios circulares; rectangulares +5 % y lado mayor no más de 1,5 veces el menor. Solo aplica si la potencia útil conjunta supera 70 kW.</p>`;
+  persist(app,'sala');
+  const run=()=>{ const Q=num(app.querySelector('#qn').value),A=num(app.querySelector('#ar').value),H=num(app.querySelector('#h').value),ch=num(app.querySelector('#hum').value),cond=segVal(app,'aire')==='cond',denso=segVal(app,'gas')==='denso',o=app.querySelector('#out');
+    if(!(Q>0&&A>0)){o.innerHTML='<p class="muted" style="margin:0">Escribe el consumo calorífico y la superficie.</p>';return;}
+    const r=(l,v)=>`<tr><td>${l}</td><td class="r"><b>${v}</b></td></tr>`;
+    const inf= cond?20*A:5*Q, infC= cond?30*A:7.5*Q, infH= cond?40*A:10*Q;
+    const sup=Math.max(250,10*A), supC=ch>0?Math.max(250,ch/2):NaN;
+    const vol=A*(H>0?H:2.5);
+    o.innerHTML=`<table><tbody>
+    ${r('Entrada inferior por orificio',fmt(inf,0)+' cm²')}
+    ${r('Entrada inferior por conducto vertical',fmt(infC,0)+' cm²')}
+    ${r('Entrada por conducto horizontal o mixto',fmt(infH,0)+' cm²')}
+    ${r('Salida superior por orificio',fmt(sup,0)+' cm²')}
+    ${isFinite(supC)?r('Salida superior por conducto',fmt(supC,0)+' cm²'):''}
+    ${r('Ventilación mecánica (normal)',fmt(10*A+2*Q,0)+' m³/h')}
+    ${r('Ventilación mecánica (aumentada)',fmt(20*A+2*Q,0)+' m³/h')}
+    ${r('Superficie de baja resistencia',fmt(Math.max(1,vol/100),2)+' m²')}
+    ${r('Detectores de gas',Math.max(2,Math.ceil(A/25)))}
+    ${denso?r('Extracción (gas denso)',fmt(Math.max(100,10*A),0)+' m³/h'):''}
+    </tbody></table>
+    <p class="note" style="margin-bottom:0">Entrada con borde superior a 50 cm del suelo o menos${denso?' y borde inferior a 15 cm o menos':''}; a 50 cm de otras aberturas. Salida con borde inferior a 30 cm del techo o menos.</p>`; };
+  app.addEventListener('input',run); bindSeg(app,run); run();
 };
 
 /* ================= DIAGNÓSTICO ================= */
