@@ -199,8 +199,8 @@ const S=[
 ['Válvula de equilibrado',`${lines()}${bow()}<path d="M40 20V6M34 6H46" ${L}/><circle cx="30" cy="32" r="2.5" fill="currentColor"/><circle cx="50" cy="32" r="2.5" fill="currentColor"/>`],
 ['Termostato',box('TS')],['Presostato',box('PS')]
 ];
-window.CONSULTA.push({id:'simbolos',t:'Simbología de planos',sub:'Climatización, calefacción y ACS',fuente:'Símbolos habituales en esquemas de principio (dibujos de la app a partir de la hoja de simbología del curso). Puede haber variaciones entre proyectistas.',
- html:`<div class="symgrid">${S.map(([n,svg])=>`<div class="sym"><svg viewBox="0 -4 80 46" width="80" height="46" aria-hidden="true">${svg}</svg><span>${n}</span></div>`).join('')}</div>`});
+window.CONSULTA.push({id:'simbolos',t:'Simbología de planos',sub:'Climatización, calefacción y ACS',fuente:'Símbolos redibujados para la app a partir de la hoja de simbología del curso; fotos de la propia hoja. Puede haber variaciones entre proyectistas.',
+ html:`<p class="note" style="margin-top:0">Toca un símbolo para ver cómo es el componente real.</p><div class="symgrid">${S.map(([n,svg],i)=>`<button type="button" class="sym" data-img="img/simb/s${String(i+1).padStart(2,'0')}.jpg" data-n="${n}"><svg viewBox="0 -4 80 46" width="80" height="46" aria-hidden="true">${svg}</svg><span>${n}</span></button>`).join('')}</div>`});
 })();
 
 /* ---------- Gas combustible ---------- */

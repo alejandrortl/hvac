@@ -69,6 +69,8 @@ nav.bar svg{width:24px;height:24px}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .hide{display:none!important}
 .ficha ul{padding-left:20px;margin:0}.ficha li{margin:6px 0}.ficha h3{margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(10,14,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-box{background:var(--card);border-radius:18px;padding:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+button.sym{background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sym{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13.5px;padding:8px 4px;border:1px solid var(--soft);border-radius:10px}
 .alert{border-radius:12px;padding:10px 12px;font-size:14.5px;margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
 </style>
@@ -528,6 +530,13 @@ V.consulta = ()=>{
 V.ficha = id=>{
   const c=CONS.find(x=>x.id===id); if(!c){ location.hash='#consulta'; return; }
   app.innerHTML = `<div class="top">${back('#consulta')}<h1 style="font-size:26px">${c.t}</h1></div><div class="card ficha">${c.html}</div><p class="note">Fuente: ${c.fuente}</p>`;
+  app.querySelectorAll('.sym[data-img]').forEach(b=>b.addEventListener('click',()=>{
+    const d=document.createElement('div'); d.className='modal'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',b.dataset.n);
+    d.innerHTML=`<div class="modal-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="flex:1">${b.querySelector('svg').outerHTML}<h2 style="margin-top:4px">${b.dataset.n}</h2></div><button class="icon-btn" aria-label="Cerrar">✕</button></div><img src="${b.dataset.img}" alt="${b.dataset.n}" style="width:100%;border-radius:12px;background:#fff"></div>`;
+    const close=()=>d.remove(); d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('.icon-btn')) close(); });
+    document.addEventListener('keydown',function k(e){ if(e.key==='Escape'){close();document.removeEventListener('keydown',k);} });
+    document.body.appendChild(d); d.querySelector('.icon-btn').focus();
+  }));
   const pt=app.querySelector('#presTab');
   if(pt){ const gs=['R32','R410A','R134a','R290']; const ts=[-10,0,5,10,40,45,50,55];
     pt.innerHTML=`<table><thead><tr><th>${tLbl()}</th>${gs.map(g=>`<th class="r">${g}</th>`).join('')}</tr></thead><tbody>${ts.map(t=>`<tr><td>${fmt(tOut(t),0)}</td>${gs.map(g=>`<td class="r">${fmt(pOut(psat(g,t)),1)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">En ${presLbl()}. Evaporación habitual en frío: 0–10 °C. Condensación habitual: 40–55 °C.</p>`; }
