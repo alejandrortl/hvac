@@ -387,3 +387,32 @@ window.CONSULTA.push({id:'distancias',t:'Distancias de instalación del split',s
 <tr><td>Lateral de conexiones</td><td class="r"><b>≥ 30 cm</b> (servicio)</td></tr><tr><td>Delante (descarga)</td><td class="r"><b>≥ 50 cm</b>; mejor 1 m o más</td></tr><tr><td>Encima</td><td class="r"><b>≥ 30–60 cm</b> si hay techo</td></tr></tbody></table>
 <ul><li>Levantada 10–15 cm del suelo (agua, nieve, suciedad) y sobre antivibradores.</li><li>Que no recircule su propio aire caliente ni lo eche a una ventana o a la calle a menos de 2 m de altura (ordenanzas municipales).</li><li>En bomba de calor, prevé por dónde va el agua del desescarche.</li><li>En fachada: sujeción calculada para el peso y, a menudo, permiso de la comunidad o del ayuntamiento.</li></ul>`});
 })();
+
+window.CONSULTA.push({id:'aislamiento',t:'Aislamiento de tuberías (RITE)',sub:'Qué tabla es para el split y cuál para el agua',fuente:'RITE IT 1.2.4.2.1 (versión consolidada), procedimiento simplificado. Espesores para λ = 0,040 W/m·K a 10 °C.',html:`
+<div class="alert w" style="color:var(--ink)"><b>Para splits y VRF (tubo de refrigerante) vale solo la tabla 1.2.4.2.5.</b> Las tablas 1.2.4.2.1 a 1.2.4.2.4 y la de ACS son para tuberías de agua (calefacción, agua fría, ACS).</div>
+<h3>Tabla 1.2.4.2.5 · Circuitos frigoríficos de climatización</h3>
+<table><thead><tr><th>Diámetro exterior del tubo</th><th class="r">Interior</th><th class="r">Exterior</th></tr></thead><tbody>
+<tr><td>D ≤ 13 mm (1/4", 3/8", 1/2")</td><td class="r">10</td><td class="r">15</td></tr>
+<tr><td>13 &lt; D &lt; 26 mm (5/8", 3/4", 7/8")</td><td class="r">15</td><td class="r">20</td></tr>
+<tr><td>26 &lt; D &lt; 35 mm (1 1/8", 1 3/8")</td><td class="r">20</td><td class="r">25</td></tr>
+<tr><td>35 &lt; D &lt; 90 mm</td><td class="r">30</td><td class="r">40</td></tr><tr><td>D &gt; 90 mm</td><td class="r">40</td><td class="r">50</td></tr></tbody></table>
+<ul><li>No incluye el frío industrial.</li><li>Recorrido exterior de más de 25 m: espesor comercial inmediatamente superior, como mínimo +5 mm.</li>
+<li>En conexiones de equipos de refrigeración domésticos, espacios reducidos de curvas y juntas: se permite reducir 10 mm.</li>
+<li>Con un aislante mejor que 0,040 (PEX, elastomérico…) el espesor se corrige con la fórmula del RITE (calculadora «Coquilla»).</li></ul>
+<h3 style="margin-top:14px">Tubo preaislado de fábrica</h3>
+<p>El RITE dice que los equipos y tuberías aislados de fábrica cumplen <b>su normativa específica o la que determine el fabricante</b> (apartado 3), pero también que el espesor mínimo nunca puede ser menor que el de las tablas (apartado 7). Por eso los fabricantes declaran que cumplen aunque, recalculado con las tablas, no siempre llegue. Ejemplo con Halcosol (PEX 9 mm, λ ≈ 0,0365 a 10 °C): llega en interior hasta 1/2" (pide 8,5–8,7 mm); en exterior y desde 5/8" no llega.</p>
+<h3 style="margin-top:14px">Reglas generales</h3><ul>
+<li>Se aíslan las tuberías con fluido más frío que el ambiente y las de más de 40 °C que pasan por locales no calefactados (pasillos, patinillos, falsos techos, garajes, salas de máquinas…).</li>
+<li>En el exterior, acabado protegido contra la intemperie y juntas que no dejen pasar la lluvia.</li>
+<li>Barrera de vapor contra condensaciones intersticiales: resistencia mayor que 50 MPa·m²·s/g.</li>
+<li>Instalaciones de más de 70 kW: procedimiento alternativo (cálculo según UNE-EN ISO 12241), nunca por debajo de las tablas.</li>
+<li>Agua: pérdidas totales de la red no mayores del 4 % de la potencia transportada.</li>
+<li>Tuberías de agua de hasta 25 mm y menos de 10 m hasta la unidad terminal, empotradas o en canaleta interior: 10 mm, sin que haya condensaciones.</li></ul>
+<h3 style="margin-top:14px">Tuberías de agua (mm)</h3>
+<table><thead><tr><th>Ø exterior</th><th class="r">Frío int. (0–10 °C)</th><th class="r">Frío ext.</th><th class="r">Calor int. (40–60 °C)</th><th class="r">Calor ext.</th><th class="r">ACS int./ext.</th></tr></thead><tbody>
+<tr><td>≤ 35</td><td class="r">25</td><td class="r">45</td><td class="r">25</td><td class="r">35</td><td class="r">30 / 40</td></tr>
+<tr><td>35–60</td><td class="r">30</td><td class="r">50</td><td class="r">30</td><td class="r">40</td><td class="r">35 / 45</td></tr>
+<tr><td>60–90</td><td class="r">30</td><td class="r">50</td><td class="r">30</td><td class="r">40</td><td class="r">35 / 45</td></tr>
+<tr><td>90–140</td><td class="r">40</td><td class="r">60</td><td class="r">30</td><td class="r">40</td><td class="r">45 / 55</td></tr>
+<tr><td>&gt; 140</td><td class="r">40</td><td class="r">60</td><td class="r">35</td><td class="r">45</td><td class="r">45 / 55</td></tr></tbody></table>
+<p class="note">Otras temperaturas del agua: calculadora «Coquilla».</p>`});

@@ -262,19 +262,22 @@ V['calc-coquilla'] = ()=>{
   <label class="f" for="d">Diámetro exterior del tubo</label><select id="d">${PIPES.map(p=>`<option value="${p[1]}">${U.tubo==='in'?p[0]+' · '+fmt(p[1],2)+' mm':fmt(p[1],2)+' mm ('+p[0]+')'}</option>`).join('')}<option value="otro">Otro…</option></select>
   <div id="otroBox" class="hide"><div class="in-u" style="margin-top:6px"><input id="dmm" inputmode="decimal" placeholder="diámetro"><span>mm</span></div></div>
   <label class="f">Recorrido</label>${seg('rec',[['int','Interior del edificio'],['ext','Exterior']],'int')}
+  <div id="largoBox"><label class="f">¿El tramo exterior pasa de 25 m?</label>${seg('largo',[['no','No'],['si','Sí']],'no')}</div>
   <div id="tempBox" class="hide"><label class="f" for="tf">Temperatura del fluido</label><select id="tf"></select></div>
   <label class="f" for="mat">Aislamiento</label><select id="mat"><option value="0.040|">Genérico (λ 0,040, el de referencia del RITE)</option><option value="0.0365|9">Tubo preaislado Halcosol (PEX 9 mm, λ ≈ 0,0365)</option><option value="0.036|">Espuma elastomérica típica (λ ≈ 0,036)</option><option value="x|">Otro: escribo la λ</option></select>
   <label class="f" for="lam">Conductividad del aislante a 10 °C (ficha técnica)</label><div class="in-u"><input id="lam" inputmode="decimal" value="0,040"><span>W/m·K</span></div>
   <label class="f" for="ereal">Espesor que tiene tu aislamiento (opcional)</label><div class="in-u"><input id="ereal" inputmode="decimal" placeholder="p. ej. 9"><span>mm</span></div></div>
   <div class="res" id="out"></div>
-  <p class="note">Tablas del RITE para un aislante de referencia λ = 0,040 W/m·K (IT 1.2.4.2.1). Con otro λ se corrige con la fórmula del RITE. Por fuera, además, protección contra la radiación solar y la intemperie, y en frío barrera de vapor.</p>`;
+  <div class="card small" id="preNota"></div>
+  <p class="note">RITE IT 1.2.4.2.1, procedimiento simplificado: espesores para un aislante de referencia λ = 0,040 W/m·K a 10 °C; con otro λ se corrige con la fórmula del propio RITE (apartado 8). La tabla 1.2.4.2.5 es la de <b>circuitos frigoríficos de climatización</b> (splits, VRF); las demás son para agua. En las conexiones de equipos de refrigeración domésticos, curvas y juntas se permite reducir 10 mm. Por fuera, protección contra la intemperie; en frío, barrera de vapor. Más detalle en Consulta → «Aislamiento de tuberías (RITE)».</p>`;
   const tf=app.querySelector('#tf');
   const setTemps=()=>{ const t=segVal(app,'tipo'); app.querySelector('#tempBox').classList.toggle('hide',t==='frig'); tf.innerHTML = t==='frio'?'<option value="-10a0">−10 a 0 °C</option><option value="1a10" selected>1 a 10 °C</option><option value="11a40">más de 10 °C</option>':'<option value="41a60" selected>40 a 60 °C</option><option value="61a100">60 a 100 °C</option><option value="101a180">100 a 180 °C</option>'; };
   const run=()=>{ const t=segVal(app,'tipo'),ext=segVal(app,'rec')==='ext',sel=app.querySelector('#d').value; app.querySelector('#otroBox').classList.toggle('hide',sel!=='otro');
     const D=sel==='otro'?num(app.querySelector('#dmm').value):num(sel), lam=num(app.querySelector('#lam').value), o=app.querySelector('#out');
     if(!(D>0)){o.innerHTML='<div class="s">Elige el diámetro.</div>';return;}
     let eref, nota='';
-    if(t==='frig'){ const r=FRIG.find(r=>D<=r[0]); eref=ext?r[2]:r[1]; nota='Tabla 1.2.4.2.5 (circuitos frigoríficos de climatización).'; }
+    app.querySelector('#largoBox').classList.toggle('hide',!(t==='frig'&&ext));
+    if(t==='frig'){ const r=FRIG.find(r=>D<=r[0]); eref=ext?r[2]:r[1]; nota='Tabla 1.2.4.2.5 (circuitos frigoríficos de climatización).'; if(ext&&segVal(app,'largo')==='si'){ eref+=5; nota+=' Recorrido exterior de más de 25 m: +5 mm como mínimo (espesor comercial inmediatamente superior).'; } }
     else { const idx=DCUT.findIndex(c=>D<=c); const tab=t==='frio'?FRIO_INT:CAL_INT; eref=tab[tf.value][idx]; if(ext){ eref+= t==='frio'?20:10; nota=`Tabla de interior + ${t==='frio'?20:10} mm por ir por fuera (compruébalo en la tabla de exterior del RITE).`; } else nota=t==='frio'?'Tabla 1.2.4.2.3 (fluidos fríos, interior).':'Tabla 1.2.4.2.1 (fluidos calientes, interior).'; }
     let e=eref; if(lam>0&&Math.abs(lam-0.04)>1e-4){ e=D/2*(Math.exp((lam/0.04)*Math.log((D+2*eref)/D))-1); }
     const er=num(app.querySelector('#ereal').value); let ver='';
@@ -282,6 +285,8 @@ V['calc-coquilla'] = ()=>{
       if(t==='frig'){ const rows=PIPES.slice(0,7).map(([n,Dd])=>{ const rr=FRIG.find(x=>Dd<=x[0]); const f=(eb)=>lam>0&&Math.abs(lam-0.04)>1e-4?Dd/2*(Math.exp((lam/0.04)*Math.log((Dd+2*eb)/Dd))-1):eb; const ei=f(rr[1]), ee=f(rr[2]); return `<tr><td>${n}</td><td class="r">${fmt(ei,1)} ${er+0.05>=ei?'✓':'✗'}</td><td class="r">${fmt(ee,1)} ${er+0.05>=ee?'✓':'✗'}</td></tr>`; }).join('');
         ver+=`<table style="margin-top:8px;color:#fff"><thead><tr><th style="color:#C9D0DA">Tubo</th><th class="r" style="color:#C9D0DA">Interior (mm)</th><th class="r" style="color:#C9D0DA">Exterior (mm)</th></tr></thead><tbody>${rows}</tbody></table><div class="s">✓ = cumple con ${fmt(er,0)} mm de este aislamiento.</div>`; } }
     o.innerHTML=`<div class="k">Espesor mínimo</div><div class="v">${fmt(e,1)} mm</div><div class="s">${lam>0&&Math.abs(lam-0.04)>1e-4?`Equivale a ${eref} mm de un aislante de 0,040. `:''}${nota}</div><div class="s">Coquilla comercial: elige el espesor igual o superior (9, 13, 19, 25, 32 mm…).</div>${ver}`; };
+  const pre=()=>{ const v=app.querySelector('#mat').value; app.querySelector('#preNota').innerHTML = v.endsWith('|9') ? '<b>Tubo preaislado de fábrica.</b> El RITE (IT 1.2.4.2.1.1, apartado 3) dice que las tuberías que vienen aisladas de fábrica deben cumplir «su normativa específica» o la que determine el fabricante: por eso Halcor declara que cumple. Pero el mismo apartado 7 dice que el espesor no puede ser menor que el de las tablas. Interpretación prudente: úsalo tal cual donde la tabla te dé ✓ y, donde no, añade coquilla por encima. Si un inspector o la memoria lo exigen, esta tabla es tu justificación.' : ''; app.querySelector('#preNota').classList.toggle('hide',!v.endsWith('|9')); };
+  app.querySelector('#mat').addEventListener('change',pre); pre();
   app.querySelector('#mat').addEventListener('change',e=>{ const [l,es]=e.target.value.split('|'); if(l!=='x'){ app.querySelector('#lam').value=String(l).replace('.',','); } if(es) app.querySelector('#ereal').value=es; run(); });
   setTemps(); app.addEventListener('input',run); app.addEventListener('change',run); bindSeg(app,(k)=>{ if(k==='tipo') setTemps(); run(); }); run();
 };
