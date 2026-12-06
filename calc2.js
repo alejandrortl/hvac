@@ -199,15 +199,17 @@ V['calc-caja']=()=>{
   <div class="grid2"><div><label class="f" for="wc">Ancho de la caja</label><div class="in-u"><input id="wc" inputmode="decimal" value="52"><span>cm</span></div></div><div><label class="f" for="hc">Alto de la caja</label><div class="in-u"><input id="hc" inputmode="decimal" value="10"><span>cm</span></div></div></div>
   <label class="f">Pared lateral más cercana</label>${H.seg('lado',[['izq','A la izquierda'],['der','A la derecha']],'der')}
   <label class="f" for="dp">Distancia del lateral de la unidad a esa pared</label><div class="in-u"><input id="dp" inputmode="decimal" value="20"><span>cm</span></div>
+  <label class="f" for="mi">Borde izquierdo de la unidad → borde izquierdo de la caja (mirando a la pared)</label><div class="in-u"><input id="mi" inputmode="decimal" value="5"><span>cm</span></div>
+  <p class="note" style="margin:4px 0 0">La caja va desplazada hacia la izquierda, que es donde quedan las conexiones de la unidad y donde se hacen los empalmes con salida trasera. Comprueba con la plantilla de la placa de montaje que el agujero de salida de tubos cae dentro de la caja.</p>
   <div class="grid2"><div><label class="f" for="lb">Distancia del desagüe hasta la bajante</label><div class="in-u"><input id="lb" inputmode="decimal" value="3"><span>m</span></div></div><div><label class="f">Pendiente</label>${H.seg('pd',[['1','1 %'],['2','2 %']],'2')}</div></div></div>
   <div class="card" id="out"></div>
-  <p class="note">Criterio: la caja queda escondida detrás de la unidad, horizontal y centrada con la placa de montaje (así lo piden los fabricantes de cajas), en la parte baja de la unidad, que es por donde salen tubos, cable y desagüe. La placa de montaje no debe sobresalir más de 25 mm hacia la caja. Mide la unidad real (o la del catálogo) antes de empotrar: si luego se pone otra marca, cambian las medidas.</p>`;
+  <p class="note">Criterio: la caja queda escondida detrás de la unidad, horizontal, en la parte baja (por donde salen tubos, cable y desagüe) y desplazada hacia la izquierda, para que los empalmes de los tubos de la unidad con los de la pared queden dentro de la caja. La placa de montaje no debe sobresalir más de 25 mm hacia la caja. Mide la unidad real (o la del catálogo) antes de empotrar: si luego se pone otra marca, cambian las medidas.</p>`;
   H.persist(A(),'caja');
   const run=()=>{ const r=A(),g=id=>H.num(r.querySelector('#'+id).value);
     const Ht=g('ht'),st=g('st'),au=g('au'),wu=g('wu'),wc=g('wc'),hc=g('hc'),dp=g('dp'),lb=g('lb'),pd=H.num(H.segVal(r,'pd')),der=H.segVal(r,'lado')==='der';
     if(![Ht,st,au,wu,wc,hc,dp].every(x=>x>0)){r.querySelector('#out').innerHTML='<p class="muted" style="margin:0">Rellena las medidas.</p>';r.querySelector('#dib').innerHTML='';return;}
-    const uTop=Ht-st, uBot=uTop-au, cBot=uBot+3, cTop=cBot+hc, eje=dp+wu/2, cLat=eje-wc/2;
-    const desHmax=cBot-lb*pd; const okV=cTop<=uTop-3, okH=wc<=wu-6;
+    const mi=Math.max(0,g('mi')||0); const uTop=Ht-st, uBot=uTop-au, cBot=uBot+3, cTop=cBot+hc, eje=dp+wu/2; const cLat= der ? dp+wu-mi-wc : dp+mi; const desv=(wu-wc)/2-mi;
+    const desHmax=cBot-lb*pd; const okV=cTop<=uTop-3, okH=wc+mi<=wu-3;
     // dibujo: detalle de la zona de la unidad
     const W=340, Hs=250, y0=uBot-40, xr=dp+wu+30, sc=Math.min((W-40)/xr,(Hs-40)/(Ht-y0));
     const X=x=>der? W-20-x*sc : 20+x*sc, Y=y=>20+(Ht-y)*sc;
@@ -215,7 +217,7 @@ V['calc-caja']=()=>{
     const ux1=X(dp), ux2=X(dp+wu), cx1=X(cLat), cx2=X(cLat+wc), wallX=X(0);
     const dim=(x1,y1,x2,y2,t,tx,ty,anc='middle')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1F6FD1" stroke-width="1.6" marker-start="url(#ac)" marker-end="url(#ac)"/><text x="${tx}" y="${ty}" font-size="12" font-weight="700" fill="#1F6FD1" text-anchor="${anc}">${t}</text>`;
     const far=X(dp+wu+14), farTxt=far+(der?-5:5), anc=der?'end':'start';
-    const dX=der?L(cx1,cx2):Math.max(cx1,cx2), dDir=der?-1:1;
+    const dX=L(cx1,cx2), dDir=-1;
     r.querySelector('#dib').innerHTML=`<svg viewBox="0 0 ${W} ${Hs}" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Detalle con la posición de la caja de preinstalación detrás de la unidad interior">
     <defs><marker id="ac" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F6FD1"/></marker></defs>
     <line x1="0" y1="${Y(Ht)}" x2="${W}" y2="${Y(Ht)}" stroke="currentColor" stroke-width="3"/><text x="${der?8:W-8}" y="${Y(Ht)-6}" font-size="11" fill="currentColor" text-anchor="${der?'start':'end'}">techo · ${H.fmt(Ht,0)} cm</text>
@@ -224,12 +226,12 @@ V['calc-caja']=()=>{
     <text x="${(ux1+ux2)/2}" y="${Y(uTop)+16}" text-anchor="middle" font-size="11" fill="currentColor">unidad interior (${H.fmt(wu,0)} × ${H.fmt(au,0)})</text>
     <rect x="${L(cx1,cx2)}" y="${Y(cTop)}" width="${Wd(cx1,cx2)}" height="${hc*sc}" fill="#F2B705" fill-opacity=".6" stroke="#9A7400" stroke-width="2"/>
     <text x="${(cx1+cx2)/2}" y="${Y(cTop)+hc*sc/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#5A4500">caja</text>
-    <line x1="${(ux1+ux2)/2}" y1="${Y(uTop)-4}" x2="${(ux1+ux2)/2}" y2="${Y(uBot)+18}" stroke="#D23A2A" stroke-width="1" stroke-dasharray="3 3"/><text x="${(ux1+ux2)/2}" y="${Y(uBot)+30}" text-anchor="middle" font-size="10" fill="#D23A2A">eje común</text>
-    <path d="M${dX} ${Y(cBot)} L${dX+dDir*40} ${Y(cBot)+lb*pd*0.6+8}" stroke="#1F6FD1" stroke-width="2" stroke-dasharray="4 3"/><text x="${dX+dDir*44}" y="${Y(cBot)+lb*pd*0.6+20}" font-size="10" fill="#1F6FD1" text-anchor="${der?'end':'start'}">desagüe ${pd} %</text>
+    <line x1="${(ux1+ux2)/2}" y1="${Y(uTop)-4}" x2="${(ux1+ux2)/2}" y2="${Y(uBot)+18}" stroke="#D23A2A" stroke-width="1" stroke-dasharray="3 3"/><text x="${(ux1+ux2)/2}" y="${Y(uBot)+30}" text-anchor="middle" font-size="10" fill="#D23A2A">eje de la unidad</text>
+    <path d="M${dX} ${Y(cBot)} L${dX+dDir*40} ${Y(cBot)+lb*pd*0.6+8}" stroke="#1F6FD1" stroke-width="2" stroke-dasharray="4 3"/><text x="${Math.max(4,dX-60)}" y="${Y(cBot)+lb*pd*0.6+20}" font-size="10" fill="#1F6FD1" text-anchor="start">desagüe ${pd} %</text>
     ${dim(far,Y(Ht),far,Y(uTop),H.fmt(st,0)+' cm',farTxt,Y(Ht-st/2)+4,anc)}
     ${dim(far,Y(uTop),far,Y(uBot),H.fmt(au,0)+' cm',farTxt,Y(uTop-au/2)+4,anc)}
     ${dim(wallX,Y(uTop)-14,ux1,Y(uTop)-14,H.fmt(dp,0)+' cm',(wallX+ux1)/2,Y(uTop)-18)}
-    ${dim(wallX,Y(cBot)+12,cx1,Y(cBot)+12,H.fmt(cLat,0)+' cm',(wallX+cx1)/2,Y(cBot)+26)}
+    <line x1="${cx1}" y1="${Y(cBot)}" x2="${cx1}" y2="${Y(uBot)+56}" stroke="#9A7400" stroke-width="1" stroke-dasharray="2 3"/>${dim(wallX,Y(uBot)+52,cx1,Y(uBot)+52,H.fmt(cLat,0)+' cm (caja)',(wallX+cx1)/2,Y(uBot)+68)}
     <text x="${(cx1+cx2)/2}" y="${Hs-8}" text-anchor="middle" font-size="12" font-weight="700" fill="#9A7400">base de la caja a ${H.fmt(cBot,0)} cm del suelo</text>
     </svg>`;
     r.querySelector('#out').innerHTML=`<h3>Dónde empotrar la caja</h3><table><tbody>
@@ -238,10 +240,11 @@ V['calc-caja']=()=>{
     <tr><td><b>Base de la caja</b></td><td class="r"><b>${H.fmt(cBot,0)} cm del suelo</b></td></tr>
     <tr><td>Parte de arriba de la caja</td><td class="r">${H.fmt(cTop,0)} cm</td></tr>
     <tr><td><b>Lateral de la caja a la pared</b></td><td class="r"><b>${H.fmt(cLat,0)} cm</b> (${der?'derecha':'izquierda'})</td></tr>
-    <tr><td>Eje de la caja y de la unidad</td><td class="r">${H.fmt(eje,0)} cm de la pared</td></tr>
+    <tr><td>Borde izquierdo de la caja</td><td class="r">${H.fmt(mi,0)} cm del borde izquierdo de la unidad</td></tr>
+    <tr><td>Desplazamiento respecto al eje de la unidad</td><td class="r">${H.fmt(Math.abs(desv),0)} cm a la ${desv>=0?'izquierda':'derecha'}</td></tr>
     <tr><td>Desagüe en la bajante, como máximo a</td><td class="r">${H.fmt(desHmax,0)} cm del suelo</td></tr></tbody></table>
     ${okV?'':'<div class="alert e" style="color:#12161C">La caja es más alta que el hueco detrás de la unidad: se vería. Usa una caja más baja o revisa las medidas.</div>'}
-    ${okH?'':'<div class="alert e" style="color:#12161C">La caja es casi tan ancha como la unidad: asoma por los lados.</div>'}
+    ${okH?'':'<div class="alert e" style="color:#12161C">La caja asoma por el lado derecho de la unidad: reduce el desplazamiento o usa una caja más estrecha.</div>'}
     <p class="note" style="margin:8px 0 0">Bandeja de condensados de la caja hacia el lado por donde saldrá el desagüe de la unidad. Tubo de desagüe Ø 16–20 mm con pendiente continua del ${pd} %. Protege tubos y cable dentro de la caja hasta montar la unidad.</p>`; };
   A().addEventListener('input',run); H.bindSeg(A(),run); run();
 };
