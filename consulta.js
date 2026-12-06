@@ -278,60 +278,32 @@ window.CONSULTA.push(
 <p class="note">Entrada inferior con borde superior a 50 cm del suelo o menos (gas denso: borde inferior a 15 cm o menos). Salida superior a 30 cm del techo o menos. Orificios rectangulares: +5 % y lado mayor no más de 1,5 veces el menor. Detectores: uno por cada 25 m² (mínimo dos), que actúen antes del 30 % del LIE, con electroválvula normalmente cerrada fuera de la sala y rearme manual. Gas más denso que el aire: extracción de 10 × A m³/h (mín. 100). Pruebas del sistema cada 6 meses.</p>`}
 );
 
-/* ---------- Caldera: partes (dibujo propio) ---------- */
+/* ---------- Caldera: partes (figura 5.26 del manual CONAIF) ---------- */
 (()=>{
-const R='#D23A2A',B='#1F6FD1',Y='#C99A00',G='currentColor';
-const n=(x,y,k)=>`<g><circle cx="${x}" cy="${y}" r="9" fill="#12161C"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${k}</text></g>`;
-const svg=`<svg viewBox="0 0 360 520" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="Esquema de una caldera mural de condensación con sus partes numeradas">
-<rect x="60" y="40" width="240" height="400" rx="14" fill="var(--soft)" stroke="${G}" stroke-width="2"/>
-<rect x="158" y="2" width="44" height="40" fill="var(--card)" stroke="${G}" stroke-width="2"/><rect x="170" y="2" width="20" height="40" fill="var(--soft)" stroke="${G}" stroke-width="1.5"/>
-<circle cx="180" cy="72" r="18" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M180 72l10-12M180 72l12 8M180 72l-4 15M180 72l-14-5M180 72l-2-16" stroke="${G}" stroke-width="2"/>
-<rect x="128" y="100" width="104" height="125" rx="12" fill="var(--card)" stroke="${G}" stroke-width="2"/>
-${[0,1,2,3,4,5].map(i=>`<ellipse cx="180" cy="${116+i*18}" rx="44" ry="6" fill="none" stroke="${R}" stroke-width="2"/>`).join('')}
-<rect x="164" y="122" width="32" height="70" rx="6" fill="var(--soft)" stroke="${G}" stroke-width="2"/><path d="M172 175q4-10 8 0q4-10 8 0" stroke="#F2B705" stroke-width="3" fill="none"/>
-<path d="M200 150h14M200 160h14" stroke="${G}" stroke-width="2"/>
-<path d="M200 225v28h18v-18" fill="none" stroke="${G}" stroke-width="3"/><path d="M209 253v30" stroke="${G}" stroke-width="2" stroke-dasharray="4 3"/>
-<rect x="70" y="80" width="40" height="150" rx="18" fill="var(--card)" stroke="${G}" stroke-width="2"/><line x1="70" y1="150" x2="110" y2="150" stroke="${G}" stroke-width="1.5"/>
-<rect x="244" y="52" width="48" height="56" rx="4" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M250 64h36M250 74h28M250 84h32M250 94h20" stroke="${G}" stroke-width="1.5"/>
-<path d="M90 470V255h50v-30" fill="none" stroke="${B}" stroke-width="4"/><path d="M90 236v19" stroke="${G}" stroke-width="2"/>
-<path d="M232 130h58v250H165" fill="none" stroke="${R}" stroke-width="4"/>
-<path d="M150 395v5h-25v70" fill="none" stroke="${R}" stroke-width="4"/>
-<path d="M150 365v-30h75" fill="none" stroke="${R}" stroke-width="3"/><path d="M225 352H104v-14" fill="none" stroke="${B}" stroke-width="3"/>
-<path d="M140 372l20 16v-16l-20 16z" fill="var(--card)" stroke="${G}" stroke-width="2"/>
-<rect x="225" y="300" width="50" height="66" rx="3" fill="var(--card)" stroke="${G}" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<line x1="${232+i*9}" y1="304" x2="${232+i*9}" y2="362" stroke="${G}" stroke-width="1.2"/>`).join('')}
-<path d="M265 470V366" stroke="${B}" stroke-width="4"/><path d="M240 470V366" stroke="${R}" stroke-width="4" stroke-dasharray="7 4"/>
-<circle cx="90" cy="320" r="16" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M84 311l14 9-14 9z" fill="${G}"/>
-<circle cx="90" cy="297" r="5" fill="var(--card)" stroke="${G}" stroke-width="2"/>
-<circle cx="120" cy="268" r="6" fill="var(--card)" stroke="${G}" stroke-width="2"/>
-<path d="M70 368l12 8-12 8z" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M90 376h-8" stroke="${G}" stroke-width="2"/>
-<circle cx="290" cy="175" r="4" fill="${G}"/><circle cx="90" cy="280" r="4" fill="${G}"/>
-<path d="M172 470V418" stroke="${Y}" stroke-width="4" stroke-dasharray="8 4"/><rect x="160" y="400" width="26" height="20" rx="3" fill="var(--card)" stroke="${G}" stroke-width="2"/><path d="M172 400V92" stroke="${Y}" stroke-width="2.5" stroke-dasharray="6 4"/>
-<path d="M210 425l10 7v-14l-10 7zM230 425l-10 7v-14l10 7z" fill="var(--card)" stroke="${G}" stroke-width="1.5" transform="translate(30,0)"/>
-<text x="90" y="490" text-anchor="middle" font-size="11" fill="${B}">Retorno</text><text x="125" y="505" text-anchor="middle" font-size="11" fill="${R}">Ida</text>
-<text x="172" y="490" text-anchor="middle" font-size="11" fill="${Y}">Gas</text><text x="240" y="505" text-anchor="middle" font-size="11" fill="${R}">ACS</text><text x="270" y="490" text-anchor="middle" font-size="11" fill="${B}">Fría</text>
-${n(214,22,1)}${n(156,72,2)}${n(246,212,3)}${n(146,140,4)}${n(225,170,5)}${n(232,262,6)}${n(52,110,7)}${n(310,72,8)}${n(64,320,9)}${n(64,292,10)}${n(132,286,11)}${n(56,378,12)}${n(306,175,13)}${n(200,410,14)}${n(282,412,15)}${n(296,332,16)}${n(150,355,17)}${n(314,462,18)}
-</svg>`;
-const L=[['Conducto concéntrico','Saca humos por el centro y toma aire por fuera (caldera estanca, tipo C).'],
-['Ventilador','Mueve el aire de combustión; en las de premezcla, mezcla aire y gas.'],
-['Intercambiador de condensación','Cuerpo de caldera: pasa el calor de los humos al agua y los enfría hasta condensar el vapor.'],
-['Quemador de premezcla','Quema la mezcla de aire y gas; modula la potencia.'],
-['Electrodos de encendido e ionización','Hacen la chispa y detectan que hay llama; sin llama, la caldera se bloquea.'],
-['Sifón de condensados','Recoge el agua ácida de la condensación y la manda al desagüe sin dejar salir humos.'],
-['Vaso de expansión','Absorbe la dilatación del agua de calefacción. Lleva precarga de aire o nitrógeno.'],
-['Placa electrónica','Controla encendido, modulación, bomba, válvula de 3 vías y seguridades; muestra los códigos de error.'],
-['Bomba circuladora','Mueve el agua por la caldera y los radiadores o el suelo radiante.'],
-['Purgador automático','Saca el aire del circuito (suele ir sobre la bomba).'],
-['Sensor de presión / manómetro','Vigila la presión del circuito (normal 1–1,5 bar en frío).'],
-['Válvula de seguridad','Abre si la presión llega al tarado (normalmente 3 bar).'],
-['Sondas de temperatura (NTC)','Miden ida y retorno para regular y proteger.'],
-['Válvula de gas','Abre y regula el gas según manda la placa.'],
-['Llave de llenado','Mete agua de la red al circuito de calefacción.'],
-['Intercambiador de placas de ACS','Calienta el agua sanitaria con el agua de la caldera, sin mezclarlas.'],
-['Válvula de 3 vías','Manda el agua caliente a calefacción o al intercambiador de ACS.'],
-['Conexiones','Retorno e ida de calefacción, gas, salida de ACS y entrada de agua fría (el orden cambia según el fabricante).']];
-window.CONSULTA.push({id:'caldera',t:'Partes de la caldera',sub:'Caldera mural mixta de condensación',fuente:'Esquema genérico dibujado para la app. Cada fabricante coloca los componentes a su manera: mira el despiece del manual.',
- html:`${svg}<ol style="padding-left:22px;margin:12px 0 0">${L.map(([t,d])=>`<li style="margin:6px 0"><b>${t}.</b> <span class="muted">${d}</span></li>`).join('')}</ol>
- <h3 style="margin-top:14px">Tipos de caldera</h3><ul><li><b>Atmosférica (B11):</b> toma aire del local, tiro natural; ya no se fabrica para calefacción.</li><li><b>Estanca de tiro forzado (C):</b> aire y humos por conducto propio.</li><li><b>Baja temperatura:</b> admite retornos de 35–40 °C sin dañarse.</li><li><b>Condensación:</b> aprovecha el calor latente del vapor de los humos; rinde más cuanto más frío vuelve el agua (ideal por debajo de 55 °C de retorno, mejor con suelo radiante). Necesita desagüe de condensados.</li></ul>`});
+const L=[['Termostato de regulación','Mantiene la temperatura del agua de calefacción que eliges en el mando.'],
+['Termostato límite de temperatura','Seguridad: corta el gas si el agua se calienta demasiado.'],
+['Intercambiador','Cuerpo de caldera con aletas: pasa el calor de la llama al agua. En esta caldera es bitérmico (un circuito para calefacción y otro para ACS).'],
+['Termopar del piloto','Detecta la llama del piloto; si se apaga, cierra el gas.'],
+['Quemador','Rampa de quemadores atmosféricos donde se produce la llama.'],
+['Electroválvula','Abre o cierra el paso de gas al quemador por orden del control.'],
+['Mecanismo del gas','Bloque de la válvula de gas: regula el caudal según la demanda.'],
+['Bomba, desgasificador y purgador','Mueve el agua de calefacción y le quita el aire.'],
+['Paro','Interruptor de paro.'],
+['Marcha','Interruptor de marcha.'],
+['Caja disyuntora','Caja de conexiones y protección eléctrica.'],
+['By-pass automático','Deja circular agua por la caldera aunque los radiadores estén cerrados.'],
+['Válvula inversora','Desvía el calor a calefacción o a ACS; prioridad al ACS cuando se abre un grifo.'],
+['Manómetro y termómetro','Presión (normal 1–1,5 bar en frío) y temperatura del circuito.'],
+['Acuastato','Termostato del agua que gobierna el funcionamiento.'],
+['Pieza eléctrica','Encendido piezoeléctrico (P) del piloto.'],
+['Vaso de expansión','Absorbe la dilatación del agua de calefacción; tiene precarga de aire.'],
+['Válvula de seguridad','Descarga si la presión llega al tarado (normalmente 3 bar).'],
+['Placa de conexiones','Tomas de ida y retorno de calefacción, gas, agua fría y salida de ACS.']];
+window.CONSULTA.push({id:'caldera',t:'Partes de la caldera',sub:'Caldera mural mixta: esquema de funcionamiento',fuente:'Figura 5.26 del manual de Instalador de Calefacción, Climatización y ACS (CONAIF, 19.ª ed.). Es una caldera mixta atmosférica clásica; en las de condensación cambian el quemador (premezcla con ventilador), el intercambiador y aparece el sifón de condensados.',
+ html:`<a href="img/caldera-mixta.jpg" target="_blank" rel="noopener"><img src="img/caldera-mixta.jpg" alt="Esquema de funcionamiento de una caldera mural mixta con sus piezas numeradas del 1 al 19" style="width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px"></a>
+ <p class="note" style="text-align:center">Representada en posición «agua sanitaria». Toca la imagen para verla en grande.</p>
+ <ol style="padding-left:24px;margin:12px 0 0">${L.map(([t,d])=>`<li style="margin:6px 0"><b>${t}.</b> <span class="muted">${d}</span></li>`).join('')}</ol>
+ <h3 style="margin-top:14px">Tipos de caldera</h3><ul><li><b>Atmosférica (B11):</b> como la del esquema; toma aire del local y tira por chimenea natural. Ya no se fabrica para calefacción.</li><li><b>Estanca de tiro forzado (C):</b> aire y humos por conducto propio, con ventilador.</li><li><b>Baja temperatura:</b> admite retornos de 35–40 °C sin dañarse.</li><li><b>Condensación:</b> aprovecha el calor del vapor de los humos; rinde más cuanto más frío vuelve el agua (mejor por debajo de 55 °C de retorno). Necesita desagüe de condensados.</li></ul>`});
 })();
 
 /* ---------- Cálculo de cargas: tablas ---------- */
