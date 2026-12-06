@@ -160,6 +160,35 @@ V['calc-aa']=()=>{
   draw();
 };
 
+
+/* ---------- Resistencia de termo eléctrico ---------- */
+V['calc-resist']=()=>{
+  A().innerHTML=`<div class="top">${H.back()}<h1>Resistencia de termo eléctrico</h1></div>
+  <div class="card"><label class="f" for="pw">Potencia de la resistencia (placa)</label><div class="in-u"><input id="pw" inputmode="decimal" placeholder="1500"><span>W</span></div>
+  <label class="f" for="vv">Tensión</label><div class="in-u"><input id="vv" inputmode="decimal" value="230"><span>V</span></div>
+  <label class="f" for="rm">Lo que marca el polímetro entre los dos bornes</label><div class="in-u"><input id="rm" inputmode="decimal"><span>Ω</span></div>
+  <label class="f">Aislamiento a masa (borne a la carcasa o a tierra)</label>${H.seg('ma',[['','Sin medir'],['inf','Infinito o más de 2 MΩ'],['bajo','Marca algún valor']],'')}</div>
+  <div class="res" id="out"></div>
+  <div class="card"><h3>Valores normales a 230 V</h3><table><thead><tr><th>Potencia</th><th class="r">Resistencia</th><th class="r">Intensidad</th></tr></thead><tbody>
+  ${[800,1000,1200,1500,1800,2000,2400,3000].map(w=>`<tr><td>${w} W</td><td class="r">${H.fmt(230*230/w,1)} Ω</td><td class="r">${H.fmt(w/230,1)} A</td></tr>`).join('')}</tbody></table>
+  <p class="note" style="margin:6px 0 0">R = V² ÷ P. La regla de «entre 20 y 40 Ω» vale para las resistencias más corrientes (1.300–2.600 W); con la potencia de la placa se afina.</p></div>`;
+  H.persist(A(),'resist');
+  const run=()=>{ const r=A(),P=H.num(r.querySelector('#pw').value),Vv=H.num(r.querySelector('#vv').value)||230,Rm=H.num(r.querySelector('#rm').value),ma=H.segVal(r,'ma'),o=r.querySelector('#out');
+    let html=''; const Rn=P>0?Vv*Vv/P:NaN;
+    if(isFinite(Rn)) html+=`<div class="k">Resistencia esperada</div><div class="v">${H.fmt(Rn,1)} Ω</div><div class="s">Margen aceptable aprox. ${H.fmt(Rn*0.9,1)}–${H.fmt(Rn*1.15,1)} Ω (tolerancia de fabricación y de la medida) · consume ${H.fmt(P/Vv,1)} A</div>`;
+    if(Rm>=0&&r.querySelector('#rm').value!==''){
+      let v,c;
+      if(Rm<1){v='0 Ω: cortocircuito. Cambiar la resistencia.';c='e';}
+      else if(isFinite(Rn)){ if(Rm<Rn*0.9){v='Por debajo de lo normal: espiras en corto. Cambiarla.';c='e';} else if(Rm>Rn*1.15){v='Por encima de lo normal: resistencia deteriorada (calienta poco). Cambiarla.';c='e';} else {v='Dentro de lo normal: la resistencia está bien entre bornes.';c='o';} }
+      else { if(Rm>=15&&Rm<=70){v='Valor razonable; mete la potencia para afinar.';c='w';} else {v='Fuera de lo habitual: mete la potencia de la placa para comprobarlo.';c='w';} }
+      html+=`<div class="alert ${c}" style="color:#12161C">${v}</div>`;
+    } else html+='<div class="s">Si el polímetro marca infinito (OL), la resistencia está abierta (quemada): cambiarla.</div>';
+    if(ma==='bajo') html+='<div class="alert e" style="color:#12161C">Derivación a masa: la resistencia está perforada. Es la causa típica de que salte el diferencial. Cambiarla aunque entre bornes mida bien.</div>';
+    if(ma==='inf') html+='<div class="alert o" style="color:#12161C">Aislamiento correcto.</div>';
+    o.innerHTML=html||'<div class="s">Escribe la potencia de la placa o la medida.</div>'; };
+  A().addEventListener('input',run); H.bindSeg(A(),run); run();
+};
+
 /* ---------- Bomba de circulación ---------- */
 V['calc-bomba']=()=>{
   A().innerHTML=`<div class="top">${H.back()}<h1>Bomba de circulación</h1></div>

@@ -262,5 +262,18 @@ window.PROTOCOLOS = [
  ['Haz el análisis de combustión','Temperatura de humos, CO y CO₂ (y tiro en atmosféricas). De 20 a 70 kW, al menos cada 2 años. Compara con los límites del fabricante.'],
  ['Revisa el aislamiento y el control',''],
  ['Emite el certificado de mantenimiento','En la Comunitat Valenciana, con el modelo oficial.']
+]},
+{id:'termo',cat:'Calefacción, ACS y gas',t:'Termo eléctrico que no calienta o hace saltar el diferencial',cuando:'Agua fría, poca temperatura o salta el diferencial al conectar el termo.',fuente:'Práctica de taller · manual del fabricante · REBT (trabajos sin tensión)',calc:['calc-resist'],pasos:[
+ ['Corta la corriente en el cuadro y comprueba que no hay tensión','En los bornes del termo, con el comprobador.','Trabaja siempre sin tensión.'],
+ ['Mira si ha saltado el termostato de seguridad (rearme)','Suele tener un botón de rearme en el termostato. Si salta, el agua se calentó demasiado: busca la causa (termostato de regulación pegado, resistencia con cal) antes de rearmar sin más.'],
+ ['Desconecta los cables de la resistencia','Para medirla sola, sin el termostato ni el resto del circuito.'],
+ ['Mide la resistencia entre sus dos bornes','Con el polímetro en Ω. Valor esperado R = 230² ÷ potencia (1.500 W ≈ 35 Ω; 2.000 W ≈ 26 Ω). 0 Ω: cortocircuito. Infinito (OL): abierta o quemada. Muy distinto del esperado: deteriorada. En los tres casos se cambia.'],
+ ['Mide el aislamiento a masa','Entre cada borne y la carcasa o la brida: debe marcar infinito (con megóhmetro, más de 2 MΩ). Si marca algo, la resistencia está perforada y es lo que hace saltar el diferencial.'],
+ ['Comprueba el termostato de regulación','Con el agua fría debe dar continuidad (0 Ω) entre sus contactos; si no cierra, cámbialo.'],
+ ['Antes de desmontar la resistencia, vacía el termo','Corta el agua fría, abre un grifo de agua caliente y vacía por la válvula de seguridad o la llave de vaciado.'],
+ ['Saca la resistencia y revisa la cal y el ánodo de magnesio','Mucha cal: limpia el depósito. Ánodo gastado (menos de un tercio): cámbialo, protege el depósito de la corrosión.'],
+ ['Monta la resistencia nueva con junta nueva','Misma potencia y tensión; resistencias cerámicas (en vaina) se cambian sin vaciar si el modelo lo permite.'],
+ ['Llena el termo del todo antes de dar corriente','Abre un grifo de agua caliente hasta que salga agua sin aire.','Si se conecta vacío, la resistencia se quema en segundos.'],
+ ['Comprueba fugas, la válvula de seguridad y que calienta','La válvula de seguridad debe gotear algo al calentar (la dilatación); si chorrea siempre, revísala o pon vaso de expansión de ACS.']
 ]}
 ];
