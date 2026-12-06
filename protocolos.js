@@ -3,10 +3,10 @@
    (sustituye al 517/2014 que cita el curso). Cada paso: [texto, detalle opcional, aviso opcional]. */
 window.PROTOCOLOS = [
 /* ---------------- INSTALACIÓN ---------------- */
-{id:'split',cat:'Instalación',t:'Instalación de split o multisplit',cuando:'Montaje de un equipo partido nuevo (doméstico o comercial).',fuente:'Curso U 2.2, U 5, U 9.1 · RSIF IF-17 · RITE IT 1.2.4.2 · manual del fabricante',calc:['calc-local','calc-coquilla','calc-carga'],pasos:[
+{id:'split',cat:'Instalación',t:'Instalación de split o multisplit',cuando:'Montaje de un equipo partido nuevo (doméstico o comercial).',fuente:'Curso U 2.2, U 5, U 9.1 · RSIF IF-17 · RITE IT 1.2.4.2 · manual del fabricante',calc:['calc-local','calc-caja','calc-coquilla','calc-carga'],pasos:[
  ['Comprueba la documentación necesaria según la potencia','Menos de 5 kW: sin documentación RITE. De 5 a 70 kW: memoria técnica (instalador habilitado). Más de 70 kW: proyecto.'],
  ['Si el gas es inflamable (R32, R290…), comprueba la superficie mínima del local','Usa la tabla del manual del equipo. La calculadora de carga máxima da una orientación.','No instales si el local es más pequeño de lo que pide el fabricante.'],
- ['Elige la ubicación de las unidades','Interior: lejos de fuentes de calor, con espacio libre para el aire y el mantenimiento. Exterior: bien ventilada, sin recircular su propio aire caliente, accesible y con desagüe.'],
+ ['Elige la ubicación de las unidades','Distancias: ficha «Distancias de instalación del split» en Consulta. Interior: lejos de fuentes de calor, con espacio libre para el aire y el mantenimiento. Exterior: bien ventilada, sin recircular su propio aire caliente, accesible y con desagüe.'],
  ['Traza la línea con el mínimo de uniones','Sin pasar por huecos de ascensor ni zonas no visitables; protegida si hay riesgo de golpes. Respeta longitud y desnivel máximos del manual.'],
  ['Corta, escaria y abocarda bien','Cortatubos (nunca sierra), escariador, abocardador con la medida del R410A/R32. Aceite del equipo en la cara del abocardado si el fabricante lo permite.'],
  ['Aprieta con llave dinamométrica','Usa el par del manual. Orientativo: 1/4" 14–18 N·m · 3/8" 34–42 · 1/2" 49–61 · 5/8" 68–82 · 3/4" 100–120.'],

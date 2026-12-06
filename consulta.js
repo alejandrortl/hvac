@@ -347,3 +347,43 @@ window.CONSULTA.push(
 <li>Uso exclusivo; sin llamas; dos extintores ABC; interruptor de emergencia dentro y fuera; puertas hacia fuera con antipánico; pasos estancos.</li>
 <li>Ventilación forzada si hay detector: 14 × m^(2/3) l/s, entre 6 y 15 renovaciones/h (calculadora «Sala frigorífica»).</li><li>Altura libre de 2,3 m bajo los componentes en zonas de paso.</li></ul>`}
 );
+
+/* ---------- Distancias de instalación de un split (dibujo propio) ---------- */
+(()=>{
+const C='currentColor', A='#1F6FD1', Rr='#D23A2A';
+const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+const lab=(x,y,t,anchor='middle',col=A)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${col}">${t}</text>`;
+const svgI=`<svg viewBox="0 0 360 330" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Distancias mínimas de la unidad interior">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker></defs>
+<line x1="20" y1="20" x2="340" y2="20" stroke="${C}" stroke-width="3"/><text x="330" y="14" text-anchor="end" font-size="12" fill="${C}">techo</text>
+<line x1="20" y1="20" x2="20" y2="310" stroke="${C}" stroke-width="3"/><text x="26" y="300" font-size="12" fill="${C}">pared</text>
+<line x1="20" y1="310" x2="340" y2="310" stroke="${C}" stroke-width="3"/><text x="330" y="326" text-anchor="end" font-size="12" fill="${C}">suelo</text>
+<rect x="80" y="60" width="200" height="56" rx="12" fill="var(--card)" stroke="${C}" stroke-width="2"/><line x1="96" y1="104" x2="264" y2="104" stroke="${C}" stroke-width="2"/>
+${arr(180,22,180,58)}${lab(196,44,'≥ 15 cm','start')}
+${arr(22,88,78,88)}${lab(50,80,'≥ 15 cm')}
+${arr(282,88,338,88)}${lab(310,80,'≥ 15 cm')}
+${arr(180,118,180,308)}${lab(196,220,'≥ 1,8 m','start')}<text x="196" y="236" font-size="12" fill="${C}">(mejor 2–2,3 m)</text>
+<path d="M120 122q40 40 100 60" stroke="${Rr}" stroke-width="2" fill="none" stroke-dasharray="5 4"/><text x="240" y="190" font-size="12" fill="${Rr}">impulsión: sin</text><text x="240" y="204" font-size="12" fill="${Rr}">obstáculos ~2 m</text>
+</svg>`;
+const svgE=`<svg viewBox="0 0 360 300" width="100%" style="max-width:460px;display:block;margin:0 auto" role="img" aria-label="Distancias mínimas de la unidad exterior vista desde arriba">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker></defs>
+<line x1="20" y1="30" x2="340" y2="30" stroke="${C}" stroke-width="3"/><text x="330" y="22" text-anchor="end" font-size="12" fill="${C}">pared (vista en planta)</text>
+<rect x="110" y="70" width="140" height="70" rx="6" fill="var(--card)" stroke="${C}" stroke-width="2"/><circle cx="160" cy="105" r="24" fill="none" stroke="${C}" stroke-width="2"/><rect x="226" y="80" width="16" height="50" fill="none" stroke="${C}" stroke-width="1.5"/><text x="234" y="152" text-anchor="middle" font-size="11" fill="${C}">conexiones</text>
+${arr(180,32,180,68).replace(/#ah/g,'#ah2')}${lab(194,54,'≥ 15–30 cm','start')}
+${arr(40,105,108,105).replace(/#ah/g,'#ah2')}${lab(72,96,'≥ 15–30')}
+${arr(252,105,330,105).replace(/#ah/g,'#ah2')}${lab(292,96,'≥ 30 cm')}
+${arr(160,142,160,270).replace(/#ah/g,'#ah2')}${lab(174,206,'≥ 50 cm','start')}<text x="174" y="222" font-size="12" fill="${C}">(mejor 1 m o más)</text>
+<path d="M140 150q20 50 0 100M180 150q20 50 0 100" stroke="${Rr}" stroke-width="2" fill="none" stroke-dasharray="5 4"/><text x="40" y="280" font-size="12" fill="${Rr}">salida de aire caliente</text>
+</svg>`;
+window.CONSULTA.push({id:'distancias',t:'Distancias de instalación del split',sub:'Unidad interior y exterior, de un vistazo',fuente:'Valores típicos de manuales de fabricantes (Daikin, LG, Mitsubishi, Samsung…). Cada modelo trae los suyos: mandan siempre los del manual.',html:`
+<h3>Unidad interior</h3>${svgI}
+<table style="margin-top:8px"><tbody>
+<tr><td>Al techo</td><td class="r"><b>≥ 15 cm</b> (algunos 5–12)</td></tr><tr><td>A cada pared lateral</td><td class="r"><b>≥ 15 cm</b></td></tr>
+<tr><td>Al suelo</td><td class="r"><b>≥ 1,8 m</b>; lo normal, 2–2,3 m</td></tr><tr><td>Delante (salida de aire)</td><td class="r">Sin obstáculos; ~2 m</td></tr></tbody></table>
+<ul><li>Pared firme, nivelada; placa de montaje a nivel o con una ligera caída hacia el desagüe.</li><li>No encima de fuentes de calor, ni con el aire directo sobre camas o sofás.</li><li>R32 o R290: comprueba la superficie mínima del local (calculadora «Carga máx. local»).</li></ul>
+<h3 style="margin-top:14px">Unidad exterior</h3>${svgE}
+<table style="margin-top:8px"><tbody>
+<tr><td>Detrás (aspiración)</td><td class="r"><b>≥ 15–30 cm</b></td></tr><tr><td>Lateral sin conexiones</td><td class="r"><b>≥ 15–30 cm</b></td></tr>
+<tr><td>Lateral de conexiones</td><td class="r"><b>≥ 30 cm</b> (servicio)</td></tr><tr><td>Delante (descarga)</td><td class="r"><b>≥ 50 cm</b>; mejor 1 m o más</td></tr><tr><td>Encima</td><td class="r"><b>≥ 30–60 cm</b> si hay techo</td></tr></tbody></table>
+<ul><li>Levantada 10–15 cm del suelo (agua, nieve, suciedad) y sobre antivibradores.</li><li>Que no recircule su propio aire caliente ni lo eche a una ventana o a la calle a menos de 2 m de altura (ordenanzas municipales).</li><li>En bomba de calor, prevé por dónde va el agua del desescarche.</li><li>En fachada: sujeción calculada para el peso y, a menudo, permiso de la comunidad o del ayuntamiento.</li></ul>`});
+})();
