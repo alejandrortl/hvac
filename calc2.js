@@ -95,6 +95,71 @@ V['calc-frio']=()=>{
   A().addEventListener('input',run); A().addEventListener('change',run); H.bindSeg(A(),run); run();
 };
 
+
+/* ---------- Potencia de aire acondicionado: split o conductos ---------- */
+const SPLIT=[2.0,2.5,3.5,4.2,5.0,6.0,7.1], DUCT=[3.5,5.0,6.0,7.1,8.5,10.0,12.5,14.0,16.0];
+const qRoom=r=>{ const g=k=>H.num(r[k])||0; const sup=g('s');
+  return g('vs')*VSOL[r.vo||'S'][+r.vp||0]+g('vn')*40+g('ps')*(H.num(r.pc)||30)+g('pr')*15+sup*(H.num(r.tt)||8)+(r.sl==='1'?sup*8:0); };
+V['calc-aa']=()=>{
+  const st=H.store.get('aa',{modo:'split',tex:34,tin:24,sim:'1',caud:'',dti:'12',rooms:[{n:'Salón',s:'',vo:'S',vs:'',vp:'1',vn:'',ps:'',pc:'30',pr:'',tt:'8',sl:'1',lk:'0,3',pa:'3'}]});
+  const save=()=>H.store.set('aa',st);
+  const roomCard=(r,i)=>`<div class="card" data-i="${i}">
+   <div style="display:flex;gap:8px;align-items:center"><input data-k="n" value="${H.esc(r.n)}" style="flex:1;font-weight:600">${st.rooms.length>1?`<button class="icon-btn" data-del="${i}" aria-label="Quitar">✕</button>`:''}</div>
+   <div class="grid2"><div><label class="f">Superficie (m²)</label><input data-k="s" inputmode="decimal" value="${r.s}"></div><div><label class="f">Personas</label><input data-k="pa" inputmode="numeric" value="${r.pa}"></div></div>
+   <div class="grid2"><div><label class="f">Ventana al sol (m²)</label><input data-k="vs" inputmode="decimal" value="${r.vs}"></div><div><label class="f">Orientación</label><select data-k="vo">${Object.keys(VSOL).map(o=>`<option ${o===r.vo?'selected':''}>${o}</option>`).join('')}</select></div></div>
+   <label class="f">Protección de esa ventana</label><select data-k="vp"><option value="0" ${r.vp==='0'?'selected':''}>Sin persiana</option><option value="1" ${r.vp==='1'?'selected':''}>Persiana o cortina interior</option><option value="2" ${r.vp==='2'?'selected':''}>Persiana o toldo exterior</option></select>
+   <div class="grid2"><div><label class="f">Ventanas en sombra o al norte (m²)</label><input data-k="vn" inputmode="decimal" value="${r.vn}"></div><div><label class="f">Aparatos y luces (kW)</label><input data-k="lk" inputmode="decimal" value="${r.lk}"></div></div>
+   <div class="grid2"><div><label class="f">Pared exterior al sol (m²)</label><input data-k="ps" inputmode="decimal" value="${r.ps}"></div><div><label class="f">Construcción</label><select data-k="pc"><option value="40" ${r.pc==='40'?'selected':''}>Ligera</option><option value="30" ${r.pc==='30'?'selected':''}>Media</option><option value="25" ${r.pc==='25'?'selected':''}>Pesada</option></select></div></div>
+   <label class="f">Paredes a la sombra y tabiques a zonas sin climatizar (m²)</label><input data-k="pr" inputmode="decimal" value="${r.pr}">
+   <div class="grid2"><div><label class="f">Encima hay</label><select data-k="tt"><option value="8" ${r.tt==='8'?'selected':''}>Otra vivienda</option><option value="20" ${r.tt==='20'?'selected':''}>Cubierta aislada</option><option value="30" ${r.tt==='30'?'selected':''}>Cubierta con cámara</option><option value="45" ${r.tt==='45'?'selected':''}>Cubierta sin aislar</option></select></div><div><label class="f">Debajo hay</label><select data-k="sl"><option value="1" ${r.sl==='1'?'selected':''}>Otra vivienda o local</option><option value="0" ${r.sl==='0'?'selected':''}>Terreno o sótano</option></select></div></div>
+   <div class="small" data-out="${i}" style="margin-top:8px;font-weight:600"></div></div>`;
+  const draw=()=>{
+   A().innerHTML=`<div class="top">${H.back()}<h1>Potencia de aire acondicionado</h1></div>
+   <div class="card"><label class="f">Tipo de instalación</label>${H.seg('modo',[['split','Split (un equipo por estancia)'],['duct','Conductos (un equipo para varias)']],st.modo)}
+   <div class="grid2"><div><label class="f" for="tex">Exterior (°C)</label><input id="tex" inputmode="decimal" value="${st.tex}"></div><div><label class="f" for="tin">Interior (°C)</label><input id="tin" inputmode="decimal" value="${st.tin}"></div></div>
+   ${st.modo==='duct'?`<label class="f">Simultaneidad</label>${H.seg('sim',[['1','Todas a la vez (1,0)'],['0.9','Casi siempre (0,9)'],['0.8','Uso por zonas (0,8)']],st.sim)}
+   <div class="grid2"><div><label class="f" for="caud">Caudal nominal del equipo (opcional)</label><div class="in-u"><input id="caud" inputmode="decimal" value="${st.caud}"><span>m³/h</span></div></div><div><label class="f" for="dti">Salto del aire</label><div class="in-u"><input id="dti" inputmode="decimal" value="${st.dti}"><span>K</span></div></div></div>`:''}</div>
+   <div class="sec-t">Estancias</div><div id="rooms">${st.rooms.map(roomCard).join('')}</div>
+   <button class="btn sec" id="add">+ Añadir estancia</button>
+   <div id="out" style="margin-top:12px"></div>
+   <p class="note">Método simplificado para viviendas y pequeños locales (hoja de equipos domésticos del manual CONAIF): cerramientos + 5 % por cada grado de diferencia por encima de 8 + 860 kcal/h por kW de aparatos + 110 por persona. No vale con grandes acristalamientos, cocinas industriales o mucha gente: ahí, cálculo completo. En bomba de calor, comprueba también la calefacción con «Cargas de calefacción».</p>`;
+   bind(); calc();
+  };
+  const calc=()=>{
+   const r0=A(), dT=H.num(st.tex)-H.num(st.tin);
+   const res=st.rooms.map((r,i)=>{ const sub=qRoom(r); const inc=dT>8?sub*0.05*(dT-8):0; const kc=sub+inc+(H.num(r.lk)||0)*860+(H.num(r.pa)||0)*110; const w=kc*1.163;
+     const el=r0.querySelector(`[data-out="${i}"]`); if(el) el.textContent= kc>0 ? `${H.fmt(kc,0)} frig/h · ${W2(w)}${H.num(r.s)>0?` · ${H.fmt(w/H.num(r.s),0)} W/m²`:''}`:''; return {n:r.n,kc,w}; });
+   const o=r0.querySelector('#out'); const tot=res.reduce((a,x)=>a+x.w,0);
+   if(!(tot>0)){o.innerHTML='<div class="res"><div class="s">Rellena al menos la superficie de una estancia.</div></div>';return;}
+   if(st.modo==='split'){
+     o.innerHTML=`<div class="card"><h3>Split por estancia</h3><table><thead><tr><th>Estancia</th><th class="r">Carga</th><th class="r">Equipo</th></tr></thead><tbody>${res.map(x=>{ const k=SPLIT.find(c=>c*1000>=x.w*0.95); return `<tr><td>${H.esc(x.n)}</td><td class="r">${W2(x.w)}</td><td class="r"><b>${k?H.fmt(k,1)+' kW':'más de 7 kW'}</b></td></tr>`;}).join('')}</tbody></table>
+     <p class="note" style="margin:8px 0 0">Equipo comercial que cubre la carga (se admite un 5 % por debajo). Si varias estancias van con una sola exterior (multisplit), la exterior se elige por la suma con simultaneidad y las interiores una a una.</p></div>`;
+   } else {
+     const sim=H.num(st.sim)||1, Q=tot*sim, k=DUCT.find(c=>c*1000>=Q*0.95);
+     const dti=H.num(st.dti)||12; let caud=H.num(st.caud); const est=!(caud>0); if(est) caud=Q*0.8/(0.34*dti);
+     const rows=res.map(x=>{ const q=caud*x.w/tot; const ae=q/3600/2.5*1e4; const d=Math.sqrt(4*q/3600/(Math.PI*3))*1000; return `<tr><td>${H.esc(x.n)}</td><td class="r">${H.fmt(q,0)}</td><td class="r">${H.fmt(ae,0)} / ${H.fmt(ae/0.7,0)}</td><td class="r">${H.fmt(Math.ceil(d/10)*10,0)}</td></tr>`; }).join('');
+     const dm=Math.sqrt(4*caud/3600/(Math.PI*4))*1000, ret=caud/3600/2*1e4;
+     o.innerHTML=`<div class="res"><div class="k">Equipo de conductos</div><div class="v">${k?H.fmt(k,1)+' kW':'más de 16 kW'}</div><div class="s">Carga ${W2(Q)} (${H.fmt(Q/1.163,0)} frig/h) · suma ${W2(tot)} × ${String(sim).replace('.',',')}</div></div>
+     <div class="card"><h3>Reparto de aire</h3><p class="note" style="margin:2px 0 8px">Caudal total ${H.fmt(caud,0)} m³/h${est?' (estimado: 80 % sensible y salto de '+dti+' K; mejor el del equipo)':''}.</p>
+     <table><thead><tr><th>Estancia</th><th class="r">m³/h</th><th class="r">Rejilla cm² (efectiva / nominal)</th><th class="r">Ø conducto mm</th></tr></thead><tbody>${rows}</tbody></table>
+     <p class="note" style="margin:8px 0 0">Rejillas de impulsión a 2,5 m/s de paso efectivo (nominal ≈ efectiva ÷ 0,7). Ramales a 3 m/s. Conducto principal a 4 m/s: Ø ${H.fmt(Math.ceil(dm/10)*10,0)} mm o sección equivalente (${H.fmt(Math.PI*dm*dm/4/100,0)} cm²). Retorno a 2 m/s: ${H.fmt(ret,0)} cm² efectivos (${H.fmt(ret/0.7,0)} nominales). Comprueba que la presión disponible del equipo cubre la pérdida de la red.</p></div>`;
+   }
+   const cal=H.store.get('cargas',{locales:[]}).locales||[]; const qc=cal.reduce((a,l)=>a+l.w,0);
+   if(qc>0) o.insertAdjacentHTML('beforeend',`<div class="alert w" style="color:#12161C">Calefacción guardada en «Cargas de calefacción»: ${W2(qc)}. Si es bomba de calor, el equipo debe cubrir también eso.</div>`);
+  };
+  const bind=()=>{
+   const r=A();
+   ['tex','tin','caud','dti'].forEach(id=>{ const el=r.querySelector('#'+id); if(el) el.addEventListener('input',e=>{st[id]=e.target.value;save();calc();}); });
+   H.bindSeg(r,(k,v)=>{ st[k]=v; save(); if(k==='modo') draw(); else calc(); });
+   const rm=r.querySelector('#rooms');
+   const upd=e=>{ const c=e.target.closest('[data-i]'),k=e.target.dataset.k; if(!c||!k) return; st.rooms[+c.dataset.i][k]=e.target.value; save(); calc(); };
+   rm.addEventListener('input',upd); rm.addEventListener('change',upd);
+   rm.addEventListener('click',e=>{ const d=e.target.closest('[data-del]'); if(d){ st.rooms.splice(+d.dataset.del,1); save(); draw(); } });
+   r.querySelector('#add').addEventListener('click',()=>{ st.rooms.push({n:'Dormitorio '+st.rooms.length,s:'',vo:'S',vs:'',vp:'1',vn:'',ps:'',pc:'30',pr:'',tt:'8',sl:'1',lk:'0,1',pa:'2'}); save(); draw(); });
+  };
+  draw();
+};
+
 /* ---------- Bomba de circulación ---------- */
 V['calc-bomba']=()=>{
   A().innerHTML=`<div class="top">${H.back()}<h1>Bomba de circulación</h1></div>
