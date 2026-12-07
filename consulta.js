@@ -33,7 +33,7 @@ window.CONSULTA = [
 <tr><td>50 a 500</td><td>6 meses</td><td>12 meses</td></tr>
 <tr><td>500 o más</td><td>3 meses</td><td>6 meses (obligatoria)</td></tr>
 </tbody></table>
-<p class="note">Herméticos y etiquetados: exentos por debajo de 10 t. Tras reparar una fuga, nuevo control en 1 mes. Umbral de 5 t: R32 7,41 kg · R410A 2,39 kg · R134a 3,50 kg · R404A 1,27 kg.</p>`},
+<p class="note">Herméticos y etiquetados: exentos por debajo de 10 t. Tras reparar una fuga, nuevo control en 1 mes. HFO (R1234yf, R1234ze): se controla por kilos, desde 1 kg. Umbral de 5 t: R32 7,41 kg · R410A 2,39 kg · R134a 3,50 kg · R404A 1,27 kg.</p>`},
 {id:'docs',t:'Documentación RITE por potencia',sub:'Qué hace falta para legalizar o reformar',fuente:'RITE art. 2 y 15 (versión consolidada)',html:`
 <table><thead><tr><th>Potencia térmica (calor o frío)</th><th>Documento</th><th>Lo firma</th></tr></thead><tbody>
 <tr><td>Menos de 5 kW</td><td>Ninguno</td><td>—</td></tr>

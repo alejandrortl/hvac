@@ -162,6 +162,7 @@ V.inicio = ()=>{
   <div class="top" style="justify-content:space-between"><div><div class="muted small" style="text-transform:capitalize">${d}</div><h1>Herramientas</h1></div>
   <a class="icon-btn" href="#ajustes" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a></div>
   <a class="hero" href="#diagnostico"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="flex:1"><b>Diagnóstico</b><span style="font-size:14.5px;color:#C9D0DA">Presiones y temperaturas → qué le pasa al equipo</span></span></a>
+  <a class="hero" href="#modelos" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><span style="flex:1"><b>Marcas y modelos</b><span style="font-size:14.5px;color:var(--mute)">Distancias, desnivel y carga de gas de cada equipo</span></span></a>
   <div class="sec-t">Calculadoras</div>
   <div class="grid2">${CALCS.map(c=>`<a class="tile" href="#${c[0]}"><b>${c[1]}</b><span class="small">${c[2]}</span></a>`).join('')}</div>
   <div class="sec-t">Unidades en uso</div>
@@ -183,11 +184,11 @@ V.ajustes = ()=>{
     ['vac','Vacío',[['micron','micras'],['mbar','mbar'],['Pa','Pa']]]
   ];
   const emp = store.get('empresa',{});
-  const ef = [['razon','Empresa (razón social)'],['nif','NIF / CIF'],['regRite','Nº empresa instaladora RITE'],['regFrig','Nº empresa frigorista (RSIF)'],['certEmp','Certificado de empresa (gases fluorados)'],['inst','Instalador: nombre y apellidos'],['dni','DNI del instalador'],['carne','Carné RITE'],['certPers','Certificado personal de gases fluorados']];
+  const ef = [['razon','Empresa (razón social)'],['nif','NIF / CIF'],['dom','Domicilio de la empresa'],['regRite','Nº empresa instaladora RITE'],['regFrig','Nº empresa frigorista (RSIF)'],['certEmp','Nº de registro de empresa (gases fluorados)'],['ccaaEmp','Comunidad que registró la empresa'],['inst','Instalador: nombre y apellidos'],['dni','DNI del instalador'],['carne','Carné RITE'],['certPers','Nº de certificado personal de gases fluorados'],['tipoCert','Tipo de certificado personal'],['ccaaPers','Comunidad que expidió el certificado']];
   app.innerHTML = `<div class="top">${back()}<h1>Ajustes</h1></div>
   <h2>Unidades de trabajo</h2><p class="note">Las usan las calculadoras y el diagnóstico. Los documentos oficiales saldrán siempre en unidades del SI.</p>
   <div class="card">${rows.map(([k,l,o])=>`<div style="padding:8px 0;border-bottom:1px solid var(--soft)"><div style="font-weight:600;margin-bottom:6px">${l}</div>${seg(k,o,U[k])}</div>`).join('')}</div>
-  <h2 style="margin-top:18px">Empresa e instalador</h2><p class="note">Se guardan en este móvil y se usarán en los documentos (fase 3).</p>
+  <h2 style="margin-top:18px">Empresa e instalador</h2><p class="note">Se guardan en este móvil y se usan en los documentos de cada instalación.</p>
   <div class="card">${ef.map(([k,l])=>`<label class="f" for="e_${k}">${l}</label><input id="e_${k}" value="${esc(emp[k]||'')}" autocomplete="off">`).join('')}</div>
   <p class="note">Todo se guarda en este dispositivo. En la fase 2 se sincronizará con tu cuenta.</p>`;
   bindSeg(app,(k,v)=>{U[k]=v;store.set('units',U);});
@@ -540,6 +541,7 @@ V.protocolo = id=>{
 const CONS = window.CONSULTA||[];
 V.consulta = ()=>{
   app.innerHTML = `<div class="top"><h1>Consulta</h1></div>
+  <div class="card list" style="padding:0 14px"><a href="#modelos"><span style="flex:1">Marcas y modelos<span class="small muted" style="display:block;font-weight:400">Mitsubishi Electric, Panasonic, Ariston y Giatsu</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <div class="card list" style="padding:0 14px">${CONS.map(c=>`<a href="#c/${c.id}"><span style="flex:1">${c.t}<span class="small muted" style="display:block;font-weight:400">${c.sub}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join('')}</div>
   <div class="sec-t">Calculadoras</div><div class="card list" style="padding:0 14px">${CALCS.map(c=>`<a href="#${c[0]}">${c[1]} <span class="small muted">· ${c[2]}</span></a>`).join('')}</div>`;
 };
@@ -589,8 +591,8 @@ function openPart(key){
 function route(){
   const r=(location.hash.slice(1)||'inicio');
   const fresh=document.createElement('main'); fresh.id='app'; app.replaceWith(fresh); app=fresh;
-  if(r.startsWith('p/')) V.protocolo(r.slice(2)); else if(r.startsWith('c/')) V.ficha(r.slice(2)); else (V[r]||V.inicio)(); scrollTo(0,0);
-  const top=r.startsWith('calc')||r==='ajustes'?'inicio':r.startsWith('p/')?'protocolos':r.startsWith('c/')?'consulta':r;
+  if(r.startsWith('p/')) V.protocolo(r.slice(2)); else if(r.startsWith('c/')) V.ficha(r.slice(2)); else if(r.startsWith('m/')) V.modelo(r.slice(2)); else if(r.startsWith('i/')) V.inst(r.slice(2)); else (V[r]||V.inicio)(); scrollTo(0,0);
+  const top=r.startsWith('calc')||r==='ajustes'?'inicio':r.startsWith('p/')?'protocolos':r.startsWith('c/')||r.startsWith('m/')||r==='modelos'?'consulta':r.startsWith('i/')||r==='copia'?'instalaciones':r;
   document.querySelectorAll('nav.bar a').forEach(a=>a.dataset.r===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 addEventListener('hashchange',route);
@@ -600,5 +602,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 }
 </script>
 <script src="calc2.js"></script>
+<script src="modelos.js"></script>
+<script src="registros.js"></script>
 </body>
 </html>
