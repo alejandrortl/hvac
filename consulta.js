@@ -278,32 +278,46 @@ window.CONSULTA.push(
 <p class="note">Entrada inferior con borde superior a 50 cm del suelo o menos (gas denso: borde inferior a 15 cm o menos). Salida superior a 30 cm del techo o menos. Orificios rectangulares: +5 % y lado mayor no más de 1,5 veces el menor. Detectores: uno por cada 25 m² (mínimo dos), que actúen antes del 30 % del LIE, con electroválvula normalmente cerrada fuera de la sala y rearme manual. Gas más denso que el aire: extracción de 10 × A m³/h (mín. 100). Pruebas del sistema cada 6 meses.</p>`}
 );
 
-/* ---------- Caldera: partes (figura 5.26 del manual CONAIF) ---------- */
+/* ---------- Caldera: partes (lámina «Partes de una caldera» del usuario) ---------- */
 (()=>{
-const L=[['Termostato de regulación','Mantiene la temperatura del agua de calefacción que eliges en el mando.'],
-['Termostato límite de temperatura','Seguridad: corta el gas si el agua se calienta demasiado.'],
-['Intercambiador','Cuerpo de caldera con aletas: pasa el calor de la llama al agua. En esta caldera es bitérmico (un circuito para calefacción y otro para ACS).'],
-['Termopar del piloto','Detecta la llama del piloto; si se apaga, cierra el gas.'],
-['Quemador','Rampa de quemadores atmosféricos donde se produce la llama.'],
-['Electroválvula','Abre o cierra el paso de gas al quemador por orden del control.'],
-['Mecanismo del gas','Bloque de la válvula de gas: regula el caudal según la demanda.'],
-['Bomba, desgasificador y purgador','Mueve el agua de calefacción y le quita el aire.'],
-['Paro','Interruptor de paro.'],
-['Marcha','Interruptor de marcha.'],
-['Caja disyuntora','Caja de conexiones y protección eléctrica.'],
-['By-pass automático','Deja circular agua por la caldera aunque los radiadores estén cerrados.'],
-['Válvula inversora','Desvía el calor a calefacción o a ACS; prioridad al ACS cuando se abre un grifo.'],
-['Manómetro y termómetro','Presión (normal 1–1,5 bar en frío) y temperatura del circuito.'],
-['Acuastato','Termostato del agua que gobierna el funcionamiento.'],
-['Pieza eléctrica','Encendido piezoeléctrico (P) del piloto.'],
-['Vaso de expansión','Absorbe la dilatación del agua de calefacción; tiene precarga de aire.'],
-['Válvula de seguridad','Descarga si la presión llega al tarado (normalmente 3 bar).'],
-['Placa de conexiones','Tomas de ida y retorno de calefacción, gas, agua fría y salida de ACS.']];
-window.CONSULTA.push({id:'caldera',t:'Partes de la caldera',sub:'Caldera mural mixta: esquema de funcionamiento',fuente:'Figura 5.26 del manual de Instalador de Calefacción, Climatización y ACS (CONAIF, 19.ª ed.). Es una caldera mixta atmosférica clásica; en las de condensación cambian el quemador (premezcla con ventilador), el intercambiador y aparece el sifón de condensados.',
- html:`<a href="img/caldera-mixta.jpg" target="_blank" rel="noopener"><img src="img/caldera-mixta.jpg" alt="Esquema de funcionamiento de una caldera mural mixta con sus piezas numeradas del 1 al 19" style="width:100%;max-width:520px;display:block;margin:0 auto;border-radius:10px"></a>
- <p class="note" style="text-align:center">Representada en posición «agua sanitaria». Toca la imagen para verla en grande.</p>
- <ol style="padding-left:24px;margin:12px 0 0">${L.map(([t,d])=>`<li style="margin:6px 0"><b>${t}.</b> <span class="muted">${d}</span></li>`).join('')}</ol>
- <h3 style="margin-top:14px">Tipos de caldera</h3><ul><li><b>Atmosférica (B11):</b> como la del esquema; toma aire del local y tira por chimenea natural. Ya no se fabrica para calefacción.</li><li><b>Estanca de tiro forzado (C):</b> aire y humos por conducto propio, con ventilador.</li><li><b>Baja temperatura:</b> admite retornos de 35–40 °C sin dañarse.</li><li><b>Condensación:</b> aprovecha el calor del vapor de los humos; rinde más cuanto más frío vuelve el agua (mejor por debajo de 55 °C de retorno). Necesita desagüe de condensados.</li></ul>`});
+const L=[
+['01','Tubo de entrada de gas','Llega el gas de la instalación; antes lleva la llave de corte.'],
+['02','Bomba de recirculación','Mueve el agua del circuito de calefacción.'],
+['03','Caja de encendido o caja estanca','Cierra la cámara de combustión: la caldera toma el aire y saca los humos por su conducto, sin usar el aire del local (tipo C).'],
+['04','Cámara de combustión','Donde se produce la llama.'],
+['05','Cuadro de control','Mandos, pantalla y placa electrónica: temperatura de calefacción y ACS, códigos de error.'],
+['06','Electrodo de encendido','Hace la chispa para encender el quemador.'],
+['07','Extractor o tiro forzado','Ventilador que saca los humos por el conducto.'],
+['08','Intercambiador de calor secundario ACS','Intercambiador de placas: calienta el agua sanitaria con el agua de calefacción, sin mezclarlas.'],
+['09','Manómetro analógico','Presión del circuito: normal 1–1,5 bar en frío.'],
+['10','Presostato diferencial de aire','Comprueba que el extractor tira; si no hay tiro, no deja encender.'],
+['11','Quemador','Rampa de quemadores donde arde el gas.'],
+['12','Válvula de gas a quemador, rampa de inyectores','Reparte el gas a cada quemador por sus inyectores.'],
+['13','Regulador de gas de encendido','Ajusta el caudal de gas en el encendido (arranque suave).'],
+['14','Sensor de circulación de agua (interruptor de flujo)','Detecta que se abre un grifo de agua caliente y pone la caldera en ACS.'],
+['15','Sonda de ionización','Detecta la llama; si no la hay, cierra el gas y bloquea.'],
+['16','Sonda de temperatura de calefacción','Mide la temperatura de ida para regular.'],
+['17','Sonda de temperatura ACS','Mide la temperatura del agua sanitaria.'],
+['18','Termostato de seguridad por sobretemperatura','Corta si el agua se calienta demasiado; suele necesitar rearme.'],
+['19','Toma de presión estática del gas','Para medir con manómetro la presión de gas de entrada.'],
+['20','Tubería «by-pass»','Deja circular agua por la caldera aunque los radiadores estén cerrados.'],
+['21','Tubo de entrada de agua fría','Agua de la red para el ACS.'],
+['22','Tubo de impulsión de calefacción','Ida hacia radiadores o suelo radiante.'],
+['23','Tubo de retorno de calefacción','Vuelta del agua desde los emisores.'],
+['24','Tubo de salida ACS','Agua caliente hacia los grifos.'],
+['25','Conducto de evacuación de gases','Saca los humos (y en concéntrico toma el aire) al exterior.'],
+['26','Válvula de conmutación calefacción / ACS (válvula de 3 vías)','Manda el agua caliente a calefacción o al intercambiador de ACS; prioridad al ACS.'],
+['27','Válvula de llenado del circuito de agua','Mete agua de la red al circuito de calefacción.'],
+['28','Válvula de seguridad','Descarga si la presión llega al tarado (normalmente 3 bar).'],
+['29','Válvula inyectora de gas','Bloque de la válvula de gas: abre, cierra y modula el gas.'],
+['30','Vaso de expansión','Absorbe la dilatación del agua; lleva precarga de aire.'],
+['31','Purgador de aire del circuito de calefacción','Saca el aire acumulado, normalmente encima de la bomba.'],
+['33','Intercambiador de calor primario o de calefacción','Pasa el calor de la llama al agua de calefacción.']];
+window.CONSULTA.push({id:'caldera',t:'Partes de la caldera',sub:'Caldera mural mixta estanca de tiro forzado',fuente:'Lámina «Partes de una caldera» aportada por el usuario. En las calderas de condensación cambian el quemador (premezcla), el intercambiador y aparece el sifón de condensados.',
+ html:`<a href="img/caldera-partes.jpg" target="_blank" rel="noopener"><img src="img/caldera-partes.jpg" alt="Esquema de una caldera mural mixta con sus piezas numeradas" style="width:100%;max-width:640px;display:block;margin:0 auto;border-radius:10px;background:#fff"></a>
+ <p class="note" style="text-align:center">Toca la imagen para verla en grande.</p>
+ <table style="margin-top:8px"><tbody>${L.map(([n,t,d])=>`<tr><td style="width:36px;vertical-align:top"><b style="display:inline-flex;width:28px;height:28px;border-radius:50%;border:2px solid var(--red);align-items:center;justify-content:center;font-size:12px">${n}</b></td><td><b>${t}.</b> <span class="muted">${d}</span></td></tr>`).join('')}</tbody></table>
+ <h3 style="margin-top:14px">Tipos de caldera</h3><ul><li><b>Atmosférica (B11):</b> toma aire del local y tira por chimenea natural. Ya no se fabrica para calefacción.</li><li><b>Estanca de tiro forzado (C):</b> como la de la lámina; aire y humos por conducto propio, con extractor y presostato.</li><li><b>Baja temperatura:</b> admite retornos de 35–40 °C sin dañarse.</li><li><b>Condensación:</b> aprovecha el calor del vapor de los humos; rinde más cuanto más frío vuelve el agua. Necesita desagüe de condensados.</li></ul>`});
 })();
 
 /* ---------- Cálculo de cargas: tablas ---------- */
