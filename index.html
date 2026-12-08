@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>try{document.documentElement.style.setProperty('--fs',{n:'1',g:'1.15',xg:'1.3'}[localStorage.getItem('inst.letra')||'g']||'1.15')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12161C">
@@ -19,49 +20,49 @@
 :root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#0F1318);--card:light-dark(#FFFFFF,#1A2029);--ink:light-dark(#12161C,#E8ECF1);--mute:light-dark(#5B6573,#9AA5B3);--line:light-dark(#DFE3E8,#2A323D);--soft:light-dark(#EEF0F3,#222A34);--blue:light-dark(#1F6FD1,#5AA2FF);--blueS:light-dark(#E8F1FC,#16273D);--red:light-dark(#D23A2A,#FF6B5B);--redS:light-dark(#FDECEA,#3A1C19);--yel:#F2B705;--yelS:light-dark(#FFF4CC,#33290C);--ok:light-dark(#1D7A3E,#57C47F);--okS:light-dark(#E4F4EA,#163222)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs,1))/1.45 Barlow,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}
+h1{font-size:calc(30px*var(--fs,1))}h2{font-size:calc(22px*var(--fs,1))}h3{font-size:calc(18px*var(--fs,1))}
 a{color:var(--blue)}
 main{max-width:720px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .icon-btn{width:44px;height:44px;flex:none;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.muted{color:var(--mute)}.small{font-size:14px}
+.muted{color:var(--mute)}.small{font-size:calc(14px*var(--fs,1))}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
-.tile b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:21px;color:var(--blue)}
+.tile b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(21px*(.45 + var(--fs,1)*.55));hyphens:auto;overflow-wrap:anywhere;color:var(--blue)}
 .hero{display:flex;align-items:center;gap:14px;background:#12161C;color:#fff;border-radius:18px;padding:18px;text-decoration:none;margin:14px 0}
 .hero .ic{width:52px;height:52px;border-radius:14px;background:var(--yel);display:flex;align-items:center;justify-content:center;flex:none}
-.hero b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:24px;display:block}
+.hero b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(24px*var(--fs,1));display:block}
 .list a{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--soft);color:var(--ink);text-decoration:none;font-weight:500}
 .list a:last-child{border:0}
-.sec-t{font-size:15px;font-weight:600;color:var(--mute);margin:18px 0 8px}
-label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:10px 0 4px}
-input,select{width:100%;font:inherit;font-size:17px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-.in-u{display:flex;align-items:center;gap:8px}.in-u span{flex:none;font-size:15px;color:var(--mute);min-width:44px}
+.sec-t{font-size:calc(15px*var(--fs,1));font-weight:600;color:var(--mute);margin:18px 0 8px}
+label.f{display:block;font-size:calc(14px*var(--fs,1));font-weight:600;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:calc(17px*var(--fs,1));min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.in-u{display:flex;align-items:center;gap:8px}.in-u span{flex:none;font-size:calc(15px*var(--fs,1));color:var(--mute);min-width:44px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button,.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button,.chip{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:calc(15px*var(--fs,1));cursor:pointer}
 .seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .res{background:#12161C;color:#fff;border-radius:16px;padding:14px 16px;margin:12px 0}
-.res .k{font-size:13.5px;color:#C9D0DA}.res .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:40px;font-weight:700;line-height:1.05}
-.res .s{font-size:14.5px;color:#E3E7EC}
+.res .k{font-size:calc(13.5px*var(--fs,1));color:#C9D0DA}.res .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(40px*var(--fs,1));font-weight:700;line-height:1.05}
+.res .s{font-size:calc(14.5px*var(--fs,1));color:#E3E7EC}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .kpi{border-radius:14px;padding:12px;background:var(--card);border:1px solid var(--line)}
-.kpi .k{font-size:13px;color:var(--mute)}.kpi .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1.05}
+.kpi .k{font-size:calc(13px*var(--fs,1));color:var(--mute)}.kpi .v{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(30px*var(--fs,1));font-weight:700;line-height:1.05}
 .kpi.bad{border:2px solid var(--red)}.kpi.good .s{color:var(--ok)}.kpi.bad .s{color:var(--red)}.kpi.warn{border:2px solid var(--yel)}
-.kpi .s{font-size:13px}
+.kpi .s{font-size:calc(13px*var(--fs,1))}
 .pb{background:var(--blueS);border:2px solid var(--blue);border-radius:16px;padding:12px}
 .pa{background:var(--redS);border:2px solid var(--red);border-radius:16px;padding:12px}
-.pb label,.pa label{font-size:13.5px;font-weight:600}
-.pb input,.pa input{background:transparent;border:0;padding:0;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:34px;font-weight:700;min-height:44px}
+.pb label,.pa label{font-size:calc(13.5px*var(--fs,1));font-weight:600}
+.pb input,.pa input{background:transparent;border:0;padding:0;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(34px*var(--fs,1));font-weight:700;min-height:44px}
 .cause{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--soft)}.cause:first-of-type{border:0}
-.cause .n{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:22px;font-weight:700;width:24px;flex:none}
-.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--blueS);color:var(--blue);margin-right:4px}
-.note{font-size:13.5px;color:var(--mute)}
-.btn{min-height:52px;border-radius:14px;border:0;background:var(--yel);color:#12161C;font:inherit;font-size:16px;font-weight:600;padding:0 18px;cursor:pointer;width:100%}
+.cause .n{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:calc(22px*var(--fs,1));font-weight:700;width:24px;flex:none}
+.tag{display:inline-block;font-size:calc(12.5px*var(--fs,1));padding:2px 9px;border-radius:999px;background:var(--blueS);color:var(--blue);margin-right:4px}
+.note{font-size:calc(13.5px*var(--fs,1));color:var(--mute)}
+.btn{min-height:52px;border-radius:14px;border:0;background:var(--yel);color:#12161C;font:inherit;font-size:calc(16px*var(--fs,1));font-weight:600;padding:0 18px;cursor:pointer;width:100%}
 .btn.sec{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--soft)}th{color:var(--mute);font-weight:600;font-size:13.5px}td.r,th.r{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:calc(15px*var(--fs,1))}th,td{text-align:left;padding:8px 6px;hyphens:auto;overflow-wrap:anywhere;border-bottom:1px solid var(--soft)}th{color:var(--mute);font-weight:600;font-size:calc(13.5px*var(--fs,1))}td.r,th.r{text-align:right}
 nav.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:68px;font-size:12px;color:var(--mute);text-decoration:none}
 nav.bar a[aria-current=page]{color:var(--ink);font-weight:600}
@@ -72,8 +73,9 @@ nav.bar svg{width:24px;height:24px}
 .hotwrap{position:relative;max-width:640px;margin:0 auto}.pn{cursor:pointer}.pn:hover circle,.pn:focus circle{fill:#FFF4CC}.pn:focus{outline:none}.hot{position:absolute;width:7.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:rgba(242,183,5,.001);cursor:pointer;padding:0}.hot:hover,.hot:focus-visible{background:rgba(242,183,5,.35);outline:2px solid #F2B705}
 .modal{position:fixed;inset:0;background:rgba(10,14,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-box{background:var(--card);border-radius:18px;padding:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
 button.sym{background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sym{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13.5px;padding:8px 4px;border:1px solid var(--soft);border-radius:10px}
-.alert{border-radius:12px;padding:10px 12px;font-size:14.5px;margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sym{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:calc(13.5px*var(--fs,1));padding:8px 4px;border:1px solid var(--soft);border-radius:10px}
+details.tema{padding:0 14px;margin-bottom:10px}details.tema summary{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none;font-size:calc(17px*var(--fs,1))}details.tema summary::-webkit-details-marker{display:none}details.tema summary::after{content:'';width:10px;height:10px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px 0;flex:none}details.tema[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}details.tema[open] summary{border-bottom:1px solid var(--soft)}details.tema .cnt{flex:none;min-width:28px;height:28px;border-radius:14px;background:var(--blueS);color:var(--blue);font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:calc(14px*var(--fs,1))}details.tema .list a[hidden]{display:none}
+.alert{border-radius:12px;padding:10px 12px;font-size:calc(14.5px*var(--fs,1));margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
 </style>
 </head>
 <body>
@@ -162,8 +164,8 @@ V.inicio = ()=>{
   app.innerHTML = `
   <div class="top" style="justify-content:space-between"><div><div class="muted small" style="text-transform:capitalize">${d}</div><h1>Herramientas</h1></div>
   <a class="icon-btn" href="#ajustes" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a></div>
-  <a class="hero" href="#diagnostico"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="flex:1"><b>Diagnóstico</b><span style="font-size:14.5px;color:#C9D0DA">Presiones y temperaturas → qué le pasa al equipo</span></span></a>
-  <a class="hero" href="#modelos" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><span style="flex:1"><b>Marcas y modelos</b><span style="font-size:14.5px;color:var(--mute)">Splits, casetes, conductos y multi: tubería, gas y cables</span></span></a>
+  <a class="hero" href="#diagnostico"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="flex:1"><b>Diagnóstico</b><span style="font-size:calc(14.5px*var(--fs,1));color:#C9D0DA">Presiones y temperaturas → qué le pasa al equipo</span></span></a>
+  <a class="hero" href="#modelos" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><span style="flex:1"><b>Marcas y modelos</b><span style="font-size:calc(14.5px*var(--fs,1));color:var(--mute)">Splits, casetes, conductos y multi: tubería, gas y cables</span></span></a>
   <div class="sec-t">Calculadoras</div>
   <div class="grid2">${CALCS.map(c=>`<a class="tile" href="#${c[0]}"><b>${c[1]}</b><span class="small">${c[2]}</span></a>`).join('')}</div>
   <div class="sec-t">Unidades en uso</div>
@@ -187,12 +189,13 @@ V.ajustes = ()=>{
   const emp = store.get('empresa',{});
   const ef = [['razon','Empresa (razón social)'],['nif','NIF / CIF'],['dom','Domicilio de la empresa'],['regRite','Nº empresa instaladora RITE'],['regFrig','Nº empresa frigorista (RSIF)'],['certEmp','Nº de registro de empresa (gases fluorados)'],['ccaaEmp','Comunidad que registró la empresa'],['inst','Instalador: nombre y apellidos'],['dni','DNI del instalador'],['carne','Carné RITE'],['certPers','Nº de certificado personal de gases fluorados'],['tipoCert','Tipo de certificado personal'],['ccaaPers','Comunidad que expidió el certificado']];
   app.innerHTML = `<div class="top">${back()}<h1>Ajustes</h1></div>
-  <h2>Unidades de trabajo</h2><p class="note">Las usan las calculadoras y el diagnóstico. Los documentos oficiales saldrán siempre en unidades del SI.</p>
+  <h2>Pantalla</h2><div class="card"><div style="font-weight:600;margin-bottom:6px">Tamaño de letra</div>${seg('letra',[['n','Normal'],['g','Grande'],['xg','Muy grande']],(()=>{try{return localStorage.getItem('inst.letra')||'g'}catch(e){return 'g'}})())}<p class="note" style="margin:8px 0 0">Para leer bien en obra. Se guarda en este móvil.</p></div>
+  <h2 style="margin-top:18px">Unidades de trabajo</h2><p class="note">Las usan las calculadoras y el diagnóstico. Los documentos oficiales saldrán siempre en unidades del SI.</p>
   <div class="card">${rows.map(([k,l,o])=>`<div style="padding:8px 0;border-bottom:1px solid var(--soft)"><div style="font-weight:600;margin-bottom:6px">${l}</div>${seg(k,o,U[k])}</div>`).join('')}</div>
   <h2 style="margin-top:18px">Empresa e instalador</h2><p class="note">Se guardan en este móvil y se usan en los documentos de cada instalación.</p>
   <div class="card">${ef.map(([k,l])=>`<label class="f" for="e_${k}">${l}</label><input id="e_${k}" value="${esc(emp[k]||'')}" autocomplete="off">`).join('')}</div>
   <p class="note">Todo se guarda en este dispositivo. En la fase 2 se sincronizará con tu cuenta.</p>`;
-  bindSeg(app,(k,v)=>{U[k]=v;store.set('units',U);});
+  bindSeg(app,(k,v)=>{ if(k==='letra'){ try{localStorage.setItem('inst.letra',v)}catch(e){} document.documentElement.style.setProperty('--fs',{n:'1',g:'1.15',xg:'1.3'}[v]); return; } U[k]=v;store.set('units',U);});
   ef.forEach(([k])=>app.querySelector('#e_'+k).addEventListener('input',e=>{emp[k]=e.target.value;store.set('empresa',emp);}));
 };
 
@@ -496,7 +499,7 @@ V.diagnostico = ()=>{
     const box=app.querySelector('#causas');
     if(!has(SH)&&!has(SC)){ box.innerHTML='<h2>Causas probables</h2><p class="note">Mete al menos las dos presiones y las temperaturas de aspiración y línea de líquido. El consumo eléctrico ayuda a confirmar la causa.</p>'; return; }
     if(!C.length){ box.innerHTML='<h2>Causas probables</h2><div class="alert o">✓ Los valores están dentro de lo normal.</div><p class="note">Si el cliente se queja, revisa caudales de aire, filtros, la carga térmica del local y la configuración del control.</p>'; return; }
-    box.innerHTML='<h2>Causas probables</h2>'+C.slice(0,4).map((c,i)=>`<div class="cause"><span class="n" style="color:${i?'var(--mute)':'var(--red)'}">${i+1}</span><div><div style="font-weight:600;font-size:16.5px">${c.t}</div><div class="small muted">${c.why}</div><div class="small" style="margin-top:4px"><b>Qué hacer:</b> ${c.todo}</div></div></div>`).join('');
+    box.innerHTML='<h2>Causas probables</h2>'+C.slice(0,4).map((c,i)=>`<div class="cause"><span class="n" style="color:${i?'var(--mute)':'var(--red)'}">${i+1}</span><div><div style="font-weight:600;font-size:calc(16.5px*var(--fs,1))">${c.t}</div><div class="small muted">${c.why}</div><div class="small" style="margin-top:4px"><b>Qué hacer:</b> ${c.todo}</div></div></div>`).join('');
   }
   run();
 };
@@ -524,11 +527,11 @@ V.protocolos = ()=>{
 V.protocolo = id=>{
   const p=PROTS.find(x=>x.id===id); if(!p){ location.hash='#protocolos'; return; }
   const all=store.get('protDone',{}); const done=new Set(all[id]||[]);
-  app.innerHTML = `<div class="top">${back('#protocolos')}<div><div class="small muted">${p.cat}</div><h1 style="font-size:26px">${p.t}</h1></div></div>
+  app.innerHTML = `<div class="top">${back('#protocolos')}<div><div class="small muted">${p.cat}</div><h1 style="font-size:calc(26px*var(--fs,1))">${p.t}</h1></div></div>
   <div class="card small"><b>Cuándo:</b> ${p.cuando}${p.calc?`<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${p.calc.map(c=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#${c}">${CALC_NAMES[c]||c} →</a>`).join('')}</div>`:''}</div>
   <div class="small muted" id="prog" style="margin:4px 2px 8px"></div>
   <p class="note" style="margin:0 2px 6px">Toca un paso para ver la explicación y la normativa.</p>
-  <div class="card" style="padding:4px 14px" id="steps">${p.pasos.map((s,i)=>{ const inf=(window.PINFO&&PINFO[id]||[])[i]||[]; return `<div class="step" style="border-bottom:1px solid var(--soft)"><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0"><label style="padding:2px;cursor:pointer;flex:none" aria-label="Marcar paso ${i+1} como hecho"><input type="checkbox" data-i="${i}" ${done.has(i)?'checked':''} style="width:24px;height:24px;min-height:0;margin:0;accent-color:#1D7A3E"></label><button type="button" class="step-t" aria-expanded="false" style="flex:1;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;gap:8px;min-height:28px"><span style="flex:1"><span style="font-weight:600">${i+1}. ${s[0]}</span>${s[2]?' <span style="color:var(--red)">⚠</span>':''}</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none;margin-top:2px;transition:transform .15s" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="step-d hide" style="padding:0 0 12px 38px;font-size:15px">${s[1]?`<div><b>Cómo:</b> ${s[1]}</div>`:''}${s[2]?`<div class="alert e" style="color:var(--ink);margin:8px 0">⚠ ${s[2]}</div>`:''}${inf[0]?`<div style="margin-top:6px"><b>Por qué:</b> ${inf[0]}</div>`:''}${inf[1]&&inf[1]!=='—'?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--blueS)"><b style="color:var(--blue)">Normativa:</b> ${inf[1]}</div>`:''}</div></div>`; }).join('')}</div>
+  <div class="card" style="padding:4px 14px" id="steps">${p.pasos.map((s,i)=>{ const inf=(window.PINFO&&PINFO[id]||[])[i]||[]; return `<div class="step" style="border-bottom:1px solid var(--soft)"><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0"><label style="padding:2px;cursor:pointer;flex:none" aria-label="Marcar paso ${i+1} como hecho"><input type="checkbox" data-i="${i}" ${done.has(i)?'checked':''} style="width:24px;height:24px;min-height:0;margin:0;accent-color:#1D7A3E"></label><button type="button" class="step-t" aria-expanded="false" style="flex:1;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;gap:8px;min-height:28px"><span style="flex:1"><span style="font-weight:600">${i+1}. ${s[0]}</span>${s[2]?' <span style="color:var(--red)">⚠</span>':''}</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex:none;margin-top:2px;transition:transform .15s" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="step-d hide" style="padding:0 0 12px 38px;font-size:calc(15px*var(--fs,1))">${s[1]?`<div><b>Cómo:</b> ${s[1]}</div>`:''}${s[2]?`<div class="alert e" style="color:var(--ink);margin:8px 0">⚠ ${s[2]}</div>`:''}${inf[0]?`<div style="margin-top:6px"><b>Por qué:</b> ${inf[0]}</div>`:''}${inf[1]&&inf[1]!=='—'?`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--blueS)"><b style="color:var(--blue)">Normativa:</b> ${inf[1]}</div>`:''}</div></div>`; }).join('')}</div>
   <button class="btn sec" id="reset">Empezar de nuevo</button>
   <p class="note" style="margin-top:10px">Fuente: ${p.fuente}. Manda siempre el manual del fabricante.</p>`;
   const prog=()=>{ app.querySelector('#prog').textContent=`${done.size} de ${p.pasos.length} pasos hechos`; };
@@ -540,15 +543,42 @@ V.protocolo = id=>{
 
 /* ================= CONSULTA ================= */
 const CONS = window.CONSULTA||[];
+const TEMAS=[
+ ['Aire acondicionado','Splits y conductos: instalación, tubería, condensados y electricidad',['distancias','tubos','aislamiento','condens','elec','veloc'],['calc-aa','calc-caja','calc-frio','calc-coquilla','calc-pruebas']],
+ ['Refrigerantes y gases fluorados','Gases, presiones, fugas, cargas y prohibiciones',['gases','presiones','fugas','prohib'],['calc-pt','calc-carga','calc-local','calc-tco2','calc-salafrig']],
+ ['Calderas de gas','Partes, averías, rearme, aparatos y locales de gas',['caldera','averiascaldera','rearme','tiposgas','localgas','salagas'],['calc-ventgas','calc-sala']],
+ ['Calderas de gasóleo','Partes, averías, rearme y boquilla',['calderagasoil','averiascaldera','rearme'],['calc-boquilla']],
+ ['Calefacción y ACS','Cargas, hidráulica, pruebas, legionela y salas de máquinas',['cargas','hidraulica','pruebasagua','legionela','salas'],['calc-cargas','calc-bomba','calc-vaso','calc-resist']],
+ ['Ventilación y calidad del aire','Caudales, calidad del aire y confort',['viviendas','aire','confort'],[]],
+ ['Normativa, mantenimiento y planos','Documentación RITE, periodicidades y simbología',['docs','mant','simbolos'],['calc-unidades']]
+];
+const consOpen=()=>{ try{return JSON.parse(localStorage.getItem('inst.consOpen')||'[]')}catch(e){return []} };
 V.consulta = ()=>{
+  const ar='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const usados=new Set(TEMAS.flatMap(t=>t[2])), calcUs=new Set(TEMAS.flatMap(t=>t[3]));
+  const temas=TEMAS.map(t=>[...t]);
+  const otrasF=CONS.filter(c=>!usados.has(c.id)).map(c=>c.id), otrasC=CALCS.filter(c=>!calcUs.has(c[0])).map(c=>c[0]);
+  if(otrasF.length||otrasC.length) temas.push(['Otros','Fichas y calculadoras nuevas',otrasF,otrasC]);
+  const op=consOpen();
+  const fila=c=>`<a href="#c/${c.id}" data-q="${esc((c.t+' '+c.sub).toLowerCase())}"><span style="flex:1">${c.t}<span class="small muted" style="display:block;font-weight:400">${c.sub}</span></span>${ar}</a>`;
+  const filaC=c=>`<a href="#${c[0]}" data-q="${esc((c[1]+' '+c[2]).toLowerCase())}"><span style="flex:1"><span class="tag">Calc.</span>${c[1]} <span class="small muted">· ${c[2]}</span></span>${ar}</a>`;
   app.innerHTML = `<div class="top"><h1>Consulta</h1></div>
+  <input id="cq" type="search" placeholder="Buscar: rearme, vaso, R32, coquilla…" aria-label="Buscar en consulta" style="margin-bottom:12px">
   <div class="card list" style="padding:0 14px"><a href="#modelos"><span style="flex:1">Marcas y modelos<span class="small muted" style="display:block;font-weight:400">Mitsubishi Electric, Panasonic, Ariston, Giatsu, LG y Gree</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#calor"><span style="flex:1">Aerotermia y calderas<span class="small muted" style="display:block;font-weight:400">Esquemas, placas y averías: Ecodan, Ariston, Junkers Bosch y Giatsu</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#sat"><span style="flex:1">Teléfonos SAT<span class="small muted" style="display:block;font-weight:400">Soporte técnico y WhatsApp de cada marca</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-  <div class="card list" style="padding:0 14px">${CONS.map(c=>`<a href="#c/${c.id}"><span style="flex:1">${c.t}<span class="small muted" style="display:block;font-weight:400">${c.sub}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join('')}</div>
-  <div class="sec-t">Calculadoras</div><div class="card list" style="padding:0 14px">${CALCS.map(c=>`<a href="#${c[0]}">${c[1]} <span class="small muted">· ${c[2]}</span></a>`).join('')}</div>`;
+  ${temas.map((t,k)=>{ const fs=t[2].map(id=>CONS.find(c=>c.id===id)).filter(Boolean), cs=t[3].map(id=>CALCS.find(c=>c[0]===id)).filter(Boolean); if(!fs.length&&!cs.length) return '';
+    return `<details class="tema card" data-k="${esc(t[0])}" ${op.includes(t[0])?'open':''}><summary><span style="flex:1"><b>${t[0]}</b><span class="small muted" style="display:block;font-weight:400">${t[1]}</span></span><span class="cnt">${fs.length+cs.length}</span></summary>
+    <div class="list">${fs.map(fila).join('')}${cs.map(filaC).join('')}</div></details>`; }).join('')}
+  <p class="note" id="cnone" hidden>No hay nada con esa palabra.</p>`;
+  const q=app.querySelector('#cq');
+  app.querySelectorAll('details.tema').forEach(d=>d.addEventListener('toggle',()=>{ if(!d.isConnected||q.value) return; const o=[...app.querySelectorAll('details.tema[open]')].map(x=>x.dataset.k); try{localStorage.setItem('inst.consOpen',JSON.stringify(o))}catch(e){} }));
+  q.addEventListener('input',()=>{ const v=q.value.trim().toLowerCase(); let any=0;
+    app.querySelectorAll('details.tema').forEach(d=>{ let n=0; d.querySelectorAll('.list a').forEach(a=>{ const ok=!v||a.dataset.q.includes(v)||d.dataset.k.toLowerCase().includes(v); a.hidden=!ok; if(ok) n++; });
+      d.hidden=!!v&&!n; if(v) d.open=n>0; else d.open=consOpen().includes(d.dataset.k); any+=n; });
+    app.querySelector('#cnone').hidden=!v||any>0; });
 };
 V.ficha = id=>{
   const c=CONS.find(x=>x.id===id); if(!c){ location.hash='#consulta'; return; }
-  app.innerHTML = `<div class="top">${back('#consulta')}<h1 style="font-size:26px">${c.t}</h1></div><div class="card ficha">${c.html}</div><p class="note">Fuente: ${c.fuente}</p>`;
+  app.innerHTML = `<div class="top">${back('#consulta')}<h1 style="font-size:calc(26px*var(--fs,1))">${c.t}</h1></div><div class="card ficha">${c.html}</div><p class="note">Fuente: ${c.fuente}</p>`;
   app.querySelectorAll('.sym[data-img]').forEach(b=>b.addEventListener('click',()=>{
     const d=document.createElement('div'); d.className='modal'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',b.dataset.n);
     d.innerHTML=`<div class="modal-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="flex:1">${b.querySelector('svg').outerHTML}<h2 style="margin-top:4px">${b.dataset.n}</h2></div><button class="icon-btn" aria-label="Cerrar">✕</button></div><img src="${b.dataset.img}" alt="${b.dataset.n}" style="width:100%;border-radius:12px;background:#fff"></div>`;
