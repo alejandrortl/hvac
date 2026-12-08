@@ -507,7 +507,7 @@ V.instalaciones = soon('Instalaciones','El registro de clientes, instalaciones, 
 
 /* ================= PROTOCOLOS ================= */
 const PROTS = window.PROTOCOLOS||[];
-const CALC_NAMES = Object.fromEntries(CALCS.map(c=>[c[0],c[1]])); CALC_NAMES.diagnostico='Diagnóstico'; Object.assign(CALC_NAMES,{'c/caldera':'Esquema caldera de gas','c/calderagasoil':'Esquema caldera de gasóleo','c/averiascaldera':'Averías por síntoma'});
+const CALC_NAMES = Object.fromEntries(CALCS.map(c=>[c[0],c[1]])); CALC_NAMES.diagnostico='Diagnóstico'; Object.assign(CALC_NAMES,{'c/caldera':'Esquema caldera de gas','c/calderagasoil':'Esquema caldera de gasóleo','c/averiascaldera':'Averías por síntoma','c/rearme':'Botón de rearme'});
 const norm = s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 V.protocolos = ()=>{
   const cats=[...new Set(PROTS.map(p=>p.cat))];
