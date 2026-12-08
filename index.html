@@ -153,7 +153,8 @@ const CALCS = [
   ['calc-cargas','Cargas calefacción','pérdidas por local'],['calc-frio','Carga de frío','equipos domésticos'],
   ['calc-bomba','Bomba','caudal y altura'],['calc-vaso','Vaso de expansión','calefacción y aerotermia'],
   ['calc-ventgas','Ventilación gas','local con caldera o cocina'],['calc-sala','Sala de máquinas','gas, más de 70 kW'],
-  ['calc-salafrig','Sala frigorífica','ventilación RSIF'],['calc-resist','Resistencia termo','comprobar en ohmios']
+  ['calc-salafrig','Sala frigorífica','ventilación RSIF'],['calc-resist','Resistencia termo','comprobar en ohmios'],
+  ['calc-boquilla','Boquilla gasóleo','caudal y potencia']
 ];
 const V = {};
 V.inicio = ()=>{
@@ -506,7 +507,7 @@ V.instalaciones = soon('Instalaciones','El registro de clientes, instalaciones, 
 
 /* ================= PROTOCOLOS ================= */
 const PROTS = window.PROTOCOLOS||[];
-const CALC_NAMES = Object.fromEntries(CALCS.map(c=>[c[0],c[1]])); CALC_NAMES.diagnostico='Diagnóstico';
+const CALC_NAMES = Object.fromEntries(CALCS.map(c=>[c[0],c[1]])); CALC_NAMES.diagnostico='Diagnóstico'; Object.assign(CALC_NAMES,{'c/caldera':'Esquema caldera de gas','c/calderagasoil':'Esquema caldera de gasóleo','c/averiascaldera':'Averías por síntoma'});
 const norm = s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 V.protocolos = ()=>{
   const cats=[...new Set(PROTS.map(p=>p.cat))];
@@ -606,5 +607,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 <script src="registros.js"></script>
 <script src="calor.js"></script>
 <script src="sat.js"></script>
+<script src="calderas.js"></script>
 </body>
 </html>
