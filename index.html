@@ -541,7 +541,7 @@ V.protocolo = id=>{
 const CONS = window.CONSULTA||[];
 V.consulta = ()=>{
   app.innerHTML = `<div class="top"><h1>Consulta</h1></div>
-  <div class="card list" style="padding:0 14px"><a href="#modelos"><span style="flex:1">Marcas y modelos<span class="small muted" style="display:block;font-weight:400">Mitsubishi Electric, Panasonic, Ariston, Giatsu, LG y Gree</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#calor"><span style="flex:1">Aerotermia y calderas<span class="small muted" style="display:block;font-weight:400">Esquemas, placas y averías: Ecodan, Ariston, Junkers Bosch y Giatsu</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <div class="card list" style="padding:0 14px"><a href="#modelos"><span style="flex:1">Marcas y modelos<span class="small muted" style="display:block;font-weight:400">Mitsubishi Electric, Panasonic, Ariston, Giatsu, LG y Gree</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#calor"><span style="flex:1">Aerotermia y calderas<span class="small muted" style="display:block;font-weight:400">Esquemas, placas y averías: Ecodan, Ariston, Junkers Bosch y Giatsu</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a href="#sat"><span style="flex:1">Teléfonos SAT<span class="small muted" style="display:block;font-weight:400">Soporte técnico y WhatsApp de cada marca</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <div class="card list" style="padding:0 14px">${CONS.map(c=>`<a href="#c/${c.id}"><span style="flex:1">${c.t}<span class="small muted" style="display:block;font-weight:400">${c.sub}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join('')}</div>
   <div class="sec-t">Calculadoras</div><div class="card list" style="padding:0 14px">${CALCS.map(c=>`<a href="#${c[0]}">${c[1]} <span class="small muted">· ${c[2]}</span></a>`).join('')}</div>`;
 };
@@ -592,7 +592,7 @@ function route(){
   const r=(location.hash.slice(1)||'inicio');
   const fresh=document.createElement('main'); fresh.id='app'; app.replaceWith(fresh); app=fresh;
   if(r.startsWith('p/')) V.protocolo(r.slice(2)); else if(r.startsWith('c/')) V.ficha(r.slice(2)); else if(r.startsWith('m/')) V.modelo(r.slice(2)); else if(r.startsWith('i/')) V.inst(r.slice(2)); else if(r.startsWith('k/')) V.calorEq(r.slice(2)); else (V[r]||V.inicio)(); scrollTo(0,0);
-  const top=r.startsWith('calc')||r==='ajustes'?'inicio':r.startsWith('p/')?'protocolos':r.startsWith('c/')||r.startsWith('m/')||r==='modelos'||r==='calor'||r.startsWith('k/')?'consulta':r.startsWith('i/')||r==='copia'?'instalaciones':r;
+  const top=r.startsWith('calc')||r==='ajustes'?'inicio':r.startsWith('p/')?'protocolos':r.startsWith('c/')||r.startsWith('m/')||r==='modelos'||r==='calor'||r==='sat'||r.startsWith('k/')?'consulta':r.startsWith('i/')||r==='copia'?'instalaciones':r;
   document.querySelectorAll('nav.bar a').forEach(a=>a.dataset.r===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 addEventListener('hashchange',route);
@@ -605,5 +605,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 <script src="modelos.js"></script>
 <script src="registros.js"></script>
 <script src="calor.js"></script>
+<script src="sat.js"></script>
 </body>
 </html>
