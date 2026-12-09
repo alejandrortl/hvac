@@ -20,6 +20,7 @@ const D=[
 ['Mitsubishi Electric',[['900266745','Profesional: asistencia y recambios'],['900266747','Usuarios']],['649259253','Bot técnico 24 h: averías, carga, tubería y cable'],'L-J 8:30-18 · V 8-14','ok','','ecodan'],
 ['Mitsubishi Heavy Industries',[['912039310','Soporte técnico (Lumelco)'],['912039300','Centralita']],null,'','ok','El de tu lista es la centralita; este es el directo.','lumelco mhi'],
 ['Mundoclima',[['936525357','SAT']],null,'','rev','Número de 2023.','salvador escoda'],
+['Mysair',[['673796788','Soporte técnico']],['673796788','El mismo número, soporte por WhatsApp'],'','rev','Centralitas de zonificación de aire y calefacción. Número dado por ti; no lo he encontrado publicado.','zonificacion myair'],
 ['Panasonic',[['931003979','Profesional']],null,'9-18 h','rev','Sale en su web, pero la copia es antigua.'],
 ['Samsung',[['911750015','Soporte técnico'],['902027471','Instaladores']],null,'911: L-V 8-18 h','ok','El 902 de instaladores no está en su web actual y tiene coste.'],
 ['Saunier Duval',[['912875875','Profesional'],['910779911','Servicio técnico']],['661258012','Atención al cliente'],'','ok',''],
