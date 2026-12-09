@@ -74,6 +74,7 @@ nav.bar svg{width:24px;height:24px}
 .modal{position:fixed;inset:0;background:rgba(10,14,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-box{background:var(--card);border-radius:18px;padding:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
 button.sym{background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sym{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:calc(13.5px*var(--fs,1));padding:8px 4px;border:1px solid var(--soft);border-radius:10px}
+.xlist{display:flex;flex-direction:column;gap:8px}.xbtn{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none}.xbtn b{color:var(--blue)}
 details.tema{padding:0 14px;margin-bottom:10px}details.tema summary{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none;font-size:calc(17px*var(--fs,1))}details.tema summary::-webkit-details-marker{display:none}details.tema summary::after{content:'';width:10px;height:10px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px 0;flex:none}details.tema[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}details.tema[open] summary{border-bottom:1px solid var(--soft)}details.tema .cnt{flex:none;min-width:28px;height:28px;border-radius:14px;background:var(--blueS);color:var(--blue);font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:calc(14px*var(--fs,1))}details.tema .list a[hidden]{display:none}
 .alert{border-radius:12px;padding:10px 12px;font-size:calc(14.5px*var(--fs,1));margin:8px 0}.alert.w{background:var(--yelS)}.alert.e{background:var(--redS)}.alert.o{background:var(--okS)}
 </style>
@@ -166,6 +167,7 @@ V.inicio = ()=>{
   <a class="icon-btn" href="#ajustes" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></a></div>
   <a class="hero" href="#diagnostico"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span style="flex:1"><b>Diagnóstico</b><span style="font-size:calc(14.5px*var(--fs,1));color:#C9D0DA">Presiones y temperaturas → qué le pasa al equipo</span></span></a>
   <a class="hero" href="#modelos" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><span style="flex:1"><b>Marcas y modelos</b><span style="font-size:calc(14.5px*var(--fs,1));color:var(--mute)">Splits, casetes, conductos y multi: tubería, gas y cables</span></span></a>
+  <a class="hero" href="https://www.mysdraw.es/" target="_blank" rel="noopener" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><span style="flex:1"><b>MYS Draw 2.0</b><span style="font-size:calc(14.5px*var(--fs,1));color:var(--mute)">Diseño de conductos de MYSAir (web, necesita conexión)</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
   <div class="sec-t">Calculadoras</div>
   <div class="grid2">${CALCS.map(c=>`<a class="tile" href="#${c[0]}"><b>${c[1]}</b><span class="small">${c[2]}</span></a>`).join('')}</div>
   <div class="sec-t">Unidades en uso</div>
@@ -545,6 +547,7 @@ V.protocolo = id=>{
 const CONS = window.CONSULTA||[];
 const TEMAS=[
  ['Aire acondicionado','Splits y conductos: instalación, tubería, condensados y electricidad',['distancias','tubos','aislamiento','condens','elec','veloc'],['calc-aa','calc-caja','calc-frio','calc-coquilla','calc-pruebas']],
+ ['Zonificación y conductos (MYSAir)','MYS Draw, manuales, esquemas, cableado y microinterruptores',['mysair'],[]],
  ['Refrigerantes y gases fluorados','Gases, presiones, fugas, cargas y prohibiciones',['gases','presiones','fugas','prohib'],['calc-pt','calc-carga','calc-local','calc-tco2','calc-salafrig']],
  ['Calderas de gas','Partes, averías, rearme, aparatos y locales de gas',['caldera','averiascaldera','rearme','tiposgas','localgas','salagas'],['calc-ventgas','calc-sala']],
  ['Calderas de gasóleo','Partes, averías, rearme y boquilla',['calderagasoil','averiascaldera','rearme'],['calc-boquilla']],
@@ -638,5 +641,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serv
 <script src="calor.js"></script>
 <script src="sat.js"></script>
 <script src="calderas.js"></script>
+<script src="mysair.js"></script>
 </body>
 </html>
